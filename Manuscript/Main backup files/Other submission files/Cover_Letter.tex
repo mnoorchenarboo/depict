@@ -1,0 +1,114 @@
+\documentclass[11pt]{letter}
+
+% ---------- Layout & packages ----------
+\usepackage[top=2.5cm,bottom=1in,left=1in,right=1in]{geometry} % reserve some space for the header
+\usepackage{graphicx}   % images
+\usepackage{eso-pic}    % page overlays (for header image)
+\usepackage{tikz}       % positioning & transparency for header
+\usepackage{hyperref}   % clickable links
+
+% % ---------- Header image (first page only) ----------
+% \AtBeginDocument{%
+%   \AddToShipoutPicture*{%
+%     \AtPageUpperLeft{%
+%       \begin{tikzpicture}[remember picture,overlay]
+%         % Full-width transparent header; adjust opacity if you like
+%         \node[opacity=0.5,anchor=north west] at (current page.north west)
+%           {\includegraphics[width=\paperwidth]{header.png}};
+%       \end{tikzpicture}%
+%     }%
+%   }%
+% }
+
+% % ---------- Footer macro (kept as-is) ----------
+% \newcommand{\letterfooter}{%
+%   % \vspace{1cm}
+%   \footnotesize
+%   Western University Department of Electrical and Computer Engineering, Thompson Engineering Building, Rm. 279 \\
+%   1151 Richmond St. N., London, ON, Canada N6A 5B9 \\
+%   t. 519.661.2111 ext. 83758 \quad f. 519.850.2436 \quad \texttt{\href{http://www.eng.uwo.ca/electrical}{www.eng.uwo.ca/electrical}}
+% }
+
+% ---------- Sender info block ----------
+% NOTE: \vspace* (starred) is used so it works at the top of the page.
+%       Increase \SenderLift to move the block UP; decrease to move it DOWN.
+\newlength{\SenderLift}
+\setlength{\SenderLift}{1.2cm} % try 0.6cm, 1.2cm, etc.
+
+\newcommand{\senderinfo}{%
+  % \vspace*{-\SenderLift}% pull the block upward toward the header (starred version works at top-of-page)
+  \vspace{0.9cm}%
+  \begin{flushright}
+    {\fontsize{9.5}{10}\selectfont
+    \begin{minipage}{0.43\linewidth}
+      \raggedright
+      Katarina Grolinger, PhD, PEng \\
+      Associate Professor \\
+      Canada Research Chair (Tier 2) in Engineering Applications of Machine Learning \\
+      Faculty affiliate at Vector Institute for AI \\
+      Electrical and Computer Engineering \\
+      Western University, TEB 259 \\
+      London, ON N6A 5B9 \\
+      E-mail: \href{mailto:kgroling@uwo.ca}{kgroling@uwo.ca}
+    \end{minipage}%
+    }
+  \end{flushright}
+  % Optional small spacing below the block; reduce/increase as you like:
+  \vspace{-0.2cm}%
+}
+
+% ---------- Date block (shown where recipient would be) ----------
+\newcommand{\letterdate}{\today}
+
+\begin{document}
+
+% suppress the default date near the closing
+\date{}
+
+% Put the date in the "recipient" slot at top-left
+\begin{letter}{\letterdate}
+
+% Sender info appears near the top and is nudged up with \vspace* above
+\senderinfo
+
+\opening{Dear Editors,}
+
+Please find enclosed our manuscript titled \textbf{``Transparent Energy Forecasting with Pattern Integration and Temporal Attention''} submitted for consideration in \textit{Engineering Applications of Artificial Intelligence}.
+
+Existing literature on energy forecasting often treats interpretability as an afterthought, relying on post-hoc explanation methods that add computational complexity. This work advances the field by introducing an intrinsically explainable deep learning architecture that unifies prediction and interpretability through feature-specific convolutional encoders, temporal attention mechanisms, and a dual-path prediction head. The model provides feature- and time-resolved explanations during inference, eliminating the need for external interpretability approaches.
+
+\textbf{Key contributions are:}
+\begin{itemize}
+    \item Design of DEPICT, an intrinsically explainable deep forecasting model.
+    \item State-of-the-art day-ahead prediction accuracy across five building-load datasets.
+    \item Stable and low-cost explanations consistent with SHAP interpretability analysis.
+    \item Balanced interpretability and predictive performance for transparent energy management.
+\end{itemize}
+
+
+
+We confirm the work is original, not under review elsewhere, and all authors approve the
+submission. We followed the journal’s double-anonymized review policy and prepared a separate title page. We define acronyms in the abstract and maintain single-column formatting.
+We include the required declaration of generative AI use for language editing.
+
+We believe this paper aligns closely with the aims and scope of \textit{Engineering Applications of Artificial Intelligence}, addressing the integration of artificial intelligence with energy systems to advance explainable, data-driven forecasting for sustainable energy management.
+
+% \vspace{8pt}
+\closing{Sincerely, \\
+\vspace{8pt}
+Katarina Grolinger, PhD, PEng
+\vspace{8pt}
+On behalf of all authors: \\
+Mohammad Noorchenarboo, Katarina Grolinger
+}
+
+
+
+
+\vspace{-10pt}
+% Footer (institutional block)
+\letterfooter
+
+\end{letter}
+
+\end{document}

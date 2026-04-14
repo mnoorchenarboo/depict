@@ -1,0 +1,1120 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+%\documentclass[preprint,12pt]{elsarticle}
+\documentclass[3p]{elsarticle}
+\usepackage[colorlinks=true,
+            linkcolor=blue,
+            citecolor=blue,
+            urlcolor=blue]{hyperref}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{multirow, array} % needs graphicx (you already have it)
+\usepackage{amsmath}
+
+\AtBeginDocument{%
+  \let\[\equation
+  \let\]\endequation
+}
+\usepackage[font=normalsize]{caption}
+\captionsetup[table]{format=plain, justification=raggedright, labelsep=none, singlelinecheck=false, labelfont=bf}
+
+\usepackage{booktabs}
+\usepackage{siunitx} % For aligning numbers by the decimal point
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{rotating}
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\usepackage{soul}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Engineering Applications of Artificial Intelligence}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+%\title{Harnessing Deep Learning and Explainable AI for Anomaly Detection in Energy Consumption}
+% \title{DEPICT: Explainable Energy Forecasting with Pattern Integration and Temporal Attention}
+\title{Transparent Energy Forecasting with Pattern Integration and Temporal Attention}
+
+% Explainable Energy Forecasting with Pattern Integration and Temporal Attention across Multiple Horizons
+%DEPICT: Explainable Multi-Horizon Energy Forecasting with Pattern Integration using Convolution and Temporal Attention 
+%Options: Explaining Deep Learning Anomaly Detection in Energy Consumption
+%Explaining Deep Learning-based Anomaly Detection in Energy Consumption Data by Focusing on Contextually Relevant Data
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+% %% Author affiliation
+% %% Author and affiliation section
+\author[]{Anonymous Authors}
+
+% \author[1]{Mohammad Noorchenarboo}
+% \author[1]{Katarina Grolinger\corref{cor1}}
+
+% %% Author affiliations (same for both authors)
+% \affiliation[1]{organization={Department of Electrical and Computer Engineering, Western University}, % Department and Organization
+%             addressline={1151 Richmond St}, 
+%             city={London},
+%             postcode={N6A 3K7}, 
+%             state={Ontario},
+%             country={Canada}}
+
+% %% Emails
+% \cortext[cor1]{Corresponding author}
+% \emailauthor{Katarina Grolinger}{kgroling@uwo.ca}
+
+
+% \title{DEPICT: Dilated Explainable Pattern Integration via Convolution and Temporal Attention}
+
+%% Abstract
+\begin{abstract}
+Accurate and transparent energy forecasting is critical for grid stability, cost optimization, and decarbonization. Reliable forecasts enable better scheduling, demand response, and integration of renewables. Yet, most high-performing deep learning models act as black boxes, offering little insight into how inputs drive predictions. Existing interpretability methods, such as SHapley Additive exPlanations (SHAP), explain these models only after training, which makes explanations unstable, computationally expensive, and disconnected from the model’s internal reasoning. Consequently, there remains a pressing need for intrinsically interpretable forecasting models that reconcile predictive accuracy with transparency. This paper proposes DEPICT (Dilated Explainable Pattern Integration via Convolution and Temporal Attention), a deep learning approach designed for accurate energy forecasting with built-in interpretability. DEPICT integrates feature-specific convolutional encoders initialized with human-readable kernels, hierarchical temporal attention, and a dual-path prediction head that separates structured patterns from adaptive level shifts. These components jointly produce per-feature and per-time attributions during the forward pass, eliminating the need for post-hoc explanations. Across five real-world building-load datasets, DEPICT achieves competitive forecasting accuracy with state-of-the-art models while providing stable, low-cost, and faithful explanations consistent with SHAP-based analysis. The model’s intrinsic interpretability makes it suitable for operational contexts that demand both performance and accountability in energy forecasting.
+\end{abstract}
+
+% %%Graphical abstract
+% % https://www.elsevier.com/researcher/author/tools-and-resources/graphical-abstract
+% \begin{graphicalabstract}
+% % \includegraphics{grabs}
+% \scalebox{0.3}{\includegraphics{00.Graphical_Abstract.pdf}}
+% \end{graphicalabstract}
+
+
+% %%Research highlights
+% \begin{highlights}
+% \item Proposes DEPICT, an interpretable deep model for multi-horizon forecasting.
+% \item Uses human-readable kernels to provide feature- and time-resolved attributions.
+% \item Achieves state-of-the-art day-ahead accuracy on five building-load datasets.
+% \item Outperforms nine neural baselines with statistically significant improvements.
+% \item Explanations align with SHAP while being more stable and computationally efficient.
+% \end{highlights}
+
+
+
+
+%% Keywords
+\begin{keyword}
+Explainable artificial intelligence (XAI) \sep Multi-horizon energy forecasting \sep Building electricity load prediction \sep Temporal attention \sep Convolutional neural networks \sep Interpretable deep learning
+% \sep Anomaly Detection \sep Energy Consumption \sep Deep Learning \sep baseline Dataset \sep Model Explainability
+
+%% keywords here, in the form: keyword \sep keyword
+
+%% PACS codes here, in the form: \PACS code \sep code
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Abbreviations}
+
+\begin{description}
+    \item[BiLSTM] Bidirectional Long Short-Term Memory
+    \item[BDG2] Building Data Genome Project~2
+    \item[CNN] Convolutional Neural Network
+    \item[DCNN] Dilated Convolutional Neural Network
+    \item[DeepAR] Deep AutoRegressive
+    \item[DEPICT] Dilated Explainable Pattern Integration via Convolution and Temporal Attention
+    \item[GRU] Gated Recurrent Unit
+    \item[Informer] Informer (transformer-based time-series model)
+    \item[LIME] Local Interpretable Model-agnostic Explanations
+    \item[LSTM] Long Short-Term Memory
+    \item[MAE] Mean Absolute Error
+    \item[MAD] Mean Absolute Difference
+    \item[MLP] Multilayer Perceptron
+    \item[MSE] Mean Squared Error
+    \item[N-BEATS] Neural Basis Expansion Analysis for Time Series
+    % \item[R\textsuperscript{2}] Coefficient of determination
+    \item[RMSE] Root Mean Squared Error
+    \item[RNN] Recurrent Neural Network
+    \item[SHAP] SHapley Additive exPlanations
+    \item[SMAPE] Symmetric Mean Absolute Percentage Error
+    \item[TCN] Temporal Convolutional Network
+    \item[TFT] Temporal Fusion Transformer
+    \item[TOTEM] TOkenized Time Series EMbeddings
+    \item[TPE] Tree-structured Parzen Estimator
+    \item[TST] Time Series Transformer
+    % \item[XAI] Explainable Artificial Intelligence
+\end{description}
+
+% \section*{Nomenclature}
+
+% \subsection*{Indices}
+% \begin{description}
+%     \item[$t$] Time index
+% \end{description}
+
+% \subsection*{Variables}
+% \begin{description}
+%     % \item[$\phi_j$] SHAP value for feature $j$
+% \end{description}
+
+
+% \title{DEPICT: Dilated Explainable Pattern Integration via Convolution and Temporal Attention for Multi-Horizon Energy Forecasting}
+
+\section{Introduction}\label{sec:introduction}
+Rising global energy demand, fueled by population growth, urbanization, and industrial expansion, is straining energy systems and intensifying environmental concerns. On the other hand, energy production is the largest source of greenhouse gas emissions, with two-thirds originating from fossil fuel combustion. Moreover, global consumption is projected to grow by 28\% between 2015 and 2040 \cite{fekri2021deep}. For effective energy management, accurate energy consumption forecasting is essential, as it enables utilities and policymakers to anticipate demand fluctuations, optimize generation and distribution, and integrate renewable sources more efficiently \cite{ahmad2014review, daut2017building}. The widespread adoption of smart meters—over 70 million in the USA and 96 million in China by 2016—has enabled large-scale, high-resolution data collection, creating new opportunities for fine-grained, short-term, and building-level forecasting \cite{fekri2021deep}. By supporting efficient and sustainable energy management, forecasting plays a pivotal role in achieving both economic and environmental objectives \cite{zeng2017multifactor, zheng2023interpretable}.
+
+Energy consumption forecasting remains challenging due to the volatility, nonlinearity, and complexity of real-world usage patterns, which can undermine the reliability, stability, and accuracy of predictive models \cite{jin2022highly, chou2018forecasting}. Conventional methods, such as stochastic time series and regression models, have traditionally been used for forecasting tasks but often fail to capture complex dynamics \cite{daut2017building}, while artificial intelligence techniques can model nonlinearities but are sensitive to rapid shifts in consumption patterns and changing external conditions \cite{chou2018forecasting}. In recent years, deep learning models have achieved state-of-the-art performance in energy forecasting by effectively capturing complex, nonlinear temporal dependencies \cite{noorchenarboo2025explaining}. 
+However, despite their predictive strength, these models often lack transparency and explainability—factors essential for building trust and enabling successful real-world deployment \cite{dehrouyeh2025pruning}. These limitations underscore the need for forecasting approaches that balance accuracy with interpretability to ensure dependable decision-making in energy management.
+
+A wide range of machine learning architectures have been developed for energy consumption forecasting, progressing from recurrent neural networks such as Long Short-Term Memory (LSTM) \cite{Mohammadi202586746} and Gated Recurrent Unit (GRU) models \cite{AbdElLatif20256233}, which effectively capture temporal dependencies in sequential data, to convolution-based approaches such as the Temporal Convolutional Network (TCN) that leverage dilated causal convolutions for efficient multi-scale pattern extraction \cite{Lea20171003, Zhao20252883, l2022transformer}. More recently, transformer-based architectures such as the Informer \cite{Gong2022}, Autoformer \cite{Yu2024789}, and the Time-Series Transformer (TST) \cite{Liu2025} have been introduced to improve long-range dependency modeling and scalability in electrical load forecasting. The Temporal Fusion Transformer (TFT) \cite{Lim20211748, Zheng2023} is notable for combining high forecasting accuracy with intrinsic interpretability through variable selection networks and attention mechanisms. Similarly, the Neural Basis Expansion Analysis for Time Series (N-BEATS) model \cite{Oreshkin2020, Hu2024232} provides competitive accuracy while decomposing predictions into trend and seasonality components, offering interpretable outputs. Probabilistic forecasting frameworks such as Deep AutoRegressive (DeepAR) models \cite{Qiu20241201, Ip202383} further extend this landscape by enabling uncertainty-aware predictions.
+
+While these benchmark models have achieved state-of-the-art accuracy, they typically rely on post-hoc explanation methods such as SHAP or LIME, which are computationally demanding and sometimes unstable due to their reliance on sampling or approximation strategies \cite{chen2023algorithms, covert2021improving, jethani2022fastshap, noorchenarboo2025explaining}. These limitations have been widely recognized in the interpretability literature and motivate the development of forecasting approaches with intrinsic, low-overhead explanations. A few models have introduced partial forms of intrinsic interpretability: TFT provides variable-level attention weights \cite{Lim20211748}, N-BEATS decomposes outputs into trend and seasonality components \cite{Oreshkin2020}, and SENN assigns global feature weights \cite{AlvarezMelis20187775}. However, these approaches capture only part of the interpretability spectrum, focusing on either feature-level or temporal-level explanations. None provides unified, end-to-end explainability across both dimensions. %DEPICT addresses this gap by offering simultaneous feature- and time-resolved attributions within the prediction process.
+
+In this paper, we propose DEPICT, an explainable deep learning architecture for multi-horizon energy forecasting that combines high predictive accuracy with intrinsic interpretability. DEPICT processes each feature independently through convolutional encoders initialized with human-readable kernels, integrates hierarchical temporal attention for multi-scale dependencies, and combines these with a dual-path prediction head that separates structured patterns from adaptive level shifts. Experimental results across five energy datasets demonstrate that DEPICT achieves state-of-the-art forecasting accuracy while providing stable, per-feature and per-time explanations directly within the prediction process. The main contributions of this work are threefold:
+\begin{itemize}
+    \item We propose DEPICT, a novel deep learning approach that integrates interpretable, handcrafted convolutional kernels with hierarchical temporal attention and a dual-path prediction mechanism, enabling the simultaneous capture of multi-scale temporal structures and recent level shifts.  
+
+    \item We embed intrinsic explainability directly into the forecasting process through feature- and time-specific attribution mechanisms, removing the need for computationally expensive and potentially unstable post-hoc methods.  
+
+    \item Extensive evaluation through comprehensive empirical studies on real-world energy consumption datasets shows that DEPICT outperforms established benchmarks in predictive accuracy while providing consistent explanations at both global (feature) and local (feature-time) levels.  
+\end{itemize}
+
+The remainder of this paper is organized as follows: Section \ref{sec:RelatedWork} reviews related work in deep learning-based energy forecasting and interpretability. Section \ref{sec:Methodology} details the DEPICT architecture and its components. Section \ref{sec:Results} discusses the results, comparing DEPICT with benchmark methods. Finally, Section \ref{sec:Conclusion} concludes the paper and outlines directions for future work.
+
+
+
+\section{Related Work}\label{sec:RelatedWork}
+
+This section surveys recent energy consumption forecasting approaches, focusing on high-performing benchmarks against which we compare our method. We group prior works into two broad categories: (i) conventional deep learning models, including RNNs, CNNs, TCNs, and probabilistic or hybrid approaches such as DeepAR and N-BEATS; and (ii) transformer-based models, including Informer, Autoformer, the TFT, and the TST.
+
+\subsection{Conventional deep learning models}
+RNNs and their variants, particularly LSTM and GRU models, remain foundational for load forecasting due to their ability to capture temporal dependencies. Many studies have enhanced these architectures with attention mechanisms, feature selection, and preprocessing pipelines to boost both accuracy and interpretability in energy-related applications \cite{Xu2022, Gao2021, Yaprakdal2023, Michalakopoulos2025}. Wu et al.~\cite{Wu2022} applied SHAP post-hoc to attribute feature contributions within a coupled feature-construction, multi-task LSTM framework for forecasting demand in regional integrated energy systems; the post-hoc SHAP analysis supported interpretability but did not integrate into training. Xu et al.~\cite{Xu2022} developed a multivariable LSTM encoder--decoder with mixture attention for multi-quantile residential electricity load forecasting, while Gao et al.~\cite{Gao2021} enhanced LSTM encoder--decoders with hidden-state and feature-level attention to highlight temporal focus and feature importance in residential load prediction. Yaprakdal et al.~\cite{Yaprakdal2023} integrated multi-stage feature selection with LSTM variants for mid-term multivariate load forecasting, employing LIME for local interpretability. Michalakopoulos et al.~\cite{Michalakopoulos2025} first tuned LSTM/BiLSTM/GRU models per customer and then applied SHAP and LIME post-hoc to interpret predictions. Abd~El-Latif et al.~\cite{AbdElLatif20256233} compared LSTM, GRU, and vanilla RNNs for vehicle energy consumption forecasting in sustainable cities, finding LSTM to be the most accurate. El-Rashidy et al.~\cite{ElRashidy2025} combined LSTM and GRU in a multitask digital twin--fog computing framework for transformer health monitoring and load index prediction, achieving both global and local explainability using SHAP and LIME post-hoc. In contrast to these works—which explain otherwise opaque RNNs using post-hoc tools (SHAP/LIME)—our DEPICT model embeds per-feature and per-time-step attributions directly in the forward pass, yielding intrinsic, stable explanations with no additional inference cost.
+
+CNNs and TCNs model local and multi-scale temporal patterns, often within hybrid architectures tailored to energy forecasting tasks. Fan et al.~\cite{Fan2025} applied a CNN–LSTM hybrid for building cooling load forecasting, removing pooling layers to preserve positional information and using Grad-Absolute-CAM for feature selection. Cavus et al.~\cite{Cavus2025} combined CNN-based spatial feature extraction with an attentive LSTM for forecasting renewable energy demand under fluctuating supply conditions. Sarker et al.~\cite{Sarker2024} extended CNN–GRU models for smart building energy load forecasting with particle swarm optimization, SHAP-based interpretation, and a federated learning framework to ensure data privacy. Cai et al.~\cite{Cai2024} adopted a graph convolutional network to predict chiller energy consumption by embedding empirical and operational knowledge into spatiotemporal structures. Li et al.~\cite{Li2025} developed a spatiotemporal fusion framework for electricity load forecasting, integrating CNN for spatial features, BiLSTM for temporal dependencies, and an improved self-attention mechanism, with SHAP and feature deletion analyses verifying the importance of electricity price and meteorological variables, which were shown to be key drivers of energy consumption patterns. For TCN-based methods, Zhao et al.~\cite{Zhao20252883} combined dimensionality reduction with TCN and Extreme Gradient Boosting for multi-day electricity demand forecasting, while Kong et al.~\cite{Kong2025} integrated variational mode decomposition, TCN, and attention-enhanced LSTM in a federated learning setup for carbon emission estimation. Cui et al.~\cite{Cui2024} proposed a two-stage decomposition with BiLSTM–temporal pattern attention and TCN-based error correction to improve robustness in short-term electricity load forecasting.
+
+Probabilistic and hybrid models such as DeepAR and N-BEATS have been adapted to various energy load forecasting scenarios. Qiu et al.~\cite{Qiu20241201} enhanced DeepAR with k-nearest neighbor attention for short-term electricity consumption forecasting, dynamically weighting the influence of neighboring regions, while Ip et al.~\cite{Ip202383} found DeepAR to be among the most accurate models for building cooling load prediction when compared to LSTM and Prophet. For N-BEATS, Zhihui et al.~\cite{Zhihui20241836} combined it with TFT by feeding decomposed trend and seasonality components into the model for electricity load forecasting, and Hu et al.~\cite{Hu2024232} integrated discrete wavelet transform with an inverse attention–enhanced N-BEATS to stabilize fluctuations and dynamically weight meteorological variables. Huang et al.~\cite{Huang20223284} blended LSTM and N-BEATS outputs to leverage both sequential dependency modeling and trend–seasonality decomposition for electricity demand forecasting. Oreshkin et al.~\cite{Oreshkin2021} demonstrated that N-BEATS can achieve accurate electricity demand forecasts without preprocessing when combined with bias reduction, and Shaikh et al.~\cite{Shaikh2022} extended N-BEATS for interpretable short-term electricity load forecasting across large customer bases by integrating covariates for past and future dependencies.
+
+Conventional deep learning approaches, including RNNs, CNNs, TCNs, and hybrid probabilistic methods, have demonstrated strong forecasting accuracy and introduced partial interpretability through decomposition or post-hoc analyses (e.g., SHAP, LIME). However, these explanations are external to the models, often unstable, and computationally expensive \cite{chen2023algorithms, noorchenarboo2025explaining}. Moreover, they rarely provide fine-grained attribution across both features and time steps. This limitation motivated the development of our DEPICT model, which is intrinsically interpretable and capable of delivering both accuracy and transparency.
+
+\subsection{Transformer-based Models}
+Recent transformer-based architectures, such as Informer and Autoformer, have been adapted to energy load forecasting with domain-specific enhancements. Gong et al.~\cite{Gong2022} applied Informer to district heating load forecasting by integrating meteorological and environmental variables with relative position encoding, while Liu et al.~\cite{Liu2022} enhanced Informer for electricity demand forecasting by concatenating outputs with explicit daily periodic load values to capture cyclical patterns. Zhang et al.~\cite{Zhang2024} further optimized Informer’s prediction step sizes to address thermal inertia effects in district heating, and Wang et al.~\cite{Wang2023} combined LSTM and Informer in an ensemble for electricity load forecasting, assigning each to short- and long-term dependencies, respectively. In Autoformer-based work, Fan and Li~\cite{Fan2024171} introduced hidden-state trend extraction and Nystrom attention to improve accuracy in short-term electricity load forecasting, while Yu et al.~\cite{Yu2024789} modeled periodic load patterns through decomposition–reconstruction with multi-factor attention incorporating meteorological data. Wang et al.~\cite{Wang2024196347} proposed a Multi-Scaler Hybrid Autoformer that embeds multi-scale decomposition with hybrid attention to capture both global and local dependencies, and Moustati and Gherabi~\cite{Moustati2025623} benchmarked Autoformer against other transformer variants, demonstrating a favorable efficiency–accuracy trade-off for electricity load forecasting.
+Transformer-based temporal fusion and sequence modeling approaches, including TFT and TST, have been increasingly adopted for energy forecasting due to their ability to integrate heterogeneous data, handle multi-horizon predictions, and offer interpretability. 
+
+Mohammadi et al.~\cite{Mohammadi202586746} evaluated LSTM, DeepAR, TFT, and TimeLLM for short-term electricity load forecasting with exogenous variables, using SHAP permutation importance to rank features. Nazir et al.~\cite{Nazir2023} applied TFT for multi-horizon residential load forecasting, integrating diverse data sources and outperforming LSTM-based baselines, while Zheng et al.~\cite{Zheng2023} decomposed daily load profiles into interpretable subsequences before input to TFT to visualize variable importance. Yu et al.~\cite{Yu2024} improved day-ahead cooling load forecasting by clustering daily patterns and feeding them as structured inputs to TFT, and Ferreira et al.~\cite{Ferreira2025} employed TFT for substation load forecasting, leveraging its variable selection and temporal fusion layers. Hu et al.~\cite{Hu2025878} integrated TFT with a soft actor--critic reinforcement learning framework for energy system scheduling. 
+In the TST family, Liu et al.~\cite{Liu2025} proposed BLformer, an enhanced Patch-TSTransformer with sparse attention and dilated CNN (DCNN) modules to capture local and global time–frequency patterns. Cen and Lim~\cite{Cen202419553} developed a multi-task PatchTCN–TST for coupled floor-level electricity load and indoor environmental forecasting in buildings, demonstrating the capability of transformer-based models to support fine-grained energy management. Ma et al.~\cite{Ma2025} integrated transformer self-attention with GRU in a predictive control framework for data center cooling optimization. Tan et al.~\cite{Tan20256418} combined empirical mode decomposition, improved TCN, and enhanced transformer architectures for high-volatility railway traction load forecasting. Bouhamed et al.~\cite{Bouhamed2025} extended transformer encoder–decoders for probabilistic load forecasting, generating uncertainty-aware predictions for multiple horizons.
+
+Transformer-based models represent the current state-of-the-art in energy forecasting, excelling at modeling complex dependencies and integrating heterogeneous inputs. Some methods, such as TFT, incorporate elements of intrinsic interpretability (e.g., variable selection networks), while others, such as Autoformer and N-BEATS, highlight trend–seasonality structures. Nevertheless, these explanations remain limited in scope, lacking per-feature and per-time attribution and still relying on post-hoc validation. This gap underscores the need for our DEPICT model, which unifies state-of-the-art accuracy with intrinsic, fine-grained interpretability.
+
+
+
+
+
+
+\section{Methodology}
+\label{sec:Methodology}
+
+The proposed \textbf{Dilated Explainable Pattern Integration via Convolution and Temporal Attention (DEPICT)} model is designed for multi-feature energy consumption forecasting, combining \emph{predictive accuracy} with \emph{intrinsic interpretability}. The architecture, as illustrated in (Figure~\ref{fig:depict_flowchart}, consists of five main components: feature-specific interpretable convolutional encoders, temporal attention layers, a feature-attention fusion module, an aggregation MLP, and an adaptive bias network. The first three operate independently per feature, extracting interpretable temporal patterns, highlighting the most relevant time steps, and assigning per-sample importance scores. This separation prevents interference between heterogeneous features and enables direct attribution of contributions.
+
+The aggregation MLP and adaptive bias network jointly form the final prediction. The aggregation MLP is the only stage where information from all features is combined, learning cross-feature interactions from the fused temporal contributions. In parallel, the adaptive bias network estimates short-term level effects directly from the most recent observations, improving forecast calibration. Summing the outputs of these two paths yields the $H$-step forecast. This modular design allows the model to capture both structured temporal patterns and recent-level shifts, while providing interpretable outputs at both the feature and time-step levels.
+
+The energy forecasting dataset consists of continuous multivariate time-series data represented as
+\[
+\mathbf{D} = [\mathbf{x}_{1}, \mathbf{x}_{2}, \dots, \mathbf{x}_{N}] \in \mathbb{R}^{N \times F},
+\]
+where \(N\) is the total number of time steps and \(F\) is the number of features. 
+A sliding-window approach is then applied to generate overlapping input–output pairs for supervised learning. 
+For each sample, the \(T\) consecutive time steps of all features form the input window $\mathbf{X}$, and the subsequent \(H\) time steps of the target variable (energy) define the forecasting horizon $\widehat{\mathbf{Y}}$:
+\[
+\mathbf{X} = [\mathbf{x}_{t-T+1}, \dots, \mathbf{x}_{t}] \in \mathbb{R}^{T \times F}, 
+\qquad 
+\widehat{\mathbf{Y}} = [y_{t+1}, \dots, y_{t+H}] \in \mathbb{R}^{H}.
+\]
+Given this windowed representation, the model processes each feature through the first three stages---convolutional encoding, temporal attention, and feature-attention fusion---to extract interpretable temporal representations. These outputs are aggregated by the MLP to model cross-feature interactions. In parallel, the adaptive bias network estimates short-term level shifts from the most recent observations. The final \(H\)-step forecast is obtained by combining the aggregated pattern-based output with the adaptive bias estimate.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{01.Depict.pdf}
+    \caption{Overall architecture of the DEPICT model. Each feature is encoded independently with interpretable convolutional kernels and temporal attention, then fused via learned feature attention for forecasting.}
+    \label{fig:depict_flowchart}
+\end{figure}
+
+\subsection{Interpretable Convolutional Encoders}
+\label{subsec:conv_encoders}
+
+The first stage processes each input feature independently without shared convolutional weights, preserving feature-specific patterns essential for interpretability and accuracy.
+For each feature sequence $x \in \mathbb{R}^{1 \times T}$, a stack of $L$ one-dimensional convolutions is applied. Each convolution uses a dilation factor $d$ to enlarge the receptive field without reducing temporal resolution, with symmetric padding applied to preserve sequence length. The transformation at layer $l$ is given by
+\begin{equation}
+h^{(l)} = \phi \!\left( \mathrm{BN}\!\big( W^{(l)} *_{d} \, h^{(l-1)} \big) \right),
+\label{eq:conv_layer_step}
+\end{equation}
+where $h^{(0)} = x$ is the input to the first layer, $W^{(l)}$ are the learnable convolutional kernels, $*_{d}$ denotes convolution with dilation $d$, $\mathrm{BN}(\cdot)$ is batch normalization, and $\phi(\cdot)$ is the activation function. 
+
+After $L$ layers, the encoder produces the representation
+\begin{equation}
+H = h^{(L)} \in \mathbb{R}^{C \times T},
+\label{eq:conv_encoder_output}
+\end{equation}
+where $C$ is the number of output channels (i.e., distinct convolutional filters or latent pattern detectors). The sequence $H$ serves as the input to the temporal attention layer.
+
+A distinctive property of these encoders is their kernel initialization. Instead of starting from random weights, each filter is seeded with a \emph{human-recognizable temporal pattern} relevant to time-series analysis. For illustration, three representative initialization patterns are shown in Figure~\ref{fig:all_graphs}. 
+The \emph{Gaussian} kernel smooths local variations (Figure~\subref{fig:gaussian}), 
+$g(x) = \exp\!\left(-x^2 / (2\sigma^2)\right)$.  
+\noindent The \emph{Derivative of Gaussian} emphasizes rapid changes and edge-like structures (Figure~\subref{fig:derivative}), 
+$g'(x) = -\tfrac{x}{\sigma^2}\exp\!\left(-x^2 / (2\sigma^2)\right)$.  
+\noindent Finally, the \emph{Spike} kernel detects short-lived impulses (Figure~\subref{fig:spike}), implemented as a narrow window with small negative surrounds. These initializations give the network a meaningful starting point for pattern extraction while remaining fully trainable to adapt to the data. The complete set of kernel initialization patterns is included in Appendix~\ref{app:kernels}.
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_gaussian.pdf}
+\caption{Gaussian}
+\label{fig:gaussian}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_derivative.pdf}
+\caption{Derivative of Gaussian}
+\label{fig:derivative}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_spike.pdf}
+\caption{Spike}
+\label{fig:spike}
+\end{subfigure}
+
+\caption{Examples of predefined kernel shapes used for initialization in the convolutional encoders. Each kernel is fully trainable but initialized with a pattern that has clear temporal meaning.}
+\label{fig:all_graphs}
+\end{figure}
+
+
+
+\subsection{Temporal Attention Layers}
+\label{subsec:temporal_attention}
+
+The temporal attention layer takes as input the convolutional encoder output 
+$H \in \mathbb{R}^{C \times T}$ from Eq.~\ref{eq:conv_encoder_output}. Since 
+attention operates over the sequence dimension, $H$ is first transposed to
+\[
+E = \mathrm{Transpose}(H) \in \mathbb{R}^{T \times C}.
+\]
+
+The sequence is then projected into \emph{queries}, \emph{keys}, and \emph{values}:
+\[
+Q = E W_Q, 
+\quad K = E W_K, 
+\quad V = E W_V,
+\]
+where $W_Q, W_K, W_V \in \mathbb{R}^{C \times C}$ are learnable weight matrices.
+
+Scaled dot-product attention is applied:
+\[
+A = \mathrm{softmax}\!\left( \frac{Q K^\top}{\sqrt{C}} \right),
+\quad U = A V,
+\]
+where $A \in \mathbb{R}^{T \times T}$ contains the attention weights and 
+$U \in \mathbb{R}^{T \times C}$ is the reweighted sequence.
+
+The attended output is then passed through an output projection $W_O$, combined 
+with the residual input $E$, and regularized with dropout before normalization:
+\[
+R = \mathrm{LayerNorm}\!\left( E + \mathrm{Dropout}(U W_O) \right),
+\quad W_O \in \mathbb{R}^{C \times C}.
+\]
+
+Finally, the normalized sequence is reduced to a single channel per feature by a 
+linear projection:
+\begin{equation}
+S = R W_P, 
+\quad W_P \in \mathbb{R}^{C \times 1}, 
+\quad S \in \mathbb{R}^{T}.
+\label{eq:temporal_attention_output}
+\end{equation}
+
+Thus, the temporal attention layer produces a compact encoding $S$ that 
+integrates long-range dependencies, includes residual connections and dropout 
+for stability, and preserves alignment with the input sequence. The output $S$ 
+is then passed to the feature attention fusion module.
+
+
+\subsection{Feature Attention Fusion}
+\label{subsec:feature_attention}
+
+This stage quantifies feature importance using learnable weights that represent the relative contribution of each feature across time. This stage takes as input the \emph{encoded features} 
+$\{S_f\}_{f=1}^F$, where each $S_f \in \mathbb{R}^{T}$ is the sequence produced 
+by the temporal attention layer for feature $f$. 
+
+For each feature sequence $S_f$, a small MultilLyer Perceptron (MLP) generates 
+a scalar logit:
+\[
+\ell_f = \mathrm{MLP}(S_f).
+\]
+
+These logits are normalized across all $F$ features using a softmax to obtain 
+attention weights:
+\[
+\alpha_f = \frac{\exp(\ell_f)}{\sum_{j=1}^{F} \exp(\ell_j)},
+\quad
+\sum_{f=1}^{F} \alpha_f = 1.
+\]
+
+Each weight $\alpha_f$ represents the \textbf{feature importance score} for feature $f$. 
+It indicates how strongly that feature contributes to the forecast for the current input sample. 
+Each weight is then broadcast along the temporal dimension and multiplied with the corresponding encoded feature $S_f$ to produce the 
+\emph{temporal contribution} for $t=1,\dots,T$:
+\begin{equation}
+C_f(t) = \alpha_f \, S_f(t),
+\label{eq:feature_contribution}
+\end{equation}
+
+The outputs of this stage are two interpretable quantities that form the intrinsic explanations of the model:
+\begin{enumerate}
+    \item the feature importance vector $\boldsymbol{\alpha} = [\alpha_1, \ldots, \alpha_F]$, summarizing per-feature relevance; 
+    \item the temporal contribution matrix $\{C_f(t)\}$, describing how each feature’s influence evolves over time. 
+\end{enumerate}
+
+\subsection{Aggregation MLP}
+\label{sec:mlp_aggregation}
+
+The aggregation stage is the only stage where information from all features is
+combined. The temporal contributions $\{C_f\}_{f=1}^F$, with each
+$C_f \in \mathbb{R}^{T}$ from Eq.~\ref{eq:feature_contribution}, are
+concatenated and flattened into a single vector
+\begin{equation}
+z \;=\; \mathrm{vec}\!\big([C_1,\ldots,C_F]\big) \in \mathbb{R}^{F T}.
+\label{eq:aggregation_input}
+\end{equation}
+
+This vector is passed through MLP consisting of a 
+sequence of hidden blocks, where each block follows the order
+\emph{Linear projection} $\rightarrow$ \emph{LayerNorm} $\rightarrow$
+\emph{ReLU} $\rightarrow$ \emph{Dropout}. 
+
+Let the hidden layer sizes be $(h_1,\ldots,h_L)$. The input dimension is
+$d_0 = FT$, where $F$ is the number of features and $T$ is the sequence length.
+For block $l = 1,\ldots,L$, the computations are:
+\begin{align}
+u^{(l)} &= h^{(l-1)} W_l + b_l,
+\qquad W_l \in \mathbb{R}^{d_{l-1}\times h_l}, \; d_{l-1} =
+\begin{cases}
+FT & l=1, \\
+h_{l-1} & l>1,
+\end{cases} \\
+\tilde{u}^{(l)} &= \mathrm{LayerNorm}\!\big(u^{(l)}\big), \\
+h^{(l)} &= \mathrm{Dropout}\!\left( \mathrm{ReLU}\!\big(\tilde{u}^{(l)}\big) \right).
+\end{align}
+
+Thus, the first block maps from $\mathbb{R}^{FT}$ to $\mathbb{R}^{h_1}$ 
+(e.g., $480 \to 32$ when $F=10$ and $T=48$), the second from 
+$\mathbb{R}^{h_1}$ to $\mathbb{R}^{h_2}$ (e.g., $32 \to 16$), and so on.
+
+Finally, a linear output layer maps the last hidden representation to the
+$H$-step ahead forecast:
+\begin{equation}
+\hat{y}_{\text{pattern}} \;=\; h^{(L)} W_{\mathrm{out}} + b_{\mathrm{out}},
+\qquad W_{\mathrm{out}} \in \mathbb{R}^{h_L \times H}.
+\label{eq:pattern_forecast}
+\end{equation}
+
+% In implementation, all linear layers may include biases (controlled by a configuration flag), LayerNorm is applied per sample over the feature dimension, and dropout is applied after the ReLU in each hidden block.
+
+\subsection{Adaptive Bias Network}
+\label{sec:adaptive_bias_network}
+
+The adaptive bias network models short-term level shifts that may result from concept drift or sudden changes in recent data. It operates in parallel with the main path and adjusts the forecast based on the most recent observations. Given the input window
+$X \in \mathbb{R}^{T \times F}$, the last
+\[
+L_b = \min(\text{bias\_window\_size}, T)
+\]
+time steps from all $F$ features are extracted. These are flattened into
+\begin{equation}
+r \in \mathbb{R}^{F L_b},
+\label{eq:bias_input}
+\end{equation}
+where $r$ concatenates the most recent $L_b$ observations across all features.
+
+This vector $r$ is passed through a two-layer feedforward network with a hidden
+dimension $h_b$. The structure of the network is
+\[
+r \;\;\rightarrow\;\; \mathrm{Linear} \;\rightarrow\; \mathrm{LayerNorm}
+\;\rightarrow\; \mathrm{ReLU} \;\rightarrow\; \mathrm{Dropout}
+\;\rightarrow\; \mathrm{Linear},
+\]
+producing the $H$-step bias estimate
+\begin{equation}
+\hat{y}_{\text{bias}} \in \mathbb{R}^{H}.
+\label{eq:bias_forecast}
+\end{equation}
+
+%\paragraph{Dual-path prediction.}
+Because DEPICT generates forecasts through two complementary streams—a pattern-based path and an adaptive bias path—the final output is obtained by combining both components Eq.~\ref{eq:pattern_forecast}:
+\begin{equation}
+\widehat{y} \;=\; \hat{y}_{\text{pattern}} \;+\; \hat{y}_{\text{bias}}.
+\label{eq:final_forecast}
+\end{equation}
+
+Here $\hat{y}_{\text{pattern}}$ captures structured temporal dynamics, while
+$\hat{y}_{\text{bias}}$ accounts for recent-level shifts in the data.
+
+
+\section{Results and Discussion} \label{sec:Results}
+This section presents the empirical evaluation of DEPICT. We first describe the datasets, baselines, and hyperparameter tuning process used for model comparison. Then, forecasting accuracy across multiple metrics is reported, followed by statistical tests to assess the significance of observed differences. Next, the validity of DEPICT’s intrinsic feature attributions is evaluated by comparing them with SHAP, and temporal feature importance is analyzed. Finally, ablation studies are conducted to quantify the contribution of key architectural components. Together, these analyses provide a comprehensive assessment of DEPICT’s predictive performance, interpretability, and robustness across all experimental settings.
+
+% \subsection{Datasets and Preprocessing}\label{sec:datasets}
+\subsection{Datasets, Baselines, and Hyperparameter Tuning}
+To evaluate the effectiveness of DEPICT across diverse real-world load profiles, we use five hourly energy consumption time series representing distinct end uses. The residential series, obtained from local distribution company and spanning three years, is paired with hourly weather observations from Environment and Climate Change Canada \cite{weather_canada_historical_data}. The remaining four series—representing an educational facility, a food service facility, a medical clinic, and a retail store—are sourced from the Building Data Genome Project 2 \cite{Miller2020yc}, each covering a two-year period with weather covariates included in the repository.
+
+In all experiments, DEPICT and all comparison algorithms receive the preceding \(48\,\mathrm{h}\) of consumption and weather inputs and forecast the subsequent \(24\,\mathrm{h}\) of load, a day-ahead long-horizon setting. Each dataset is divided chronologically into 70\% training, 15\% validation, and 15\% test segments to prevent information leakage across time. Prior to model training, each input variable is scaled to \([0,1]\) using min--max scaling fit on the training split and applied unchanged to validation and test data, which stabilizes optimization and makes feature-contribution magnitudes comparable across datasets. 
+
+% \subsection{Baseline Models and Hyperparameter Tuning}\label{sec:models_hpo}
+
+DEPICT is benchmarked against nine state-of-the-art forecasting approaches---GRU \cite{cho2014learning}, LSTM \cite{hochreiter1997long}, TCN \cite{bai2018empirical}, TST \cite{zerveas2021transformer}, TFT \cite{lim2021temporal}, Informer \cite{zhou2021informer}, Autoformer \cite{wu2021autoformer}, N-BEATS \cite{oreshkin2019n}, and DeepAR \cite{salinas2020deepar}. For each of the five datasets, all neural models are tuned via the Tree-structured Parzen Estimator (TPE) \cite{bergstra2011algorithms} to minimize validation loss.
+
+Across end-use types, recurrent models (GRU, LSTM) consistently favored shallow architectures, typically 1--3 layers with 64--128 hidden units. Their best settings also included dropout between 0.11--0.42, learning rates of \(10^{-3}\)--\(10^{-2}\), and batch sizes of 32--64. For convolutional approaches, TCNs converged to 2--5 layers with 96--128 filters, kernel sizes of 5--7, dropout of 0.12--0.19, and learning rates in the range of \(10^{-4}\)--\(10^{-3}\).
+
+Transformer-style models showed somewhat different preferences. TST and TFT generally selected embedding dimensions of 64--256, with 4--7 attention heads, 2--4 encoder layers, and dropout of 0.17--0.26. Informer and Autoformer converged on 2--4 layers with embeddings of 128--256 and dropout of 0.11--0.26. Among non-transformer baselines, N-BEATS employed 2--4 blocks per stack (trend--seasonal or generic), \(\theta\)-dimensions of 4--8, and 128--192 hidden units, while DeepAR favored 2--4 layers of 128--256 units with dropout of 0.10--0.25.
+
+Moving from the benchmark models to our proposed method, DEPICT, we conducted hyperparameter optimization under two scenarios: kernels initialized completely at random and kernels initialized with predefined human-readable shapes. For random initialization, as shown in Figure~\ref{fig:hp_random}, hidden channels, batch size, and number of layers emerged as the most influential hyperparameters, while kernel type is not relevant because random initialization does not assign any specific structure or pattern to the kernels. In contrast, Figure ~\ref{fig:hp_predefined} demonstrates that when predefined kernels are used, kernel type becomes the dominant factor, surpassing hidden channels and batch size in relative importance. Across datasets, optimization with random initialization yielded kernel sizes between 3 and 25, 4–6 layers, hidden channels ranging from 16 to 48, dropout rates of 0.11–0.33, and batch sizes from 16 to 112. With predefined initialization, Laplacian, spike, and derivative of Gaussian kernels (see Appendix~\ref{app:kernels} for the full kernel library and visualizations) are selected most often, with kernel sizes between 3 and 33, 2–6 layers, hidden channels ranging from 16 to 128, dropout rates of 0.24–0.43, and batch sizes from 64 to 128. These findings confirm that kernel type is a core component of DEPICT’s architecture: we expect that different kernel families influence interpretability by constraining the patterns the model can initially capture.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{03. hyperparam_importance_DEPICT_bias_True_random_True.pdf}
+    \caption{Random kernel initialization}
+    \label{fig:hp_random}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{03. hyperparam_importance_DEPICT_bias_True_random_False.pdf}
+    \caption{Predefined human-readable kernel initialization}
+    \label{fig:hp_predefined}
+  \end{subfigure}
+\caption{Hyperparameter importance analysis for DEPICT under two initialization strategies. 
+(a) Random initialization, where capacity-related parameters dominate. 
+(b) Predefined initialization, where kernel type becomes the most influential factor.}
+  \label{fig:hp_importance_compare}
+\end{figure}
+
+
+
+\subsection{Forecasting Accuracy Across Metrics}\label{sec:accuracy_metrics}
+
+Figure~\ref{fig:performance_comparison} compares forecasting accuracy across four evaluation metrics for all nine benchmark models and the two DEPICT variants. For clarity, we denote the version of DEPICT with \emph{predefined initialization} as \textbf{DEPICT-P} and the version with \emph{random initialization} as \textbf{DEPICT-R}. In DEPICT-P, convolutional kernels are initialized with human-readable shapes (e.g., Laplacian, spike), but remain fully trainable during optimization.
+
+DEPICT-R achieves the strongest overall performance, attaining the lowest Mean Squared Error (MSE = 0.0044), lowest Mean Absolute Error (MAE = 0.0443), highest coefficient of determination ($R^2 = 0.6684$), and the lowest symmetric mean absolute percentage error (SMAPE = 17.2\%). These results confirm that unconstrained initialization enables DEPICT-R to capture complex temporal dynamics more effectively than all baseline models, including well-performing recurrent networks such as GRU and LSTM.
+
+DEPICT-P also performs competitively across all datasets. While slightly less accurate than DEPICT-R, it consistently outperforms transformer-based baselines (e.g., Informer, Autoformer, TST, and TFT) and achieves performance comparable to recurrent networks. For instance, DEPICT-P reaches an MSE of 0.0048 and MAE of 0.0472, which are nearly identical to GRU (MSE = 0.0048, MAE = 0.0471), but with a lower SMAPE of 18.7\% compared to 20.2\% for GRU. This demonstrates that even when kernels are initialized with human-readable shapes, DEPICT-P remains highly competitive while embedding interpretable inductive biases. This level of accuracy, combined with its intrinsic interpretability, makes DEPICT-P the preferred variant for detailed explainability analysis presented in later sections.
+
+Overall, these results establish DEPICT as the most accurate method among all evaluated models. DEPICT-R provides the best predictive accuracy across metrics, while DEPICT-P still delivers state-of-the-art performance relative to established benchmarks, highlighting the robustness of the architecture under different initialization strategies.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{subcaptiongroup}
+    \begin{subfigure}[b]{0.48\linewidth}
+      \includegraphics[width=\linewidth]{04.MSE.pdf}
+      \caption{Mean Squared Error (MSE)}
+      \label{fig:perf_mse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+      \includegraphics[width=\linewidth]{04.MAE.pdf}
+      \caption{Mean Absolute Error (MAE)}
+      \label{fig:perf_mae}
+    \end{subfigure}
+
+    \vspace{1em}
+
+    \begin{subfigure}[b]{0.48\linewidth}
+      \includegraphics[width=\linewidth]{04.R2.pdf}
+      \caption{\(R^2\) score}
+      \label{fig:perf_r2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+      \includegraphics[width=\linewidth]{04.SMAPE.pdf}
+      \caption{Symmetric Mean Absolute Percentage Error (SMAPE)}
+      \label{fig:perf_smape}
+    \end{subfigure}
+  \end{subcaptiongroup}
+  \caption{Comparison of forecasting performance across benchmarks and the two DEPICT variants: DEPICT-P (predefined initialization) and DEPICT-R (random initialization).}
+  \label{fig:performance_comparison}
+\end{figure}
+
+
+
+% \subsubsection{Statistical Comparison between DEPICT and Other Approaches}\label{sec:stat_tests}
+To confirm that the observed performance differences are statistically significant, we conducted a detailed comparison between DEPICT-P and all baseline models. In the remainder of this subsection, the focus is on the DEPICT-P variant, as although DEPICT-R achieved the strongest overall accuracy, DEPICT-P provides a better balance between predictive performance and interpretability, due to its predefined kernel initialization yielding more reliable attributions. 
+For each test sample, we obtain two residuals: the absolute error of DEPICT-P and the absolute error of a baseline model. These residuals are compared pair by pair across all samples using a two-sided paired $t$-test. Because multiple comparisons are performed across models, we applied standard corrections (Bonferroni, Holm, and Benjamini–Hochberg) to control the family-wise error rate and false discovery rate. In all cases, the corrected $p$-values remain below $0.01$, confirming that DEPICT-P consistently achieves significantly lower errors than all nine baselines. Since statistical significance is uniform, we omit $p$-values and instead emphasize descriptive statistics and effect sizes, which provide a clearer picture of the magnitude and consistency of the improvements.
+
+Table~\ref{tab:statistical_comparison} presents a detailed statistical comparison of model prediction errors across all baselines and DEPICT variants. The first four columns (\textit{Mean Abs}, \textit{Median Abs}, \textit{Std Abs}, and \textit{Mean Rel.\ Error}) summarize the absolute errors directly. For a given model with predictions $\hat{y}_{i}$ and ground truth $y_{i}$, the Mean Relative Error is computed as:
+\[
+\text{Mean Rel.\ Error} = \frac{1}{n}\sum_{i=1}^{n} \frac{e_{i}}{|y_{i}|+\epsilon},
+\]
+where $\epsilon$ is a small constant for numerical stability and $e_i$ the residual.  
+For example, TST records a mean absolute error of 0.0600 and a median of 0.0453, both larger than DEPICT-P’s values of 0.0462 and 0.0313. Its mean relative error of 0.379 further indicates that TST’s forecasts deviate from the ground truth by nearly 38\% on average, compared to only 25\% for DEPICT-P. These results show that DEPICT-P produces smaller typical errors and reduced variability across test samples.
+
+The last column in Table~\ref{tab:statistical_comparison}, \textit{Improvement (\%)}, quantifies how much larger each model’s mean absolute error is compared to DEPICT-P:
+\[
+\text{Improvement (\%)} = 100 \times \frac{\overline{e}_{\text{baseline model}} - \overline{e}_{\text{DEPICT-P}}}{\overline{e}_{\text{DEPICT-P}}},
+\]
+where $\overline{e}$ denotes the mean absolute error. This metric captures the \emph{magnitude} of the performance gap. 
+% The same information is visualized in Figure~\ref{fig:increase_mae} for ease of analysis. 
+Transformer-based baselines exhibit the largest mean absolute error increases: TST is 36.5\% worse, Autoformer 31.4\% worse, and TFT/Informer about 25\% worse. By contrast, recurrent networks such as GRU and LSTM show only about 9–10\% higher mean errors. These findings confirm that DEPICT-P consistently achieves lower forecasting errors than all benchmark models, with statistically significant and practically meaningful improvements across metrics.
+
+
+% By contrast, the last column, \textit{Rank-biserial}, measures how \emph{frequently} DEPICT-P outperforms a comparator across samples. For each sample we compute the signed difference
+% \[
+% d_{i} = e^{\text{DEPICT-P}}_{i} - e^{\text{baseline model}}_{i},
+% \]
+% and count
+% \[
+% n_{-} = \#\{i : d_{i} < 0\} \quad \text{(cases where DEPICT-P is better)}, 
+% \]
+% \[
+% n_{+} = \#\{i : d_{i} > 0\} \quad \text{(cases where the baseline is better)},
+% \]
+% and
+% \[
+% n_{\text{total}} = n_{+} + n_{-}.
+% \]
+% The rank–biserial correlation is then
+% \[
+% r_{\mathrm{rb}} = \frac{n_{+} - n_{-}}{n_{\text{total}}}, 
+% \quad
+% P(\text{DEPICT-P better}) = \frac{n_{-}}{n_{\text{total}}} = \tfrac{1 - r_{\mathrm{rb}}}{2} \times 100\%.
+% \]
+% This statistic ranges from $-1$ to $+1$, where negative values indicate better performance of DEPICT-P relative to the baseline. A value of $-1$ means DEPICT-P outperforms the baseline in all samples, while $+1$ means the opposite. For example, TST yields $r_{\mathrm{rb}}=-0.79$, meaning DEPICT-P achieves lower errors in about 90\% of the samples. N-BEATS shows $r_{\mathrm{rb}}=-0.31$, indicating that DEPICT-P performs better in roughly 65\% of the samples, with the rest exhibiting comparable errors rather than clear superiority of either model.
+% Figure~\ref{fig:effect_size} visualizes this frequency-based comparison, where more negative values represent stronger evidence in favor of DEPICT-P.
+
+As reported in prior studies \cite{chen2023algorithms, noorchenarboo5500798temporal}, model-agnostic explanation techniques such as SHAP and LIME are computationally expensive, particularly for large time-series datasets. Their dependence on extensive background data and repeated model evaluations further increases runtime and limits scalability. In contrast, the proposed DEPICT model generates explanations intrinsically during inference, requiring only a single forward pass through the network. This design eliminates the need for post-hoc sampling or approximation, making the approach significantly faster and more efficient for large-scale forecasting tasks.
+
+
+
+\begin{table}[ht]
+  \centering
+  \caption{\\ Error summaries and MAE improvements relative to DEPICT-P. All paired $t$-tests (with Bonferroni, Holm, and Benjamini–Hochberg corrections) yield $p<0.01$.}
+  \label{tab:statistical_comparison}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Model      & Mean Abs & Median Abs & Std Abs & Mean Rel.\ Error & Improvement (\%) \\
+    \midrule
+    DEPICT-P   & 0.0462  & 0.0313    & 0.0517 & 0.2466        & ------ \\ 
+    TST        & 0.0600  & 0.0453    & 0.0584 & 0.3794        & 36.52  \\
+    Autoformer & 0.0546  & 0.0419    & 0.0563 & 0.3672        & 31.44  \\
+    TFT        & 0.0538  & 0.0401    & 0.0562 & 0.3396        & 25.06  \\
+    Informer   & 0.0566  & 0.0396    & 0.0604 & 0.3293        & 25.00  \\
+    TCN        & 0.0532  & 0.0337    & 0.0618 & 0.2794        & 14.60  \\
+    LSTM       & 0.0477  & 0.0338    & 0.0532 & 0.3002        & 10.28  \\
+    DeepAR     & 0.0516  & 0.0326    & 0.0600 & 0.2529        &  9.31  \\
+    GRU        & 0.0475  & 0.0340    & 0.0509 & 0.3024        &  9.17  \\
+    N-BEATS    & 0.0480  & 0.0316    & 0.0561 & 0.2602        &  5.28  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% \begin{table}[ht]
+%   \centering
+%   \caption{\\ Error summaries and MAE improvements relative to DEPICT-P. All paired $t$-tests (with Bonferroni, Holm, and Benjamini–Hochberg corrections) yield $p<0.01$.}
+%   \label{tab:statistical_comparison}
+%   \begin{tabular}{lrrrrrr}
+%     \toprule
+%     Model      & Mean Abs & Median Abs & Std Abs & Mean Rel.\ Error & Improvement (\%) & Rank-biserial \\
+%     \midrule
+%     DEPICT-P   & 0.0462  & 0.0313    & 0.0517 & 0.2466        & ------    & ------ \\ 
+%     TST        & 0.0600  & 0.0453    & 0.0584 & 0.3794        & 36.52    & $-0.79$     \\
+%     Autoformer & 0.0546  & 0.0419    & 0.0563 & 0.3672        & 31.44    & $-0.59$     \\
+%     TFT        & 0.0538  & 0.0401    & 0.0562 & 0.3396        & 25.06    & $-0.64$     \\
+%     Informer   & 0.0566  & 0.0396    & 0.0604 & 0.3293        & 25.00    & $-0.77$     \\
+%     TCN        & 0.0532  & 0.0337    & 0.0618 & 0.2794        & 14.60    & $-0.38$     \\
+%     LSTM       & 0.0477  & 0.0338    & 0.0532 & 0.3002        & 10.28    & $-0.23$     \\
+%     DeepAR     & 0.0516  & 0.0326    & 0.0600 & 0.2529        &  9.31    & $-0.38$     \\
+%     GRU        & 0.0475  & 0.0340    & 0.0509 & 0.3024        &  9.17    & $-0.26$     \\
+%     N-BEATS    & 0.0480  & 0.0316    & 0.0561 & 0.2602        &  5.28    & $-0.31$     \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+% \begin{figure}[ht]
+%   \centering
+%   \begin{subfigure}[b]{0.49\textwidth}
+%     \includegraphics[width=\linewidth]{05.performance_change.pdf}
+%     \caption{Percentage increase in MAE relative to DEPICT-P}
+%     \label{fig:increase_mae}
+%   \end{subfigure}
+%   \hfill
+%   \begin{subfigure}[b]{0.49\textwidth}
+%     \includegraphics[width=\linewidth]{05.effect_size.pdf}
+%     \caption{Rank-biserial effect sizes vs.\ DEPICT-P}
+%     \label{fig:effect_size}
+%   \end{subfigure}
+%   \caption{Statistical comparison of benchmark models against DEPICT-P. Panel~(a) shows mean-based improvements in MAE; panel~(b) shows rank-biserial correlations, which measure how consistently DEPICT-P achieves lower errors. The two metrics highlight complementary aspects of performance.}
+%   \label{fig:two_statistical_graphs}
+% \end{figure}
+
+\subsection{Validity Assessment of Intrinsic Feature Attributions}
+\label{subsec:validity_fi}
+
+To ensure that the intrinsic explanations produced by DEPICT are both meaningful and aligned with established interpretability practices, we benchmark them against SHAP (SHapley Additive exPlanations) as SHAP is one of the most widely used post-hoc interpretability methods in machine learning and has become a de facto standard in the literature for attributing feature importance. In this study, we use a permutation SHAP variant, which quantifies the contribution of each feature by measuring changes in model output under randomized perturbations \cite{Lundberg2017, strumbelj2010efficient}.
+
+For clarity and to conserve space, we visualise two representative datasets—residential and health—in Figures~\ref{fig:residential_shap} and~\ref{fig:health_shap}. Each figure shows the average feature-importance values across 100 test samples, comparing DEPICT-P’s intrinsic attributions with SHAP’s post-hoc attributions. Both methods highlight the same dominant drivers and yield similar relative rankings among secondary variables, indicating strong alignment between DEPICT’s built-in explanations and an established interpretability benchmark.
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{06.feature_importance_residential.pdf}
+    \caption{Residential dataset}
+    \label{fig:residential_shap}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{06.feature_importance_health.pdf}
+    \caption{Health dataset}
+    \label{fig:health_shap}
+\end{subfigure}
+\caption{Average normalized feature-importance values produced by DEPICT-P and SHAP (Permutation) with $95\%$ confidence intervals, computed as averages over 100 test samples for each dataset.}
+\label{fig:fi_two_datasets}
+\end{figure*}
+
+
+To further support the visual agreement observed in the previous figures, a quantitative comparison between DEPICT-P and SHAP was conducted. To assess the validity of DEPICT-P’s intrinsic feature attributions, we compared them against permutation SHAP using three similarity metrics. For each test sample, feature-importance values are normalized to form probability distributions $p$ (DEPICT-P) and $q$ (SHAP) over the common feature set $\mathcal{F}$:
+\[
+p_i = \frac{|a_i|}{\sum_{j \in \mathcal{F}} |a_j|}, \quad 
+q_i = \frac{|b_i|}{\sum_{j \in \mathcal{F}} |b_j|}, \quad i \in \mathcal{F}.
+\]
+ where \(a_i\) and \(b_i\) denote the raw attribution scores assigned to feature \(i\) 
+by DEPICT-P and SHAP.
+Then, \textit{Bhattacharyya Coefficient (BC)} which measures the overlap between two distributions, is calculated as: 
+\[
+\mathrm{BC}(p,q) = \sum_{i \in \mathcal{F}} \sqrt{p_i q_i}, \quad 0 \leq \mathrm{BC}(p,q) \leq 1,
+\]
+
+As observed from Table~\ref{tab:fi_bc_cos_mad}, across all datasets, BC values are high, ranging from 0.77~$\pm$~0.05 for Education to 0.94~$\pm$~0.02 for Health, indicating consistently strong similarity between DEPICT-P and SHAP.
+
+The next metric, \textit{cosine similarity}, captures the angular alignment between attribution vectors. It is calculated as: 
+\[
+\cos(p,q) = \frac{\sum_{i \in \mathcal{F}} p_i q_i}{\sqrt{\sum_{i \in \mathcal{F}} p_i^2} \, \sqrt{\sum_{i \in \mathcal{F}} q_i^2}}, \quad 0 \leq \cos(p,q) \leq 1,
+\]
+Similar to BC values, cosine values high across all datasets, reaching 0.95~$\pm$~0.04 for Health and remaining above 0.78~$\pm$~0.10 even in Education, which still reflects a very good level of agreement.
+
+Finally, the \textit{Mean Absolute Difference (MAD)} quantifies the average absolute percentage deviation between the two attribution profiles:  
+\[
+\mathrm{MAD}(p,q) = \frac{1}{|\mathcal{F}|} \sum_{i \in \mathcal{F}} |p_i - q_i| \times 100.
+\]
+Because both $p$ and $q$ are normalised to probability distributions, $\mathrm{MAD}(p,q)$ is interpreted as an average \emph{percentage-point difference} between the two attribution profiles, rather than a percentage of the original load values. All MAD values (Table~\ref{tab:fi_bc_cos_mad}) are low, with 3.9\%~$\pm$~1.0\% for Health and 9.9\%~$\pm$~1.3\% for Education, further supporting the conclusion that DEPICT-P and SHAP produce closely aligned importance scores.
+
+In addition to these three metrics, a Wilcoxon signed-rank test was applied to the paired attribution distributions for each of the 100 test samples. The last column of Table~\ref{tab:fi_bc_cos_mad} reports the mean~$\pm$~standard deviation of the resulting $p$-values. In all cases, average $p$-values are comfortably above the 0.05 threshold (e.g., 0.74~$\pm$~0.15 for Health and 0.52~$\pm$~0.23 for Education), and none of the tests indicated significant differences. Taken together, these results confirm that DEPICT-P’s intrinsic attributions are highly consistent with SHAP across all datasets although only two representative datasets are shown here.
+
+
+\begin{table*}[t]
+\centering
+\caption{\\ Agreement between DEPICT-P and SHAP across datasets. Higher is better for BC and cosine; lower is better for MAD. The last column reports mean $\pm$ std of Wilcoxon signed-rank test $p$-values across 100 samples.}
+\label{tab:fi_bc_cos_mad}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lcccc}
+\toprule
+Dataset      & BC ($\pm$ std)     & Cosine ($\pm$ std) & MAD (\% $\pm$ std) & $P$-Value ($\pm$ std) \\
+\midrule
+Education    & 0.77 $\pm$ 0.05  & 0.78 $\pm$ 0.10  & 9.9 $\pm$ 1.3  & 0.52 $\pm$ 0.23 \\
+Food         & 0.93 $\pm$ 0.01  & 0.80 $\pm$ 0.04  & 5.9 $\pm$ 0.6  & 0.61 $\pm$ 0.18 \\
+Health       & 0.94 $\pm$ 0.02  & 0.95 $\pm$ 0.04  & 3.9 $\pm$ 1.0  & 0.74 $\pm$ 0.15 \\
+Residential  & 0.90 $\pm$ 0.03  & 0.88 $\pm$ 0.05  & 6.7 $\pm$ 1.3  & 0.68 $\pm$ 0.20 \\
+Retail       & 0.88 $\pm$ 0.03  & 0.88 $\pm$ 0.06  & 6.6 $\pm$ 1.0  & 0.59 $\pm$ 0.21 \\
+\midrule
+All datasets & 0.88 $\pm$ 0.07  & 0.86 $\pm$ 0.09  & 6.6 $\pm$ 2.2  & 0.63 $\pm$ 0.21 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Temporal Feature Importance}
+\label{subsec:temporal_feature_importance}
+
+To evaluate whether DEPICT captures temporal feature importance intrinsically during inference, we analyze its internal attribution dynamics across multiple datasets. For each dataset, we compute the \textit{autocorrelation} of feature importance values over the 48-hour input window. Autocorrelation measures how strongly a feature’s importance at one time step relates to its importance at later time steps, reflecting the temporal memory within the model’s attributions. High autocorrelation values indicate that the model recognizes persistent temporal relevance of certain features, while lower values suggest rapidly changing importance over time. Figure~\ref{fig:temporal_dual} shows two representative examples for the \textit{retail} and \textit{education} datasets. Features such as \textit{energy\_consumption}, \textit{temperature}, and \textit{dewTemperature} maintain notable temporal coherence, while calendar-related variables (e.g., \textit{DayOfWeek}, \textit{Month}) show shorter-lived dependencies. These patterns confirm that DEPICT’s explanations retain temporal consistency and capture time-dependent variations directly during inference.
+
+Across all datasets, DEPICT achieves strong short-term temporal consistency, with Lag-1 autocorrelation values of 0.93 (residential), 0.78 (retail), 0.81 (health), 0.68 (food), and 0.84 (education). Similar structures were observed in other datasets, demonstrating that DEPICT consistently models time-dependent feature importance without any post-hoc analysis. Unlike model-agnostic explanation methods such as SHAP, DEPICT captures both the magnitude and temporal evolution of feature importance within a single forward pass, offering direct interpretability of temporal dependencies.
+
+\begin{figure*}[!htb]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{10.temporal_dependency_retail.pdf}
+        \caption{Retail dataset.}
+        \label{fig:temporal_retail}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{10.temporal_dependency_education.pdf}
+        \caption{Education dataset.}
+        \label{fig:temporal_education}
+    \end{subfigure}
+    \caption{Temporal feature autocorrelation heatmaps for two representative datasets. Warm colors represent higher autocorrelation values, indicating greater temporal consistency in feature importance captured by DEPICT.}
+    \label{fig:temporal_dual}
+\end{figure*}
+
+
+
+
+\subsection{Ablation Study}
+\label{subsec:ablation_accuracy}
+This section examines the impact of model components, adaptive bias network and kernel initialization, on prediction accuracy and attribution fidelity.
+
+\subsubsection {Ablation Study: Effect of Adaptive Bias Network and Kernel Initialization on Prediction Accuracy}
+
+To evaluate the contribution of the two main components of DEPICT—the adaptive bias network and the initialization strategy for the convolutional kernels—we compared four model configurations: \emph{Bias–Rand} (adaptive bias, random initialization), \emph{Bias–NoRand} (adaptive bias, predefined kernels), \emph{NoBias–Rand} (no adaptive bias, random initialization), and \emph{NoBias–NoRand} (no adaptive bias, predefined kernels). Performance is assessed using Mean Absolute Error (MAE), with paired $t$-tests applied to per-sample absolute errors. To account for multiple comparisons, Bonferroni corrections are applied to all $p$-values. Results are pooled across all datasets by combining all per-sample errors into a single analysis to increase statistical power and obtain more general conclusions.
+
+Table~\ref{tab:bias_init_ablation_mae} presents the pairwise comparisons. Each row reports the average MAE for two configurations, the mean difference in MAE with its standard deviation  ($\Delta$MAE (±SD)), and the $t$-statistic with Bonferroni-adjusted $p$-values. 
+
+Overall, \emph{Bias–Rand} consistently achieved the lowest MAE across comparisons. For example, compared to \emph{NoBias–Rand}, the addition of the adaptive bias network reduced MAE from 0.0387 to 0.0376, a relative improvement of 2.8\% ($t=-22.50$, $p<10^{-100}$). Similarly, when the adaptive bias is present, random kernel initialization outperformed predefined initialization (0.0376 vs.\ 0.0404, $t=55.14$, $p<10^{-300}$). In all cases, the paired differences are highly significant, confirming that both the adaptive bias network and random kernel initialization contribute positively to forecasting accuracy. These results demonstrate that the adaptive bias network enhances predictive accuracy and that random kernel initialization provides additional gains, although the next section shows that this randomization reduces interpretability.
+
+\begin{table}[ht]
+  \centering
+  \caption{\\ Pairwise comparisons of MAE across DEPICT variants. Each value is averaged across all datasets; $\Delta$MAE is reported as mean $\pm$ standard deviation. Lower MAE indicates better accuracy. Bonferroni-adjusted $p$-values are shown in parentheses.}
+  \label{tab:bias_init_ablation_mae}
+  \small
+  \begin{tabular}{l l r r l l}
+    \toprule
+    Model 1 & Model 2 & MAE 1 & MAE 2 & $\Delta$MAE (±SD) & Paired $t$ (t, $p_\text{adj}$) \\
+    \midrule
+    Bias–NoRand   & Bias–Rand     & 0.0404 & \textbf{0.0376} & $+0.0028 \pm 0.0126$ &  55.141 ($<$1e-300) \\
+    Bias–NoRand   & NoBias–NoRand & \textbf{0.0404} & 0.0412 & $-0.0008 \pm 0.0126$ & -14.729 ($<$1e-47) \\
+    Bias–NoRand   & NoBias–Rand   & 0.0404 & \textbf{0.0387} & $+0.0017 \pm 0.0126$ &  32.908 ($<$1e-200) \\
+    Bias–Rand     & NoBias–NoRand & \textbf{0.0376} & 0.0412 & $-0.0036 \pm 0.0149$ & -58.944 ($<$1e-300) \\
+    Bias–Rand     & NoBias–Rand   & \textbf{0.0376} & 0.0387 & $-0.0011 \pm 0.0124$ & -22.504 ($<$1e-100) \\
+    NoBias–NoRand & NoBias–Rand   & 0.0412 & \textbf{0.0387} & $+0.0024 \pm 0.0131$ &  46.021 ($<$1e-300) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\subsubsection{Ablation Study: Effect of Adaptive Bias Network and Kernel Initialization on Attribution Fidelity}
+\label{subsec:ablation_explainability}
+
+This subsection investigates how DEPICT’s two main design components—the adaptive bias network and the kernel initialization strategy—affect the reliability of intrinsic feature attributions. The quantitative results of all similarity metrics are summarized in Figure \ref{fig:ranking_fidelity}. Fidelity is assessed by comparing DEPICT’s normalized importance vectors against permutation SHAP across all datasets, using three similarity metrics: Bhattacharyya coefficient (BC; higher is better), cosine similarity (higher is better), and mean absolute difference (MAD; lower is better). 
+
+Figure~\ref{fig:ranking_fidelity} reports the absolute attribution fidelity scores for all four DEPICT configurations with the ranking of each model across the three metrics. In all cases, attribution fidelity is high overall (BC $>0.85$, cosine $>0.80$, MAD $<0.08$), but predefined (human–readable) kernels consistently outperformed random initialization, while the effect of the adaptive bias network is smaller and configuration-dependent.
+
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{07.ranking_bc.pdf}
+        \caption{Bhattacharyya Coefficient}
+    \end{subfigure}
+    \hspace{0.02\textwidth}
+    \begin{subfigure}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{07.ranking_cosine.pdf}
+        \caption{Cosine Similarity}
+    \end{subfigure}
+    \hspace{0.02\textwidth}
+    \begin{subfigure}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{07.ranking_mad.pdf}
+        \caption{Mean Absolute Difference}
+    \end{subfigure}
+
+    \caption{Absolute attribution fidelity of the four DEPICT configurations 
+    across three similarity metrics. Higher is better for Bhattacharyya Coefficient 
+    and Cosine Similarity; lower is better for Mean Absolute Difference.}
+    \label{fig:ranking_fidelity}
+\end{figure}
+
+
+While Figure \ref{fig:ranking_fidelity} summarizes the average similarity metrics across configurations, Table \ref{tab:exp_fidelity_pairs} presents the paired statistical tests investigating whether these differences are significant. To formally assess differences between configurations, we conducted paired $t$-tests for all model pairs, applying Bonferroni correction to the resulting $p$-values. 
+Predefined initialization consistently yielded significantly higher agreement with SHAP than random initialization. For example, under the bias configuration, the cosine similarity decreased from 0.858 with predefined kernels to 0.803 with random kernels, a statistically significant drop ($t = 12.91$, $p < 0.01$). The Bhattacharyya coefficient showed a similar decline, from 0.910 to 0.852 ($t = 15.79$, $p < 0.01$). The mean absolute difference also increased from 0.058 to 0.077, confirming that random initialization reduces attribution fidelity ($t = -15.54$, $p < 0.01$). 
+The adaptive bias network introduced smaller, context-dependent effects. When predefined kernels were used, adding the bias network caused a slight reduction in cosine similarity, from 0.890 (without bias) to 0.858 (with bias) ($t = -6.65$, $p < 0.01$). The mean absolute difference remained unchanged at 0.058 in both cases. These results indicate that kernel initialization has a stronger influence on attribution fidelity than the bias network.
+
+The effect of the adaptive bias network is smaller and dependent on initialization. With human–readable initialization, for example, cosine similarity decreased modestly from 0.890 (NoBias–NoRand) to 0.858 (Bias–NoRand), a significant but relatively small change ($t=-6.65$, $p<0.01$), while MAD remained nearly identical (0.058 vs.\ 0.058, $t=0.16$, not significant). 
+
+Overall, these findings confirm that DEPICT’s intrinsic attributions are robustly aligned with SHAP across all configurations. Predefined kernels yield the most reliable explanations, while the adaptive bias network introduces only minor, configuration-dependent variation in attribution fidelity.
+
+\begin{table}
+  \centering
+  \caption{\\ Attribution fidelity vs.\ permutation SHAP (pooled across datasets). Higher is better for BC/Cosine; lower is better for MAD. “Better Model” indicates the configuration favored by the metric.}
+  \label{tab:exp_fidelity_pairs}
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{>{\centering\arraybackslash}m{8mm} l l r r r l S[table-format=-2.2]@{}c}
+    \toprule
+    Metric & Model 1 & Model 2 & \multicolumn{1}{c}{Mean 1} & \multicolumn{1}{c}{Mean 2} & \multicolumn{1}{c}{$\mathrm{Mean}\,|{\Delta}|$} & Better Model & \multicolumn{2}{c}{$t$} \\
+    \midrule
+    \multirow{6}{*}{\rotatebox[origin=c]{0}{BC}}
+      & Bias--NoRand   & Bias--Rand     & 0.910 & 0.852 & 0.070 & Bias--NoRand   &  15.79 & $^{**}$ \\
+      & Bias--NoRand   & NoBias--NoRand & 0.910 & 0.912 & 0.028 & NoBias--NoRand &  -1.09 &         \\
+      & Bias--NoRand   & NoBias--Rand   & 0.910 & 0.877 & 0.050 & Bias--NoRand   &  10.82 & $^{**}$ \\
+      & Bias--Rand     & NoBias--NoRand & 0.852 & 0.912 & 0.066 & NoBias--NoRand & -18.15 & $^{**}$ \\
+      & Bias--Rand     & NoBias--Rand   & 0.852 & 0.877 & 0.038 & NoBias--Rand   & -13.23 & $^{**}$ \\
+      & NoBias--NoRand & NoBias--Rand   & 0.912 & 0.877 & 0.047 & NoBias--NoRand &  13.53 & $^{**}$ \\
+    \midrule
+    \multirow{6}{*}{\rotatebox[origin=c]{0}{Cosine}}
+      & Bias--NoRand   & Bias--Rand     & 0.858 & 0.803 & 0.080 & Bias--NoRand   &  12.91 & $^{**}$ \\
+      & Bias--NoRand   & NoBias--NoRand & 0.858 & 0.890 & 0.062 & NoBias--NoRand &  -6.65 & $^{**}$ \\
+      & Bias--NoRand   & NoBias--Rand   & 0.858 & 0.825 & 0.086 & Bias--NoRand   &   6.55 & $^{**}$ \\
+      & Bias--Rand     & NoBias--NoRand & 0.803 & 0.890 & 0.100 & NoBias--NoRand & -16.78 & $^{**}$ \\
+      & Bias--Rand     & NoBias--Rand   & 0.803 & 0.825 & 0.080 & NoBias--Rand   &  -4.37 & $^{**}$ \\
+      & NoBias--NoRand & NoBias--Rand   & 0.890 & 0.825 & 0.079 & NoBias--NoRand &  19.02 & $^{**}$ \\
+    \midrule
+    \multirow{6}{*}{\rotatebox[origin=c]{0}{MAD}}
+      & Bias--NoRand   & Bias--Rand     & 0.058 & 0.077 & 0.023 & Bias--NoRand   & -15.54 & $^{**}$ \\
+      & Bias--NoRand   & NoBias--NoRand & 0.058 & 0.058 & 0.012 & NoBias--NoRand &   0.16 &         \\
+      & Bias--NoRand   & NoBias--Rand   & 0.058 & 0.068 & 0.018 & Bias--NoRand   &  -9.98 & $^{**}$ \\
+      & Bias--Rand     & NoBias--NoRand & 0.077 & 0.058 & 0.023 & NoBias--NoRand &  15.80 & $^{**}$ \\
+      & Bias--Rand     & NoBias--Rand   & 0.077 & 0.068 & 0.016 & NoBias--Rand   &  10.87 & $^{**}$ \\
+      & NoBias--NoRand & NoBias--Rand   & 0.058 & 0.068 & 0.018 & NoBias--NoRand & -10.74 & $^{**}$ \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.25em}
+  \raggedright\footnotesize
+  Note: Stars indicate Bonferroni-adjusted significance relative to \(p<0.05\) (\(^{*}\)) and \(p<0.01\) (\(^{**}\)). We omit \(p\)-values as many are numerically near zero after correction; \(t\)-statistics are decimal-aligned via \texttt{siunitx}.
+\end{table}
+
+Finally, to disentangle the independent contributions of bias and initialization, we aggregated the four configurations into factor-level comparisons (bias vs.\ no-bias, random vs.\ no-random). Figure~\ref{fig:factor_analysis} shows the resulting effect sizes across the three metrics. Random initialization consistently degraded attribution fidelity (negative effect on BC and cosine, positive effect on MAD), whereas the adaptive bias network introduced smaller and more context-dependent changes. This confirms that kernel initialization has the dominant impact on attribution reliability, while the adaptive bias network plays only a secondary role.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{08.factor_analysis_bc.pdf}
+        \caption{Bhattacharyya Coefficient}
+    \end{subfigure}
+    \hspace{0.02\textwidth} % extra horizontal space
+    \begin{subfigure}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{08.factor_analysis_cosine.pdf}
+        \caption{Cosine Similarity}
+    \end{subfigure}
+    \hspace{0.02\textwidth} % extra horizontal space
+    \begin{subfigure}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{08.factor_analysis_mad.pdf}
+        \caption{Mean Absolute Difference}
+    \end{subfigure}
+
+    \caption{Factor analysis of the effects of the adaptive bias network and random initialization across three attribution fidelity metrics: Bhattacharyya Coefficient, Cosine Similarity, and Mean Absolute Difference.}
+    \label{fig:factor_analysis}
+\end{figure}
+
+
+\section{Conclusion}
+\label{sec:Conclusion}
+
+This paper introduced DEPICT, an intrinsically interpretable architecture for multi-feature energy forecasting that integrates structured convolutional pattern extraction, temporal and feature attention, and a dual-path prediction head with an adaptive bias component. By separating per-feature pattern learning from cross-feature aggregation, the model yields faithful, time- and feature-resolved attributions as part of the forward pass. Explanations are therefore stable, inexpensive to compute, and directly coupled to the prediction mechanism, making DEPICT well suited for transparent forecasting in operational building and grid management.
+
+Comprehensive experiments confirmed that DEPICT achieves strong predictive accuracy across diverse end users while preserving interpretability. Its intrinsic attributions showed high agreement with permutation SHAP, a widely used benchmark method, and statistical tests indicated no significant differences between the two. Additional ablation studies revealed that both the adaptive bias network and random kernel initialization contribute positively to forecasting accuracy, whereas predefined kernels provide the most reliable explanations. These findings demonstrate that DEPICT can deliver accurate long-horizon forecasts without sacrificing credibility of explanations, showing that interpretability and performance can be achieved simultaneously in deep forecasting models.
+
+Future work will focus on extending DEPICT with uncertainty quantification, continual and domain-adaptive learning for regime shifts, and multi-resolution forecasting with hierarchical coherence. Incorporating causal and counterfactual analyses, integrating external knowledge sources, and exploring efficiency- and privacy-aware variants will further enhance robustness and facilitate large-scale deployment.
+
+
+% \section*{CRediT authorship contribution statement}
+% \textbf{Mohammad Noorchenarboo}: Conceptualization, Methodology, Data analysis and curation, Software, Writing – original draft and editing. \textbf{Katarina Grolinger}: Conceptualization, Methodology, Supervision, Writing – review and editing, Guidance, and Oversight throughout the research process.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the author(s) used \textbf{ChatGPT (OpenAI)} and \textbf{Claude (Sonnet model, Anthropic)} for coding tasks and to improve the clarity, structure, and readability of the manuscript. After using these tools, the author(s) reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+
+% \section*{Declaration of Competing Interest}
+% The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+% \section*{Funding}
+% % This work was supported by the Natural Sciences and Engineering Research Council of Canada (NSERC) through Alliance Grants – Missions (ALLRP 577133-2022), the Canada Research Chairs Program (CRC-2022-00078), and the NSERC Discovery Grant (RGPIN-2025-05004). Computation was enabled in part by the Digital Research Alliance of Canada.
+% This work was supported by Organization X under grant number $\#$.
+
+\section*{Data availability}
+The residential dataset is proprietary and unavailable. The other four datasets are public and cited in the manuscript.
+% The London Hydro residential dataset is proprietary and subject to confidentiality agreements; therefore, it cannot be shared. 
+% The residential dataset is proprietary and subject to confidentiality agreements; therefore, it cannot be shared. 
+% The remaining four datasets are publicly available through the Building Data Genome Project 2 repository \cite{Miller2020yc}. 
+% The code developed for this study is available upon request from the corresponding author.
+
+
+\bibliographystyle{elsarticle-num}
+\bibliography{Refs.bib}
+
+\appendix
+\section{Kernel Initialization Library}
+\label{app:kernels}
+
+In the main paper, we illustrated three representative kernel shapes.  
+Here, we provide the full library of human-recognizable temporal patterns used for initialization.  
+Each filter type is defined mathematically, with the corresponding panel in Figure~\ref{fig:all_kernels} showing a representative visualization.
+
+Gaussian kernels smooths local variations (Figure~\subref{fig:gaussian_app}), defined as 
+$g(x) = \exp\!\left(-x^2 / (2\sigma^2)\right)$.  
+The Derivative of Gaussian emphasizes rapid changes (Figure~\subref{fig:derivative_app}), 
+$g'(x) = -\tfrac{x}{\sigma^2}\exp\!\left(-x^2 / (2\sigma^2)\right)$.  
+Periodic sine kernels capture cyclical effects (Figure~\subref{fig:periodic_app}), 
+$p(x) = \sin(\omega x + \phi)$.  
+Spike kernels detect impulses (Figure~\subref{fig:spike_app}), implemented as a narrow positive window with small negative surrounds.  
+High-pass filters highlight fast fluctuations (Figure~\subref{fig:highpass_app}),  
+$h(x) = \tfrac{1}{N} - \delta(x)$.  
+Low-pass filters capture slow trends (Figure~\subref{fig:lowpass_app}),  
+$\ell(x) = \tfrac{1}{N}\sum 1$.  
+The Mexican Hat wavelet combines smoothing with oscillation (Figure~\subref{fig:mexican_hat_app}),  
+$m(x) = \left(1 - \tfrac{x^2}{\sigma^2}\right)\exp\!\left(-x^2 / (2\sigma^2)\right)$.  
+Gabor filters jointly localize time and frequency (Figure~\subref{fig:gabor_app}),  
+$g(x) = \exp\!\left(-x^2 / (2\sigma^2)\right)\cos(2\pi f x)$.  
+The Laplacian kernel captures second-order differences (Figure~\subref{fig:laplacian_app}),  
+$L(x) = [1, -2, 1]$.  
+Triangular windows implement symmetric tapering (Figure~\subref{fig:triangular_app}),  
+$T(x) = 1 - |x-c|/(c+1)$.  
+Finally, Random kernels (Figure~\subref{fig:random_app}) contain entries sampled i.i.d.\ from $\mathcal{N}(0,1)$.
+
+\begin{figure}[!htb]
+\centering
+% First row
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_gaussian.pdf}
+\caption{Gaussian}
+\label{fig:gaussian_app}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_derivative.pdf}
+\caption{Derivative of Gaussian}
+\label{fig:derivative_app}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_periodic.pdf}
+\caption{Periodic}
+\label{fig:periodic_app}
+\end{subfigure}
+
+\vspace{0.5em}
+% Second row
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_spike.pdf}
+\caption{Spike}
+\label{fig:spike_app}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_highpass.pdf}
+\caption{High-pass}
+\label{fig:highpass_app}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_lowpass.pdf}
+\caption{Low-pass}
+\label{fig:lowpass_app}
+\end{subfigure}
+
+\vspace{0.5em}
+% Third row
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_mexican_hat.pdf}
+\caption{Mexican Hat}
+\label{fig:mexican_hat_app}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_gabor.pdf}
+\caption{Gabor}
+\label{fig:gabor_app}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_laplacian.pdf}
+\caption{Laplacian}
+\label{fig:laplacian_app}
+\end{subfigure}
+
+\vspace{0.5em}
+% Fourth row
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_triangular.pdf}
+\caption{Triangular}
+\label{fig:triangular_app}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.3\textwidth}
+\includegraphics[width=\linewidth]{02.KERNEL_random.pdf}
+\caption{Random}
+\label{fig:random_app}
+\end{subfigure}
+
+\caption{Complete library of predefined kernel shapes used for initialization. Each kernel is fully trainable but initialized with a human-recognizable temporal pattern relevant to time-series analysis.}
+\label{fig:all_kernels}
+\end{figure}
+
+
+\end{document}

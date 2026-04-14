@@ -1,0 +1,419 @@
+% Reviewers.tex - To be included at end of manuscript
+% 
+% IMPORTANT INSTRUCTIONS FOR FIGURES/TABLES IN REVIEWER RESPONSES:
+% ----------------------------------------------------------------
+% DO NOT use automatic LaTeX figure/table numbering in this section!
+% All figure and table numbers must match the main manuscript.
+% 
+% When showing updated/revised figures or tables:
+% - DO NOT use \begin{figure} or \begin{table} environments
+% - Manually add the number and caption in text format
+% - Use the SAME number as in the main manuscript
+% 
+% Example for updated figure:
+%   \textbf{Figure 1 (Updated):} Caption text here\\
+%   \includegraphics[width=0.9\linewidth]{filename.pdf}
+%
+% Example for updated table:
+%   \textbf{Table 3 (Revised):} Caption text here\\
+%   \begin{tabular}{...} ... \end{tabular}
+%
+% This ensures numbers remain consistent when the reviewer response
+% is later separated into a standalone document.
+% ----------------------------------------------------------------
+
+% ============================================================================
+% RESPONSE TO REVIEWERS
+% ============================================================================
+
+\newpage
+
+\section*{Response to Reviewers}
+\subsection*{EAAI-25-22132: ``Transparent Energy Forecasting with Pattern Integration and Temporal Attention''}
+
+\vspace{0.5cm}
+
+% ============================================================================
+% EDITOR
+% ============================================================================
+
+\section*{Editor}
+
+Dear Dr. Patrick Siarry,
+
+Thank you for the opportunity to revise our manuscript and for the constructive feedback from the reviewers and yourself. We have carefully addressed all comments and believe the manuscript has been significantly improved. Below, we provide point-by-point responses to each comment.
+
+\vspace{0.5cm}
+
+\textbf{Response to Editor}
+
+[To be completed]
+
+\vspace{0.5cm}
+
+\subsection*{Editor Comments}
+
+\begin{enumerate}[leftmargin=*]
+
+\item \reviewercomment{Please make sure you provide a critical review of the literature. Do not just report what others did, highlight why and how they are connected with the current research.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Please make sure you discuss the results in light of the literature that informed the work.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Please add a paragraph on the practical implications of your results. Who can use your results and how?}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Please don't make it difficult for the reviewer to read your work. Typeset your manuscript in double space and do not use a small font size in tables or figures.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Please make sure you submit a carefully prepared response letter. You should address each comment separately and indicate what changed in the manuscript and where it changed, providing page numbers to assist the reviewers in finding where and how you addressed their concerns. Please ensure that you have responded to each comment, as failure to do so may trigger a rejection due to insufficient participation in the academic conversation.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\end{enumerate}
+
+% ============================================================================
+% REVIEWER #1
+% ============================================================================
+
+\newpage
+\section*{Reviewer \#1}
+
+\reviewercomment{The paper is strong, well-written, and makes a clear contribution. These adjustments will enhance clarity, completeness, and usability for readers and practitioners.}
+
+\reviewercomment{Accept with minor revisions.}
+
+\vspace{0.5cm}
+
+\textbf{Response to Reviewer \#1}
+
+[To be completed]
+
+\vspace{0.5cm}
+
+\begin{enumerate}[leftmargin=*]
+
+\item \reviewercomment{Provide the model architecture diagram (Figure 1) in the main manuscript. It is referenced but missing, which hinders understanding of the proposed DEPICT structure.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Clarify the dilation strategy in Eq. (3): specify whether dd is fixed per layer, increases exponentially, or is learned. This affects the temporal receptive field.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Add a table summarizing final hyperparameters for DEPICT-P and DEPICT-R (e.g., kernel sizes, layers, channels, dropout) to aid reproducibility.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Align figure references in the text (e.g., "Figures 4a and 4b") with the actual figures provided. Several citations appear mismatched.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Discuss the trade-off between DEPICT-P and DEPICT-R more explicitly: when should one prioritize interpretability over slight accuracy gains in practice?}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Explain the choice of SHAP over LIME or other methods for validity assessment, especially since both are mentioned in related work.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Briefly address model limitations in Section 5: e.g., handling of missing data, multi-frequency inputs, and scalability to very high-dimensional feature sets.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Include a synthetic or anonymized sample of the proprietary residential dataset (or detailed summary statistics) to improve reproducibility.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Add references; Hasan, M., Wu, W. \& Zhao, X. SHAP-Driven Feature Analysis Approach for Epileptic Seizure Prediction. J Med Syst 49, 77 (2025). https://doi.org/10.1007/s10916-025-02211-1}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{https://doi.org/10.1016/j.engappai.2025.110757}
+
+\textbf{Response:}
+
+[To be completed]
+
+\end{enumerate}
+
+% ============================================================================
+% REVIEWER #2
+% ============================================================================
+
+\newpage
+\section*{Reviewer \#2}
+
+\reviewercomment{Comments on EAAI-25-22132: This manuscript proposes "DEPICT," a deep learning approach designed for accurate energy forecasting with intrinsic interpretability. The model integrates feature-specific convolutional encoders initialized with human-readable kernels and hierarchical temporal attention. The manuscript is generally well-structured and presents interesting results; however, certain aspects require significant clarification and expansion to enhance the study's rigor and reproducibility.}
+
+\reviewercomment{I recommend a Major Revision based on the following comments:}
+
+\vspace{0.5cm}
+
+\textbf{Response to Reviewer \#2}
+
+[To be completed]
+
+\vspace{0.5cm}
+
+\begin{enumerate}[leftmargin=*]
+
+\item \reviewercomment{The transition in the Introduction—moving from deep learning energy forecasting models to the explanation of their interpretability needs—requires optimization. The authors should elaborate on the specific necessity of explainability for deep learning in this domain (e.g., trust, operational decision-making, safety) to strengthen the reader's understanding of the motivation.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{To highlight the relevance of this study to the Engineering Applications of Artificial Intelligence journal, the authors need to strengthen the literature review. Please summarize and organize relevant literature specifically from this journal and related high-level publications. This will better situate the study within the current discourse and highlight its specific contributions to the journal's themes.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{The statement, "None provides unified, end-to-end explainability across both dimensions," is a strong claim that needs further nuance. Please optimize this description by explicitly explaining the necessity of simultaneously addressing both "feature" and "temporal" dimensions in the field of explainability. Why is existing work insufficient without this dual coverage?}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{The description of the paper's innovations should be optimized to clearly illustrate the role and contribution of this work in actual engineering applications. Beyond architectural novelty, how does the proposed method practically benefit energy management or grid operations compared to existing black-box models?}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{While the Related Work section discusses various studies, it would benefit significantly from a structured comparison table. It is suggested to add a table that summarizes existing works to visually highlight their characteristics, differences, and common deficiencies compared to the proposed method.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{The term "human-readable" (regarding kernel initialization) is used centrally but requires a precise definition. Please further explain what qualifies a kernel as "human-readable" in this context and why this specific property facilitates better model initialization or interpretation.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{The calculation process for "Hyperparameter importance" shown in Figure 3 needs further clarification. Please explicitly describe how these importance values were derived and detail the specific method used for hyperparameter optimization (e.g., the specific configuration of the Tree-structured Parzen Estimator).}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{In Section 4.2, the authors utilize four specific evaluation metrics. Please provide a brief justification for selecting these particular indicators and explain how they collectively provide a robust assessment of the forecasting performance.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\end{enumerate}
+
+% ============================================================================
+% REVIEWER #3
+% ============================================================================
+
+\newpage
+\section*{Reviewer \#3}
+
+\reviewercomment{Overall Recommendation: Major Revision}
+
+\reviewercomment{The paper presents a technically sound and well-executed contribution to interpretable energy forecasting. The proposed DEPICT architecture is intuitive, the experiments are reasonably comprehensive, and the results are promising. However, the manuscript suffers from fundamental ambiguity regarding its primary research question: Is this a novel general-purpose interpretable forecasting method, or is it an energy-domain-specialized technique? This ambiguity permeates the paper and makes it difficult to assess whether the work truly advances the state-of-the-art.}
+
+\reviewercomment{Additionally, the evaluation of explainability quality is limited to numerical alignment with SHAP, which is necessary but insufficient to validate that DEPICT's intrinsic explanations are superior to alternatives. Comparison with other intrinsically interpretable forecasting architectures is essential.}
+
+\vspace{0.5cm}
+
+\textbf{Response to Reviewer \#3}
+
+[To be completed]
+
+\vspace{0.5cm}
+
+\subsection*{Major Issues}
+
+\begin{enumerate}[leftmargin=*]
+
+\item \reviewercomment{\textbf{Unclear Research Focus and Inconsistent Positioning.} The paper presents contradictory claims about its core contribution, which undermines its scientific clarity and positioning. The manuscript simultaneously claims to:}
+
+\reviewercomment{
+\begin{itemize}
+\item Present a general, novel deep learning method (DEPICT) that integrates explainability into temporal forecasting architectures
+\item Develop a specialized technique tailored specifically for the energy domain
+\end{itemize}
+}
+
+\reviewercomment{These positions are fundamentally different and require different validation strategies. As currently written, the paper conflates the two claims, resulting in an ambiguous research question.}
+
+\reviewercomment{
+\begin{itemize}
+\item \textbf{Clarify the primary contribution explicitly} in the introduction and abstract:
+\begin{itemize}
+\item If DEPICT is a \textbf{general-purpose interpretable forecasting architecture}, demonstrate its effectiveness across multiple domains (e.g., wind power, traffic flow, weather, sales forecasting). The current focus on five building-load datasets is insufficient to claim domain-agnostic novelty. Compare performance and explanation quality against explainable variants of other architectures (e.g., Explainable Transformer, Interpretable TCN, XAI-augmented LSTMs) across diverse domains.
+\item If DEPICT is \textbf{specialized for energy forecasting}, provide explicit evidence that its design choices (dilated convolutions, specific attention hierarchies, dual-path decomposition) are uniquely beneficial for energy dynamics. Demonstrate this through ablation studies showing that components critical for energy data (e.g., handling diurnal/seasonal patterns, weather sensitivity) degrade performance when applied to non-energy datasets.
+\end{itemize}
+\item \textbf{Conduct extensive benchmarking on energy-specific datasets} if energy is the primary domain. The paper should benchmark against the standard energy forecasting evaluation sets mentioned in \textit{Benchmarks and Custom Package for Energy Forecasting} (https://arxiv.org/html/2307.07191v2), including:
+\begin{itemize}
+\item Multiple granularities (15-min, hourly, daily)
+\item Diverse building types (residential, commercial, industrial)
+\item Extended datasets with multi-year coverage to capture seasonal shifts
+\item Comparison with domain-specific forecasting methods beyond generic deep learning
+\end{itemize}
+\item \textbf{Explicitly state the scope} in a dedicated section (e.g., "Scope and Applicability"):
+\begin{itemize}
+\item Is DEPICT intended for general time-series forecasting or energy forecasting specifically?
+\item What architectural components are domain-specific vs. domain-agnostic?
+\item What is the expected generalization boundary?
+\end{itemize}
+\end{itemize}
+}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{\textbf{Insufficient Comparison with Explainable Forecasting Baselines.} The paper lacks direct comparison with other intrinsically interpretable or explainable forecasting methods. Current baselines (BiLSTM, Informer, Autoformer, N-BEATS, DeepAR, TOTEM, TFT, TCN, TST) are presented primarily as predictive benchmarks, not as explainable methods. The only explainability comparison is against \textbf{post-hoc SHAP analysis} applied to a generic LSTM. This is insufficient because: SHAP is a post-hoc method, not an intrinsically interpretable architecture; No intrinsically interpretable baselines are included for direct architectural comparison; SHAP fidelity alignment (Table 4) is necessary but not sufficient; it does not validate that DEPICT's explanations are superior in quality, stability, or computational cost.}
+
+\reviewercomment{
+\begin{itemize}
+\item \textbf{Include intrinsically interpretable baselines} such as:
+\begin{itemize}
+\item Explainable Attention-based methods (e.g., variants of Temporal Fusion Transformer with explicit feature importance layers)
+\item Symbolic or rule-based approaches combined with neural components
+\item Other XAI-aware forecasting architectures from recent literature (2024–2025)
+\item Simple linear models with explicit coefficient interpretation as a lower-bound baseline
+\end{itemize}
+\item \textbf{Provide quantitative explainability metrics beyond SHAP fidelity}, including:
+\begin{itemize}
+\item Explanation stability (variance across mini-batches or perturbations)
+\item Computational cost comparison (CPU/memory for generating explanations)
+\item User study or domain expert validation of explanation utility (e.g., do energy managers find DEPICT's attributions more actionable than SHAP?)
+\item Faithfulness metrics (e.g., feature importance vs. model sensitivity, causal sufficiency tests)
+\end{itemize}
+\item \textbf{Conduct ablation on explainability components} independently:
+\begin{itemize}
+\item What is the performance/explanation quality trade-off without human-readable kernel initialization?
+\item How much of the explanation quality comes from the dual-path separation vs. the attention mechanism?
+\item How sensitive are attributions to hyperparameter choices?
+\end{itemize}
+\end{itemize}
+}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{\textbf{Insufficient Evaluation of Explainability Quality.} While the paper demonstrates that DEPICT's attributions align with SHAP (Table 4), it does not establish that these explanations are actually better or more useful than alternatives. Current validation is limited to: Numerical alignment metrics (Bhattacharyya Coefficient, Cosine Similarity, MAD); A visual example (Figure 6) showing time- and feature-resolved attributions. Missing evidence: Whether DEPICT's explanations capture true causal or temporal patterns (e.g., via counterfactual analysis); Whether explanations remain stable across different model initializations or training runs; Whether domain experts (energy managers, building operators) find the attributions interpretable and actionable; Comparison of explanation quality with other explainability-aware architectures.}
+
+\reviewercomment{
+\begin{itemize}
+\item \textbf{Provide stability analysis}: Retrain DEPICT multiple times and compute explanation variance across runs. Compare stability with SHAP and other baselines.
+\item \textbf{Include domain expert evaluation}: Present attributions to 5–10 building energy managers or grid operators and gather feedback on:
+\begin{itemize}
+\item Interpretability (are explanations clear and understandable?)
+\item Actionability (can they act on the insights?)
+\item Plausibility (do attributions match domain knowledge of energy consumption drivers?)
+\end{itemize}
+\item \textbf{Conduct perturbation-based faithfulness tests}: Remove top-attributed features or time steps and measure impact on predictions. Compare with SHAP and other methods.
+\item \textbf{Provide visual and narrative evidence} of interesting discovery from explanations (e.g., discovery of unexpected energy usage patterns, identification of anomalies, insights into building-level behavior).
+\end{itemize}
+}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{\textbf{Limited Scope and Generalization Evidence.} All five datasets are building-load forecasting problems. No evidence of generalization to other energy domains or non-energy forecasting: Building loads are characterized by strong daily/weekly seasonality and weather dependence; Wind, solar, and grid-level forecasting exhibit different statistical properties and temporal structures; Generalization claims cannot be made without multi-domain evidence.}
+
+\reviewercomment{
+\begin{itemize}
+\item \textbf{Extend evaluation to additional energy domains} (if claiming domain breadth):
+\begin{itemize}
+\item Wind power forecasting (see NREL dataset or other public resources)
+\item Solar irradiance/power forecasting
+\item Grid load forecasting at regional level
+\item Gas or water consumption
+\end{itemize}
+\item \textbf{Or, explicitly scope to building-level forecasting} and compare comprehensively with building-specific baselines from energy informatics literature.
+\end{itemize}
+}
+
+\textbf{Response:}
+
+[To be completed]
+
+\end{enumerate}
+
+\subsection*{Minor Comments}
+
+\begin{enumerate}[leftmargin=*]
+
+\item \reviewercomment{No acronyms may be used in the title.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{No acronyms may be used in the keywords.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Acronyms in the abstract must be defined on first usage.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{Both the implemented AI, as well as the application of AI must be mentioned in the keywords and abstract.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{These rules are applicable to all acronyms. This includes commonly used acronyms (e.g. AI, ML, 3D), model names (e.g. YOLO, swin transformer, BERT), dataset names (e.g. KITTI, CEC2017, PASCAL VOC), units (e.g. mm, MPa, GFlops), algorithm names (e.g. PSO, LASSO), and novel proposals (e.g. names of new architectures).}
+
+\textbf{Response:}
+
+[To be completed]
+
+\item \reviewercomment{The title, keywords, and abstract entered on the EM system must match the corresponding entries in the manuscript; care should be taken to ensure that no equation references appear incorrectly on the EM system.}
+
+\textbf{Response:}
+
+[To be completed]
+
+\end{enumerate}

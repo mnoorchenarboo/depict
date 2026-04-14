@@ -1,0 +1,15 @@
+\begin{table}[ht]
+  \centering
+  \caption{Explainability quality comparison across methods. Fidelity and reliability measure explanation accuracy and stability; Time shows computational efficiency. Higher is better for fidelity and reliability; lower is better for time.}
+  \label{tab:explainability_quality}
+  \begin{tabular}{lccc}
+    \toprule
+    Method & Fidelity$\uparrow$ & Reliability$\uparrow$ & Time (ms)$\downarrow$ \\
+    \midrule
+    DEPICT-Gradient & \textbf{0.7882} & 0.9639 & 23.03 \\
+    TFT-Intrinsic & 0.3214 & \textbf{0.9977} & \textbf{14.83} \\
+    LIME & 0.2502 & 0.4882 & 508.32 \\
+    SHAP & 0.2528 & 0.6397 & 475.21 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

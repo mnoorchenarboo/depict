@@ -1,0 +1,81 @@
+Subject: Your Submission EAAI-25-22132R1
+ 
+Dear Dr. Katarina Grolinger,
+
+The reviews of your manuscript: EAAI-25-22132R1;
+"Transparent Energy Forecasting with Pattern Integration and Temporal Attention"; by Dr. Katarina Grolinger, Mohammad Noorchenarboo, which you submitted to the International Scientific Journal Engineering Applications of Artificial Intelligence have now been received.
+
+While the reviewers found the paper interesting, they are all agreed that very extensive revisions will be necessary if the paper is to be acceptable for publication in Engineering Applications of Artificial Intelligence, to make the paper of interest and benefit to a wider cross-section of our readers.
+
+Please see below a copy of the suggestions of the reviewers, which need to be addressed before re-submission. I hope that you will find the reviewers remarks pertinent and helpful; we look forward to receiving a revised version of the paper. Please indicate, when submitting a revised version, what changes have been made to the paper. Also, the revision of the paper should have no acronyms in the title and keywords, and all acronyms in the abstract must be defined.
+
+If you decide to revise the work, the revision due date is Apr 22, 2026.
+
+To submit a revision, please go to https://www.editorialmanager.com/eaai/ and log in with your username and password:
+
+Your username is: kgrolinger
+If you need to retrieve password details,
+please go to: click here to reset your password
+
+using 'Author Login'. Your paper can be found in "Submissions Needing Revision".
+
+NOTE: Upon submitting your revised manuscript, please upload the source files for your article. We cannot accommodate PDF manuscript files for production purposes. We also ask that when submitting your revision, you follow the journal formatting guidelines. Also, please note that the revised version should be formatted in single column. For additional details regarding acceptable file formats, please refer to the Guide for Authors at: https://www.elsevier.com/journals/engineering-applications-of-artificial-intelligence/0952-1976/guide-for-authors
+
+Please note that the manuscript will be withdrawn if the revised version is not submitted within 45 days from the decision date.
+
+We sincerely appreciate having been given the opportunity to consider this manuscript.
+
+Include interactive data visualizations in your publication and let your readers interact and engage more closely with your research. Follow the instructions here: https://www.elsevier.com/authors/author-services/data-visualization to find out about available data visualization options and how to include them with your article.
+
+Research Elements (optional)
+This journal encourages you to share research objects - including your raw data, methods, protocols, software, hardware and more – which support your original research article in a Research Elements journal. Research Elements are open access, multidisciplinary, peer-reviewed journals which make the objects associated with your research more discoverable, trustworthy and promote replicability and reproducibility. As open access journals, there may be an Article Publishing Charge if your paper is accepted for publication. Find out more about the Research Elements journals at https://www.elsevier.com/authors/tools-and-resources/research-elements-journals?dgcid=ec_em_research_elements_email.
+
+
+With very best wishes -
+
+Patrick Siarry
+Editor In Chief.
+Engineering Applications of Artificial Intelligence
+
+Reviewer comments:
+
+
+
+Reviewer #2: The authors have satisfactorily revised the manuscript, enhancing its clarity and academic merit. I recommend the revised manuscript be accepted for publication.
+
+
+Reviewer #3:
+1. Overall assessment: I appreciate the authors' substantial efforts in revising the manuscript and preparing a detailed response letter. The revised version is clearly improved in several important respects. Most notably, the manuscript now presents a much clearer positioning of DEPICT as a domain-specific framework for building-level energy load forecasting, rather than as a general-purpose interpretable time-series forecasting architecture. This clarification significantly improves the scientific focus and makes the paper easier to assess. The revised manuscript also expands the experimental section, strengthens the literature review, adds a structured comparison table, and includes additional discussion of practical implications and limitations. These revisions address a meaningful part of my earlier concerns.
+
+
+2. Remaining weaknesses: Despite these improvements, I do not believe that all major concerns have been fully resolved.
+
+
+2.1. Comparison with explainable baselines remains insufficient: My central concern was not only predictive benchmarking, but also comparison against a stronger set of intrinsically interpretable or explainability-aware forecasting architectures. The revision adds comparison with TFT, SHAP, and LIME, which is useful, but still limited. In my view, this is not yet a sufficiently broad architectural comparison to establish that DEPICT clearly advances the state of the art in interpretable forecasting. The current evidence supports that DEPICT is promising, but not yet that it is decisively superior to the relevant class of explainable alternatives.
+
+
+2.2. Explainability validation is improved, but still only partial: The authors added fidelity, reliability, and computational efficiency analysis, which is a positive step. However, the revised evaluation still falls short of fully validating the quality and utility of the explanations. In particular:
+- explanation stability across different independent training runs is not directly demonstrated;
+- domain expert validation is not provided;
+- stronger causal or counterfactual validation is still absent.
+The authors acknowledge some of these issues and move them to future work, but this means the concern is only partially addressed rather than fully resolved.
+
+
+2.3. The novelty remains mainly architectural and integrative: The revised manuscript now describes the novelty more clearly. The contribution appears to lie in the combination of feature-specific convolutional encoders with human-readable kernels, hierarchical temporal attention, a dual-path prediction head, and intrinsic feature-time attribution within an energy-forecasting-specific architecture. This is coherent and technically meaningful. However, I would characterize this novelty primarily as architectural integration, rather than a strong fundamental methodological advance. The paper does not yet demonstrate a new general principle for interpretable forecasting, nor does it provide sufficiently strong evidence that this framework clearly outperforms a broad range of competing explainable approaches.
+
+
+2.4. Assessment of scientific novelty: In its revised form, the manuscript presents a clearer and more credible scientific contribution than before. The novelty is now understandable and better motivated. However, in my opinion, the level of demonstrated novelty is still moderate rather than outstanding. The paper is best understood as a well-designed domain-specific engineering framework for interpretable energy forecasting, not yet as a definitive methodological breakthrough in explainable AI for time-series forecasting.
+
+No acronyms may be used in the title.
+
+No acronyms may be used in the keywords.
+
+Acronyms in the abstract must be defined on first usage.
+
+Both the implemented AI, as well as the application of AI must be mentioned in the keywords and abstract
+
+These rules are applicable to all acronyms. This includes commonly used acronyms (e.g. AI, ML, 3D), model names (e.g. YOLO, swin transformer, BERT), dataset names (e.g. KITTI, CEC2017, PASCAL VOC), units (e.g. mm, MPa, GFlops), algorithm names (e.g. PSO, LASSO), and novel proposals (e.g. names of new architectures)
+
+The title, keywords, and abstract entered on the EM system must match the corresponding entries in the manuscript; care should be taken to ensure that no equation references appear incorrectly on the EM system.
+
+ 

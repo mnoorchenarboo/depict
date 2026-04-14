@@ -1,0 +1,61 @@
+% Manuscript-Revised.tex
+% \documentclass[review]{elsarticle}
+\documentclass[3p]{elsarticle}
+
+% Addressing Editor comment: enforce double spacing for review
+\usepackage{setspace}
+\doublespacing
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\usepackage{enumitem}
+\usepackage{xcolor}  % ADD THIS LINE FIRST, before hyperref
+% Define colors for reviewer responses
+\definecolor{LinkBlue}{HTML}{4DA3FF}
+\definecolor{ReviewerOrange}{HTML}{ce5c00}
+
+% Define commands for reviewer responses
+\newcommand{\revised}[1]{\textcolor{LinkBlue}{#1}}  % Use for revised text
+\usepackage{xcolor}
+\renewcommand{\revised}[1]{%
+  {\color{LinkBlue}#1}%
+}
+\newcommand{\reviewercomment}[1]{\textcolor{ReviewerOrange}{#1}}
+
+
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{multirow, array}
+\usepackage{amsmath}
+\AtBeginDocument{%
+  \let\[\equation
+  \let\]\endequation
+}
+\usepackage[font=normalsize]{caption}
+\captionsetup[table]{format=plain, justification=raggedright, labelsep=none, singlelinecheck=false, labelfont=bf}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{rotating}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{soul}
+\usepackage{amssymb}
+\usepackage{amsmath}
+
+\journal{Engineering Applications of Artificial Intelligence}
+
+\begin{document}
+
+
+
+
+% In your main.tex, after the main content:
+\newpage
+\input{Reviewers.tex}
+\end{document}

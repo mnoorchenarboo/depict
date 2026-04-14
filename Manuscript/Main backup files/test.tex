@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+
+\usepackage[most]{tcolorbox}
+\usepackage{lipsum} % just for dummy text, you can remove it
+
+% Comment box, numbered within subsection
+\newtcbtheorem[
+  auto counter,
+  number within = subsection
+]{cmt}{Comment}{
+  colbacktitle = black!60!white,
+  colframe     = black!60!white,
+  colback      = black!5!white,
+  fonttitle    = \bfseries,
+  breakable
+}{t}
+
+% Command wrapper
+% \reviewercomment{...} uses default title only
+% \reviewercomment[Custom title]{...} adds a custom title
+\newcommand{\reviewercomment}[2][]{%
+  \begin{cmt}{#1}
+    #2
+  \end{cmt}
+}
+
+\begin{document}
+
+\tableofcontents
+
+\section{Introduction}
+\lipsum[1]
+
+\subsection{Motivation}
+\lipsum[2]
+
+% Default title
+\reviewercomment{Please clarify the dataset split and add the random seed.}
+
+% Custom title
+\reviewercomment[About Figure 1]{The axis labels are too small. Increase the font size.}
+
+\subsection{Contributions}
+\lipsum[3]
+
+\reviewercomment{Define all acronyms at first use.
+\begin{itemize}
+    \item test1
+    \item test2
+\end{itemize}
+}
+
+\section{Method}
+\lipsum[4]
+
+\subsection{Model}
+\lipsum[5]
+
+\reviewercomment[Equation check]{Equation (3) seems inconsistent with Equation (2). Verify the indices.}
+
+\end{document}

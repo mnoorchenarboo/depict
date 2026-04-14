@@ -1,0 +1,285 @@
+
+-- COFACTOR --
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+Filling missing values in column 'temperature_outdoor' with 0.07% missing values.
+Filling missing values in column 'solar_radiation' with 15.49% missing values.
+Filling missing values in column 'wind_speed' with 15.49% missing values.
+Filling missing values in column 'wind_direction' with 15.49% missing values.
+Filling missing values in column 'electricity_imported' with 0.07% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+
+Shapes:
+X: (1410, 14, 10), y: (1410, 7, 1)
+X_train: (1128, 14, 10), y_train: (1128, 7, 1)
+X_val: (141, 14, 10), y_val: (141, 7, 1)
+X_test: (141, 14, 10), y_test: (141, 7, 1)
+    seed=  42  loaded from DB  fidelity=0.641  reliability=0.994
+    seed= 123  loaded from DB  fidelity=0.683  reliability=0.995
+    seed= 456  loaded from DB  fidelity=0.677  reliability=0.991
+    seed= 789  loaded from DB  fidelity=0.709  reliability=0.997
+    seed=1001  loaded from DB  fidelity=0.669  reliability=0.995
+
+-- Education --
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+Filling missing values in column 'airTemperature' with 0.00% missing values.
+Filling missing values in column 'dewTemperature' with 0.00% missing values.
+Filling missing values in column 'seaLvlPressure' with 0.00% missing values.
+Filling missing values in column 'windSpeed' with 0.00% missing values.
+
+Shapes:
+X: (14550, 48, 11), y: (14550, 24, 1)
+X_train: (11640, 48, 11), y_train: (11640, 24, 1)
+X_val: (1455, 48, 11), y_val: (1455, 24, 1)
+X_test: (1455, 48, 11), y_test: (1455, 24, 1)
+    seed=  42  loaded from DB  fidelity=0.656  reliability=0.995
+    seed= 123  fidelity=0.618  reliability=0.995
+    seed= 456  fidelity=0.586  reliability=0.994
+    seed= 789  fidelity=0.630  reliability=0.993
+    seed=1001  fidelity=0.597  reliability=0.993
+
+-- Food --
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+Filling missing values in column 'airTemperature' with 0.00% missing values.
+Filling missing values in column 'dewTemperature' with 0.00% missing values.
+Filling missing values in column 'seaLvlPressure' with 0.00% missing values.
+Filling missing values in column 'windSpeed' with 0.00% missing values.
+
+Shapes:
+X: (17470, 48, 11), y: (17470, 24, 1)
+X_train: (13976, 48, 11), y_train: (13976, 24, 1)
+X_val: (1747, 48, 11), y_val: (1747, 24, 1)
+X_test: (1747, 48, 11), y_test: (1747, 24, 1)
+    seed=  42  fidelity=0.660  reliability=0.992
+    seed= 123  fidelity=0.710  reliability=0.994
+    seed= 456  fidelity=0.673  reliability=0.989
+    seed= 789  fidelity=0.655  reliability=0.992
+    seed=1001  fidelity=0.572  reliability=0.994
+
+-- Health --
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+Filling missing values in column 'airTemperature' with 0.00% missing values.
+Filling missing values in column 'dewTemperature' with 0.00% missing values.
+Filling missing values in column 'seaLvlPressure' with 0.00% missing values.
+Filling missing values in column 'windSpeed' with 0.00% missing values.
+
+Shapes:
+X: (17470, 48, 11), y: (17470, 24, 1)
+X_train: (13976, 48, 11), y_train: (13976, 24, 1)
+X_val: (1747, 48, 11), y_val: (1747, 24, 1)
+X_test: (1747, 48, 11), y_test: (1747, 24, 1)
+    seed=  42  fidelity=0.654  reliability=0.995
+    seed= 123  fidelity=0.612  reliability=0.989
+    seed= 456  fidelity=0.675  reliability=0.996
+    seed= 789  fidelity=0.671  reliability=0.990
+    seed=1001  fidelity=0.705  reliability=0.994
+
+-- Industrial --
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+Filling missing values in column 'airTemperature' with 0.00% missing values.
+Filling missing values in column 'dewTemperature' with 0.00% missing values.
+Filling missing values in column 'seaLvlPressure' with 0.00% missing values.
+Filling missing values in column 'windSpeed' with 0.00% missing values.
+
+Shapes:
+X: (17471, 48, 11), y: (17471, 24, 1)
+X_train: (13977, 48, 11), y_train: (13977, 24, 1)
+X_val: (1747, 48, 11), y_val: (1747, 24, 1)
+X_test: (1747, 48, 11), y_test: (1747, 24, 1)
+    seed=  42  fidelity=0.570  reliability=0.995
+    seed= 123  fidelity=0.638  reliability=0.995
+    seed= 456  fidelity=0.584  reliability=0.997
+    seed= 789  fidelity=0.639  reliability=0.995
+    seed=1001  fidelity=0.683  reliability=0.995
+
+-- Office --
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+Filling missing values in column 'airTemperature' with 0.00% missing values.
+Filling missing values in column 'dewTemperature' with 0.00% missing values.
+Filling missing values in column 'seaLvlPressure' with 0.00% missing values.
+Filling missing values in column 'windSpeed' with 0.00% missing values.
+
+Shapes:
+X: (14550, 48, 11), y: (14550, 24, 1)
+X_train: (11640, 48, 11), y_train: (11640, 24, 1)
+X_val: (1455, 48, 11), y_val: (1455, 24, 1)
+X_test: (1455, 48, 11), y_test: (1455, 24, 1)
+    seed=  42  fidelity=0.637  reliability=0.992
+    seed= 123  fidelity=0.578  reliability=0.993
+    seed= 456  fidelity=0.595  reliability=0.989
+    seed= 789  fidelity=0.662  reliability=0.989
+    seed=1001  fidelity=0.655  reliability=0.990
+
+-- Residential --
+Filling missing values in column 'temperature' with 0.00% missing values.
+Filling missing values in column 'humidity' with 0.00% missing values.
+Filling missing values in column 'wind_speed' with 0.00% missing values.
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+
+Shapes:
+X: (25487, 48, 10), y: (25487, 24, 1)
+X_train: (20391, 48, 10), y_train: (20391, 24, 1)
+X_val: (2548, 48, 10), y_val: (2548, 24, 1)
+X_test: (2548, 48, 10), y_test: (2548, 24, 1)
+    seed=  42  fidelity=0.759  reliability=0.993
+    seed= 123  fidelity=0.739  reliability=0.992
+    seed= 456  fidelity=0.754  reliability=0.995
+    seed= 789  fidelity=0.715  reliability=0.991
+    seed=1001  fidelity=0.625  reliability=0.990
+
+-- Retail --
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+Filling missing values in column 'airTemperature' with 0.00% missing values.
+Filling missing values in column 'dewTemperature' with 0.00% missing values.
+Filling missing values in column 'seaLvlPressure' with 0.00% missing values.
+Filling missing values in column 'windSpeed' with 0.00% missing values.
+
+Shapes:
+X: (14550, 48, 11), y: (14550, 24, 1)
+X_train: (11640, 48, 11), y_train: (11640, 24, 1)
+X_val: (1455, 48, 11), y_val: (1455, 24, 1)
+X_test: (1455, 48, 11), y_test: (1455, 24, 1)
+    seed=  42  fidelity=0.643  reliability=0.988
+    seed= 123  fidelity=0.617  reliability=0.992
+    seed= 456  fidelity=0.557  reliability=0.989
+    seed= 789  fidelity=0.584  reliability=0.992
+    seed=1001  fidelity=0.596  reliability=0.990
+
+-- UNICON --
+Filling missing values in column 'apparent_temperature' with 13.40% missing values.
+Filling missing values in column 'air_temperature' with 13.40% missing values.
+Filling missing values in column 'dew_point_temperature' with 13.40% missing values.
+Filling missing values in column 'relative_humidity' with 13.40% missing values.
+Dropping column 'wind_speed' with 26.45% missing values.
+Dropping column 'wind_direction' with 26.45% missing values.
+Filling missing values in column 'electricity' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+
+Shapes:
+X: (97933, 32, 11), y: (97933, 16, 1)
+X_train: (78347, 32, 11), y_train: (78347, 16, 1)
+X_val: (9793, 32, 11), y_val: (9793, 16, 1)
+X_test: (9793, 32, 11), y_test: (9793, 16, 1)
+    seed=  42  fidelity=0.590  reliability=0.996
+    seed= 123  fidelity=0.579  reliability=0.996
+    seed= 456  fidelity=0.536  reliability=0.991
+    seed= 789  fidelity=0.600  reliability=0.996
+    seed=1001  fidelity=0.578  reliability=0.992
+
+-- Warehouse --
+Filling missing values in column 'energy_consumption' with 0.00% missing values.
+Filling missing values in column 'Hour' with 0.00% missing values.
+Filling missing values in column 'DayOfWeek' with 0.00% missing values.
+Filling missing values in column 'DayOfMonth' with 0.00% missing values.
+Filling missing values in column 'Month' with 0.00% missing values.
+Filling missing values in column 'DayOfYear' with 0.00% missing values.
+Filling missing values in column 'IsWeekend' with 0.00% missing values.
+Filling missing values in column 'airTemperature' with 0.00% missing values.
+Filling missing values in column 'dewTemperature' with 0.00% missing values.
+Filling missing values in column 'seaLvlPressure' with 0.00% missing values.
+Filling missing values in column 'windSpeed' with 0.00% missing values.
+
+Shapes:
+X: (17470, 48, 11), y: (17470, 24, 1)
+X_train: (13976, 48, 11), y_train: (13976, 24, 1)
+X_val: (1747, 48, 11), y_val: (1747, 24, 1)
+X_test: (1747, 48, 11), y_test: (1747, 24, 1)
+    seed=  42  fidelity=0.688  reliability=0.987
+    seed= 123  fidelity=0.703  reliability=0.986
+    seed= 456  fidelity=0.653  reliability=0.988
+    seed= 789  fidelity=0.608  reliability=0.989
+    seed=1001  fidelity=0.688  reliability=0.984
+
+
+=============================================================================================================================
+PANEL A -- FIDELITY per seed + one-way ANOVA (H0: all run means equal)
+=============================================================================================================================
+Dataset        |    Run1    Run2    Run3    Run4    Run5 |    Mean+/-Std |    Min |      F |   p-value |  Sig
+-----------------------------------------------------------------------------------------------------------------------------
+COFACTOR       |   0.641   0.683   0.677   0.709   0.669 |  0.676+/-0.022 |  0.641 |   0.33 |    0.8568 | n.s.
+Education      |   0.656   0.618   0.586   0.630   0.597 |  0.617+/-0.025 |  0.586 |   0.57 |    0.6819 | n.s.
+Food           |   0.660   0.710   0.673   0.655   0.572 |  0.654+/-0.046 |  0.572 |   2.53 |    0.0452 |    *
+Health         |   0.654   0.612   0.675   0.671   0.705 |  0.663+/-0.030 |  0.612 |   0.82 |    0.5144 | n.s.
+Industrial     |   0.570   0.638   0.584   0.639   0.683 |  0.623+/-0.041 |  0.570 |   1.41 |    0.2351 | n.s.
+Office         |   0.637   0.578   0.595   0.662   0.655 |  0.626+/-0.033 |  0.578 |   1.17 |    0.3276 | n.s.
+Residential    |   0.759   0.739   0.754   0.715   0.625 |  0.719+/-0.049 |  0.625 |   3.76 |    0.0070 |   **
+Retail         |   0.643   0.617   0.557   0.584   0.596 |  0.599+/-0.029 |  0.557 |   1.11 |    0.3572 | n.s.
+UNICON         |   0.590   0.579   0.536   0.600   0.578 |  0.576+/-0.022 |  0.536 |   0.32 |    0.8620 | n.s.
+Warehouse      |   0.688   0.703   0.653   0.608   0.688 |  0.668+/-0.034 |  0.608 |   1.35 |    0.2587 | n.s.
+-----------------------------------------------------------------------------------------------------------------------------
+Overall        |                                         |  0.642+/-0.052 |  0.536 |
+
+  n.s. = p>=0.05 (runs not significantly different); * p<0.05; ** p<0.01
+
+
+=============================================================================================================================
+PANEL B -- RELIABILITY per seed + one-way ANOVA (H0: all run means equal)
+=============================================================================================================================
+Dataset        |    Run1    Run2    Run3    Run4    Run5 |    Mean+/-Std |    Min |      F |   p-value |  Sig
+-----------------------------------------------------------------------------------------------------------------------------
+COFACTOR       |   0.994   0.995   0.991   0.997   0.995 |  0.995+/-0.002 |  0.991 |   2.04 |    0.0947 | n.s.
+Education      |   0.995   0.995   0.994   0.993   0.993 |  0.994+/-0.001 |  0.993 |   1.09 |    0.3640 | n.s.
+Food           |   0.992   0.994   0.989   0.992   0.994 |  0.992+/-0.002 |  0.989 |   2.41 |    0.0546 | n.s.
+Health         |   0.995   0.989   0.996   0.990   0.994 |  0.993+/-0.003 |  0.989 |   1.80 |    0.1343 | n.s.
+Industrial     |   0.995   0.995   0.997   0.995   0.995 |  0.995+/-0.001 |  0.995 |   1.13 |    0.3489 | n.s.
+Office         |   0.992   0.993   0.989   0.989   0.990 |  0.990+/-0.002 |  0.989 |   2.72 |    0.0340 |    *
+Residential    |   0.993   0.992   0.995   0.991   0.990 |  0.992+/-0.002 |  0.990 |   2.28 |    0.0659 | n.s.
+Retail         |   0.988   0.992   0.989   0.992   0.990 |  0.990+/-0.002 |  0.988 |   0.96 |    0.4321 | n.s.
+UNICON         |   0.996   0.996   0.991   0.996   0.992 |  0.994+/-0.002 |  0.991 |   1.96 |    0.1075 | n.s.
+Warehouse      |   0.987   0.986   0.988   0.989   0.984 |  0.987+/-0.002 |  0.984 |   1.08 |    0.3705 | n.s.
+-----------------------------------------------------------------------------------------------------------------------------
+Overall        |                                         |  0.992+/-0.003 |  0.984 |
+
+  n.s. = p>=0.05 (runs not significantly different); * p<0.05; ** p<0.01

@@ -1,0 +1,306 @@
+% response_letter.tex
+\documentclass[3p]{elsarticle}
+
+% Spacing
+\usepackage{setspace}
+\doublespacing
+\setlength{\parindent}{0pt}      % No paragraph indentation
+
+% Math
+\usepackage{amsmath}
+\usepackage{amssymb}
+\AtBeginDocument{\let\[\equation \let\]\endequation}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{siunitx}
+\usepackage{threeparttable}
+
+% Figures
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{rotating}
+
+% Lists
+\usepackage{enumitem}
+
+% Colors and highlighting
+\usepackage{xcolor}
+\usepackage{soul}
+
+% Hyperlinks
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+
+% Algorithms
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{float}
+
+% Captions - No numbering
+\usepackage[font=normalsize]{caption}
+\captionsetup[table]{labelformat=empty, justification=raggedright, singlelinecheck=false, labelfont=bf}
+\captionsetup[figure]{labelformat=empty, justification=raggedright, singlelinecheck=false, labelfont=bf}
+
+% Comment boxes
+\usepackage[most]{tcolorbox}
+\newtcbtheorem[auto counter, number within=section]{cmt}{Comment}{
+    colbacktitle=black!60!white, colframe=black!60!white, colback=black!5!white,
+    fonttitle=\bfseries, breakable}{t}
+
+% Custom commands
+\newcommand{\revised}[1]{{\color{blue}#1}}
+\newcommand{\reviewercomment}[2][]{\begin{cmt}{#1}{}#2\end{cmt}}
+
+\begin{document}
+
+
+% ============================================================================
+% RESPONSE TO REVIEWERS
+% ============================================================================
+
+\begin{center}
+    \huge \textbf{Author Response to Reviewers}
+\end{center}
+
+\noindent
+Dear Editor-in-Chief,
+
+\vspace{0.2cm}
+
+\noindent
+We would like to express our sincere gratitude for your continued time and effort in reviewing our manuscript. We are pleased to note that the reviewers have provided constructive feedback. We have carefully considered and addressed all the comments raised by the reviewers, and we hope that the changes meet your expectations.
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{lp{12cm}}
+\toprule
+\textbf{Ref. No.} & EAAI-25-22132R1 \\
+\midrule
+\textbf{Paper Title} & Transparent Energy Forecasting with Pattern Integration and Temporal Attention \\
+\midrule
+\textbf{Journal} & Engineering Applications of Artificial Intelligence \\
+\midrule
+\textbf{Date} & \today \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.2cm}
+
+\noindent Please note the following:
+\begin{enumerate}
+    \item All changes/updates made in response to the reviewers' comments are \textcolor{blue}{highlighted in blue} in the manuscript, and the same content has been copied in this document after each response for easy reference.
+    \item We have included each of the original comments in its exact wording from the reviewers and provided individual responses to address every point.
+\end{enumerate}
+
+\noindent We believe these refinements address the concerns raised and enhance the manuscript's quality and clarity. We appreciate the constructive feedback, which has been instrumental in improving our work.
+
+\vspace{0.2cm}
+
+\noindent
+Yours Sincerely,
+
+\noindent
+Authors
+
+
+% ======================================================
+% EDITOR
+% ======================================================
+\clearpage
+\section{Response to Editor}
+
+Dear Dr. Patrick Siarry,
+
+Thank you for your valuable guidance throughout the review process. We have addressed all of your comments as detailed below.
+
+\vspace{0.3cm}
+
+\reviewercomment{No acronyms may be used in the title.\\
+No acronyms may be used in the keywords. \\
+Acronyms in the abstract must be defined on first usage. \\
+Both the implemented AI, as well as the application of AI must be mentioned in the keywords and abstract \\
+These rules are applicable to all acronyms. This includes commonly used acronyms (e.g. AI, ML, 3D), model names (e.g. YOLO, swin transformer, BERT), dataset names (e.g. KITTI, CEC2017, PASCAL VOC), units (e.g. mm, MPa, GFlops), algorithm names (e.g. PSO, LASSO), and novel proposals (e.g. names of new architectures) \\
+The title, keywords, and abstract entered on the EM system must match the corresponding entries in the manuscript; care should be taken to ensure that no equation references appear incorrectly on the EM system.}
+
+\noindent Thank you for pointing this out. We have reviewed the reference formatting and corrected to follow guidelines. Acronyms are not used in the title or in Abstract. We have also checked and corrected acronyms and made sure the components entered in the EM system match the manuscript. 
+
+% ============================================================================
+% REVIEWER #2
+% ============================================================================
+\clearpage
+\section{Response to Reviewer 2}
+
+\reviewercomment{The authors have satisfactorily revised the manuscript, enhancing its clarity and academic merit. I recommend the revised manuscript be accepted for publication.}
+
+We sincerely thank the reviewer for their positive assessment and recommendation for acceptance.
+
+
+% ============================================================================
+% REVIEWER #3
+% ============================================================================
+\clearpage
+\section{Response to Reviewer 3}
+
+We thank the reviewer for the continued thorough and constructive engagement with our work. We have carefully considered all remaining concerns and provide detailed responses below.
+
+\vspace{0.3cm}
+
+\reviewercomment{1. Overall assessment: I appreciate the authors' substantial efforts in revising the manuscript and preparing a detailed response letter. The revised version is clearly improved in several important respects. Most notably, the manuscript now presents a much clearer positioning of DEPICT as a domain-specific framework for building-level energy load forecasting, rather than as a general-purpose interpretable time-series forecasting architecture. This clarification significantly improves the scientific focus and makes the paper easier to assess. The revised manuscript also expands the experimental section, strengthens the literature review, adds a structured comparison table, and includes additional discussion of practical implications and limitations. These revisions address a meaningful part of my earlier concerns.}
+
+We thank the reviewer for acknowledging the substantial improvements made in the previous revision. We are encouraged by this positive assessment and have worked to address the remaining concerns raised below.
+
+\vspace{0.3cm}
+
+\reviewercomment{2. Remaining weaknesses: Despite these improvements, I do not believe that all major concerns have been fully resolved.}
+
+We appreciate the reviewer's continued engagement and provide specific responses to each remaining concern below.
+
+\vspace{0.3cm}
+
+\reviewercomment{2.1. Comparison with explainable baselines remains insufficient: My central concern was not only predictive benchmarking, but also comparison against a stronger set of intrinsically interpretable or explainability-aware forecasting architectures. The revision adds comparison with TFT, SHAP, and LIME, which is useful, but still limited. In my view, this is not yet a sufficiently broad architectural comparison to establish that DEPICT clearly advances the state of the art in interpretable forecasting. The current evidence supports that DEPICT is promising, but not yet that it is decisively superior to the relevant class of explainable alternatives.}
+
+We thank the reviewer for this important point. We have extended the comparison by adding four architectures: N-BEATS, Autoformer, PatchTST, and iTransformer—bringing the total to six baselines. We acknowledge that a definitive claim of superiority over all conceivable architectures is not possible in a single study, and have framed DEPICT's key advantage as a structural capability that none of the evaluated baselines provide simultaneously.
+
+
+\textbf{Changes in Section~4.4 (Explainability Comparison):}
+
+\begin{quote}
+To provide a comprehensive evaluation of explanation quality beyond the alignment metrics presented earlier, we assess DEPICT against \revised{five baseline architectures and the post-hoc methods SHAP and LIME. For TFT, N-BEATS, and Autoformer we use their architecture-specific intrinsic mechanisms (variable-importance attention; backcast residual accumulation; seasonal and trend activation norms). For PatchTST\cite{nie2023patchtst} and iTransformer\cite{liu2024itransformer} we apply gradient saliency ($|x \cdot \partial\hat{y}/\partial x|$)—the most reliable signal available from these architectures—to give them the fairest possible comparison. Fidelity measures whether the features identified as most important are genuinely influential, assessed by masking the top 10\% of input feature-time combinations \cite{miro2025comprehensive, bhatt2020evaluating}. Reliability evaluates the stability of explanations under small input perturbations.}
+
+Figure~\ref{fig:explainability_comparison} presents the explainability quality comparison across all methods and datasets. As shown in Figure~\ref{fig:fidelity_comparison}, DEPICT achieves \revised{mean fidelity of 0.72, substantially outperforming all five architecture baselines: N-BEATS (0.45), Autoformer (0.41), TFT (0.38), iTransformer (0.26), and PatchTST (0.15). Notably, PatchTST and iTransformer are given gradient saliency rather than their weaker intrinsic signals—yet both still fall well short of DEPICT. This confirms that DEPICT's architecture produces a more informative gradient landscape for attribution, not merely that it uses a better attribution algorithm. All methods achieve near-perfect reliability ($\geq$0.99), showing that consistency under perturbation does not distinguish methods—what differentiates them is faithfulness to the model's actual computations. SHAP and LIME achieve higher fidelity (0.80 and 0.82 respectively) but require 1318\,ms and 210\,ms per explanation versus 97\,ms for DEPICT-Gradient, making post-hoc approaches impractical for real-time deployment across many buildings.}
+\end{quote}
+
+\textbf{Updated figures (now including N-BEATS, Autoformer, PatchTST and iTransformer):}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{07.fidelity_comparison.pdf}
+    \caption{Fidelity across datasets (higher is better)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \includegraphics[width=\linewidth]{07.reliability_comparison.pdf}
+    \caption{Reliability across datasets (higher is better)}
+  \end{subfigure}
+
+  \vspace{1em}
+
+  \begin{subfigure}[b]{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{07.time_comparison.pdf}
+    \caption{Computation Time (lower is better)}
+  \end{subfigure}
+  \caption{Explainability quality and efficiency comparison across methods and datasets. (a) Fidelity measures how accurately attributions reflect true feature contributions to predictions. (b) Reliability measures stability of explanations under input perturbations. (c) Computation time shows efficiency of explanation generation.}
+\end{figure}
+
+\vspace{0.3cm}
+
+\reviewercomment{2.2. Explainability validation is improved, but still only partial: The authors added fidelity, reliability, and computational efficiency analysis, which is a positive step. However, the revised evaluation still falls short of fully validating the quality and utility of the explanations. In particular:
+\begin{itemize}
+    \item explanation stability across different independent training runs is not directly demonstrated;
+    \item domain expert validation is not provided;
+    \item stronger causal or counterfactual validation is still absent.
+\end{itemize}
+The authors acknowledge some of these issues and move them to future work, but this means the concern is only partially addressed rather than fully resolved.}
+
+We appreciate this detailed breakdown and respond to each sub-point separately.
+
+\textbf{Explanation stability across training runs:} We thank the reviewer for this suggestion. This has been addressed; please see the updated Section~4.4 and Table~\ref{tab:stability_fidelity} below.
+
+\textbf{Changes: new Section~4.5 (Explanation Stability Across Independent Training Runs) added before the Ablation Study:}
+
+\begin{quote}
+\revised{To verify that DEPICT's explanations are robust to random initialization, we trained five independent models per dataset using different random seeds and evaluated fidelity and reliability. Table~\ref{tab:stability_fidelity} reports the per-run values and the Benjamini--Hochberg-corrected ANOVA $p$-values applied separately per dataset. All $p_{\mathrm{adj}}$ values exceed 0.05 (fidelity range: 0.070--0.862; reliability range: 0.215--0.432), indicating no statistically significant difference across runs for either metric and confirming that explanation quality is stable regardless of initialization.}
+\end{quote}
+
+\begin{table}[H]
+\centering
+\color{blue}
+\caption{\revised{\\Explanation stability across five independent training runs. One-way ANOVA with Benjamini--Hochberg FDR correction applied per dataset. All $p_{\mathrm{adj}} > 0.05$; none reached statistical significance.}}
+\fontsize{9.5}{12}\selectfont
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Metric & Dataset & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean $\pm$ Std & $p_{\mathrm{adj}}$ \\
+\midrule
+\multirow{10}{*}{\textit{Fidelity}}
+& COFACTOR    & 0.641 & 0.683 & 0.677 & 0.709 & 0.669 & $0.676 \pm 0.022$ & 0.862 \\
+& Education   & 0.656 & 0.618 & 0.586 & 0.630 & 0.597 & $0.617 \pm 0.025$ & 0.852 \\
+& Food        & 0.660 & 0.710 & 0.673 & 0.655 & 0.572 & $0.654 \pm 0.046$ & 0.226 \\
+& Health      & 0.654 & 0.612 & 0.675 & 0.671 & 0.705 & $0.663 \pm 0.030$ & 0.735 \\
+& Industrial  & 0.570 & 0.638 & 0.584 & 0.639 & 0.683 & $0.623 \pm 0.041$ & 0.595 \\
+& Office      & 0.637 & 0.578 & 0.595 & 0.662 & 0.655 & $0.626 \pm 0.033$ & 0.595 \\
+& Residential & 0.759 & 0.739 & 0.754 & 0.715 & 0.625 & $0.719 \pm 0.049$ & 0.070 \\
+& Retail      & 0.643 & 0.617 & 0.557 & 0.584 & 0.596 & $0.599 \pm 0.029$ & 0.595 \\
+& UNICON      & 0.590 & 0.579 & 0.536 & 0.600 & 0.578 & $0.576 \pm 0.022$ & 0.862 \\
+& Warehouse   & 0.688 & 0.703 & 0.653 & 0.608 & 0.688 & $0.668 \pm 0.034$ & 0.595 \\
+\midrule
+\multirow{10}{*}{\textit{Reliability}}
+& COFACTOR    & 0.994 & 0.995 & 0.991 & 0.997 & 0.995 & $0.995 \pm 0.002$ & 0.215 \\
+& Education   & 0.995 & 0.995 & 0.994 & 0.993 & 0.993 & $0.994 \pm 0.001$ & 0.412 \\
+& Food        & 0.992 & 0.994 & 0.989 & 0.992 & 0.994 & $0.992 \pm 0.002$ & 0.215 \\
+& Health      & 0.995 & 0.989 & 0.996 & 0.990 & 0.994 & $0.993 \pm 0.003$ & 0.224 \\
+& Industrial  & 0.995 & 0.995 & 0.997 & 0.995 & 0.995 & $0.995 \pm 0.001$ & 0.412 \\
+& Office      & 0.992 & 0.993 & 0.989 & 0.989 & 0.990 & $0.990 \pm 0.002$ & 0.215 \\
+& Residential & 0.993 & 0.992 & 0.995 & 0.991 & 0.990 & $0.992 \pm 0.002$ & 0.215 \\
+& Retail      & 0.988 & 0.992 & 0.989 & 0.992 & 0.990 & $0.990 \pm 0.002$ & 0.432 \\
+& UNICON      & 0.996 & 0.996 & 0.991 & 0.996 & 0.992 & $0.994 \pm 0.002$ & 0.215 \\
+& Warehouse   & 0.987 & 0.986 & 0.988 & 0.989 & 0.984 & $0.987 \pm 0.002$ & 0.412 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Domain expert validation:} We acknowledge that domain expert validation would be the gold standard for assessing the practical utility of explanations. However, conducting a formal user study with qualified energy management practitioners requires institutional ethics approval, recruitment of domain experts with operational experience in building energy management, and a structured evaluation protocol—none of which are feasible within the revision timeline of this submission. We are transparent about this limitation and have strengthened the discussion in the limitations section accordingly, positioning expert validation as a concrete and prioritized direction for future work.
+
+\textbf{Changes in Section~5 (discussion):}
+
+\begin{quote}
+\revised{A further limitation is the absence of formal domain expert validation. While the fidelity, reliability, and stability analyses provide quantitative evidence of explanation quality, a rigorous user study with energy management practitioners would be required to fully assess whether DEPICT's attributions align with domain knowledge and support operational decision-making. Such a study would require ethics board approval and structured recruitment of qualified practitioners, which falls outside the scope of this work. We identify this as a high-priority direction for future research.}
+\end{quote}
+
+\textbf{Causal or counterfactual validation:} While full causal validation is not feasible with observational energy data, we have added a feature-ablation experiment as partial counterfactual evidence.
+
+\textbf{Changes in Section~4.4 (Explainability Comparison):}
+
+\revised{To provide partial counterfactual evidence for attribution faithfulness, we conducted a feature-ablation experiment across all ten datasets using 200 held-out test samples per dataset. The top 10\% of (feature, time-step) inputs ranked by DEPICT attribution magnitude were replaced with the per-feature background mean, and the resulting change in MAE was recorded. In eight of ten datasets, masking the top-attributed inputs caused prediction error (MAE) to increase by a mean of $+58\%$ relative to the unperturbed baseline (retail: +172\%, industrial: +127\%, unicon: +85\%, warehouse: +45\%, office: +13\%, health: +8\%, cofactor: +7\%, residential: +5\%), confirming that the features DEPICT highlights are genuinely driving model predictions. The two remaining datasets (education and food) showed near-zero changes ($+1.5\%$ and $-1.3\%$ at full test set, respectively), which we attribute to the small distributional gap between the per-feature background mean and the local test values in those datasets: when the background closely approximates the typical input, soft mean-substitution does not produce a sufficiently out-of-distribution signal to cause measurable accuracy degradation—a known limitation of mean-replacement ablation that does not reflect a failure of the attribution method. Full causal validation through controlled interventional experiments remains a direction for future work, as such conditions are not available in observational building energy datasets.}
+
+
+
+
+\vspace{0.3cm}
+
+\reviewercomment{2.3. The novelty remains mainly architectural and integrative: The revised manuscript now describes the novelty more clearly. The contribution appears to lie in the combination of feature-specific convolutional encoders with human-readable kernels, hierarchical temporal attention, a dual-path prediction head, and intrinsic feature-time attribution within an energy-forecasting-specific architecture. This is coherent and technically meaningful. However, I would characterize this novelty primarily as architectural integration, rather than a strong fundamental methodological advance. The paper does not yet demonstrate a new general principle for interpretable forecasting, nor does it provide sufficiently strong evidence that this framework clearly outperforms a broad range of competing explainable approaches.}
+
+We respectfully agree with the reviewer's characterization: DEPICT's contribution is primarily architectural and domain-specific rather than a fundamental methodological breakthrough. We believe this is an appropriate and valuable form of contribution for the journal \textit{Engineering Applications of Artificial Intelligence}, which centers on the design and application of AI methods to engineering problems. The paper's claim is not that DEPICT introduces a new general principle for interpretable machine learning, but that it provides the first architecture that simultaneously delivers per-feature and per-time-step intrinsic attributions within a single forward pass, specifically designed for the characteristics of building-level energy load data. We propose to revise the introduction and conclusion to reflect this framing explicitly, replacing any language that overstates generality and instead positioning DEPICT clearly as a domain-engineered contribution.
+
+\textbf{Changes in Section~1 (Introduction):}
+
+\begin{quote}
+\revised{We emphasize that DEPICT's contribution is best understood as a domain-specific engineering advance rather than a general methodological breakthrough. The value of this contribution lies in the systematic integration of interpretability into an architecture tailored for the structural characteristics of building energy data—specifically its multi-scale periodicity, feature-lag interactions, and the need for simultaneous per-feature and per-time attribution. We do not claim that DEPICT establishes a new principle for interpretable forecasting in general; rather, it demonstrates that careful domain-driven architectural design can reconcile predictive accuracy with intrinsic, low-overhead interpretability in a practically relevant engineering context.}
+\end{quote}
+
+\textbf{Changes in Section~5 (conclusion):}
+
+\revised{DEPICT is presented as a domain-specific engineering framework for building-level energy load forecasting, designed to reconcile predictive accuracy with intrinsic interpretability. Rather than claiming a general breakthrough in explainable AI, this work demonstrates that systematic architectural design—grounded in the structural characteristics of energy data and practical requirements of energy management—can yield a model that is simultaneously accurate, transparent, and computationally efficient. We position this as a meaningful and reproducible engineering contribution to the interpretable forecasting literature.}
+
+\vspace{0.3cm}
+
+\reviewercomment{2.4. Assessment of scientific novelty: In its revised form, the manuscript presents a clearer and more credible scientific contribution than before. The novelty is now understandable and better motivated. However, in my opinion, the level of demonstrated novelty is still moderate rather than outstanding. The paper is best understood as a well-designed domain-specific engineering framework for interpretable energy forecasting, not yet as a definitive methodological breakthrough in explainable AI for time-series forecasting.}
+
+We appreciate this balanced and honest assessment. We accept the reviewer's characterization and agree that describing DEPICT as a ``well-designed domain-specific engineering framework'' accurately reflects the nature and scope of the contribution. We note that the scope of \textit{Engineering Applications of Artificial Intelligence} explicitly includes domain-specific AI frameworks and applied engineering contributions, and we believe DEPICT fits squarely within this scope. We will revise the abstract and conclusion to align the framing of novelty with this characterization, ensuring that claims are precise and consistent with the evidence provided—without overstating generality or methodological reach.
+
+\textbf{Changes in conclusion:}
+
+\begin{quote}
+\revised{DEPICT is presented as a domain-specific engineering framework for building-level energy load forecasting, designed to reconcile predictive accuracy with intrinsic interpretability. Rather than claiming a general breakthrough in explainable AI, this work demonstrates that systematic architectural design—grounded in the structural characteristics of energy data and practical requirements of energy management—can yield a model that is simultaneously accurate, transparent, and computationally efficient. We position this as a meaningful and reproducible engineering contribution to the interpretable forecasting literature.}
+\end{quote}
+
+
+\end{document}

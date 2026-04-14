@@ -1,0 +1,1300 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Academic Paper Response Letter. 
+% LaTeX Template
+% Version 1.0 (20/07/2023)
+% 
+% This template refers to the toolbox tutorial (in Chinese):
+% https://liam.page/2016/07/22/using-the-tcolorbox-package-to-create-a-new-theorem-environment/
+% Please refer to the tutorial for your customization. 
+% 
+% Template license: Creative Commons CC BY 4.0
+%
+% Author: Yuhan Xie
+% Contact email: yhxie0107@gmail.com
+% Any revision advice is welcome!
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\documentclass{article}
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage{times} % make the section title in Times New Roman
+
+\usepackage{booktabs}
+\usepackage{tabu}
+\usepackage[T1]{fontenc}
+
+%% Sets page size and margins
+\usepackage[a4paper,top=2.5cm,bottom=2cm,left=1.7cm,right=1.7cm,marginparwidth=1.75cm]{geometry}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+%\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{threeparttable} 
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{ulem}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{tabu}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{afterpage}
+\usepackage{xcolor}
+\usepackage{soul}
+\theoremstyle{plain} 
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition} 
+\newtheorem{definition}{Definition}
+\theoremstyle{remark} 
+\newtheorem{remark}{Remark}
+%\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+% Load hyperref ONCE (no options)
+\usepackage{hyperref}
+\usepackage{float}
+
+% Configure it AFTER loading
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue,
+  linkcolor=blue,
+  citecolor=blue
+}
+\usepackage[most]{tcolorbox}
+
+\makeatletter
+\newcounter{EqSave}
+\newcommand{\ForceEqRef}[2]{%
+  \setcounter{EqSave}{\value{equation}}%
+  \setcounter{equation}{\numexpr#1-1\relax}%
+  \refstepcounter{equation}\label{#2}%
+  \setcounter{equation}{\value{EqSave}}%
+}
+\makeatother
+
+
+
+\begin{document}
+
+
+\newtcbtheorem[auto counter, number within = section]{cmt}{Comment}{
+	colbacktitle = black!60!white, colframe = black!60!white,
+	colback = black!5!white,
+	fonttitle=\bfseries,%fontupper=\itshape,
+}{t}
+
+
+
+
+
+
+
+\begin{center}
+    \huge \textbf{Author Response to Reviewers}
+\end{center}
+
+\noindent
+Dear Editor-in-Chief,
+
+\vspace{0.2cm}
+\noindent
+We would like to express our sincere gratitude for your continued time and effort in reviewing our manuscript. We are pleased to note that two reviewers have expressed satisfaction with the manuscript. We have carefully considered and addressed all the comments raised by the reviewers, and we hope that the changes meet your expectations. 
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{lp{12cm}}
+\toprule
+\textbf{Ref. No.} & EAAI-25-18089 \\ 
+\midrule
+\textbf{Paper Title} & Conditional Denoising Diffusion Model for Missing Value Imputation in Smart Meter Data \\  \midrule
+\textbf{Journal} & Engineering Applications of Artificial Intelligence \\  \midrule
+\textbf{Date} & December 27, 2025 \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.2cm}
+
+\noindent Please note the following: 
+
+\begin{enumerate}
+    \item All changes/updates made in response to the reviewers' comments are \textcolor{blue}{highlighted in blue} in the manuscript, and the same content has been copied in this document after each response for easy reference.
+    \item We have included each of the original comments in its exact wording from the reviewers and provided individual responses to address every point. 
+\end{enumerate}
+
+\noindent We believe these refinements address the concerns raised and enhance the manuscript's quality and clarity. We appreciate the constructive feedback, which has been instrumental in improving our work.
+
+\vspace{0.2cm}
+\noindent
+Yours Sincerely,
+
+\noindent
+Dr. Katarina Grolinger, Madhushan Buwaneswaran, Muhammad Umair Danish
+
+\section{Response to Reviewer 1}
+
+%%%%%%%%%%%%% Comment 1.1
+\begin{cmt}{}{}
+This paper proposes a conditional denoising diffusion model for smart meter missing data imputation, leveraging the generative capabilities of diffusion models adapted from the vision domain. This is an application manuscript; some issues must be noticed as follows. \\
+1. The background and motivation of the proposed method in the Abstract should be detailed. Especially their differences with the existing methods. Meanwhile, this section should mention the obtained interesting properties. \\
+\end{cmt}
+
+\vspace{0.3cm}
+\noindent We thank the reviewer for this comment. In response, we have revised the Abstract to better motivate the proposed approach, explicitly distinguish it from existing imputation methods, and highlight the key properties of the proposed design, including robustness under high missing rates, local coherence, and contextual consistency. The revised content appears in the Abstract and is reproduced below for convenience.
+
+\begin{quote}
+\textit{"\textcolor{blue}{Traditional interpolation and existing deep learning-based imputation methods typically perform well for isolated missing points but degrade under high missing rates and long contiguous gaps, as they struggle to capture complex temporal dependencies in consumption patterns.} Consequently, this paper proposes a conditional denoising diffusion model for smart meter missing data imputation, \textcolor{blue}{formulating imputation as an iterative generative denoising process rather than a single-step regression task.}}
+\end{quote}
+
+%%%%%%%%%%%%% Comment 1.2
+\begin{cmt}{}{}
+2. The introduction should be readjusted for a clear reading. For example, the content of the first three paragraphs can be condensed and integrated, and unnecessary background introductions can be deleted. 
+\end{cmt}
+\vspace{0.3cm}
+%\noindent We thank the reviewer for this comment. In response, we have substantially revised the Introduction to improve clarity, readability, and focus. The first three paragraphs were condensed into a unified narrative that directly links grid operation challenges to smart meter data quality and the missing data problem. The updated content appears in Section~1 (Introduction) and is highlighted in blue in the revised manuscript.
+\noindent We thank the reviewer for this comment. In response, we have substantially revised the Introduction to improve clarity, readability, and focus. The first three paragraphs have been considerably condensed. The updated content appears in Section~1 (Introduction).
+
+
+\begin{quote}
+\textit{"\textcolor{blue}{Power grids are critical infrastructure that support economic stability and societal well-being by ensuring reliable electricity supply. Rapid growth in electricity demand~[1], increased penetration of renewable energy sources, and evolving consumption patterns driven by technologies such as electric vehicles are intensifying operational challenges. At the same time, governments are pursuing ambitious energy and emission reduction targets, such as the European Union’s goal of improving energy efficiency by 32.5\% and reducing emissions by 55\% by 2030~[2]. These trends require data-driven grid management supported by high-quality energy consumption data."}}
+\end{quote}
+
+\begin{quote}
+\textit{"\textcolor{blue}{The widespread deployment of smart meters has enabled large-scale collection of electricity consumption data, creating opportunities for accurate load forecasting, demand response, grid planning, and operational optimization. However, smart meter data often suffer from missing values caused by device failures, communication disruptions, and system outages~[3]. Missing or corrupted data can degrade forecasting accuracy, bias learning models, and lead to suboptimal operational decisions. Since machine learning performance is bounded by data quality~[4], maintaining reliable and complete smart meter records is essential for effective grid analytics."}}
+\end{quote}
+
+\begin{quote}
+\textit{"\textcolor{blue}{Missing data in power consumption time series are traditionally handled using Linear Interpolation (LI) or Historical Averaging (HA)~[5]. While LI performs well for isolated missing points, it struggles with long consecutive gaps, and HA captures periodic trends but often fails to preserve local temporal coherence. More recently, Machine Learning (ML) and Deep Learning (DL) approaches~[6,7,5,8] have improved accuracy but still degrade under high missing rates and extended missing intervals. These limitations motivate the need for a robust imputation framework capable of modeling uncertainty, preserving temporal structure, and maintaining consistency."}}
+\end{quote}
+
+
+\begin{cmt}{}{}
+3. The missing data undoubtedly brings uncertainty in data processing and modeling; the analysis of how this uncertainty influences learning results should be investigated. Some related literature, including but not limited to "Robust Semi-supervised Feature Selection with Multi-granularity Zentropy Modeling", "Ze-HFS: Zentropy-Based Uncertainty Measure for Heterogeneous Feature Selection and Knowledge Discovery", "Concept-cognitive learning survey: Mining and fusing knowledge from data", and "Fuzzy-granular concept-cognitive learning via three-way decision: performance evaluation on dynamic knowledge discovery" could be better for discussion. 
+\end{cmt}
+\vspace{0.3cm}
+\noindent We thank the reviewer for highlighting the importance of uncertainty induced by missing data. We have added a dedicated discussion in the Related Work section that refers to the suggested works and analyzes how missing values propagate uncertainty into feature learning, model stability, and downstream inference. 
+
+
+\begin{quote}
+\textit{"\textcolor{blue}{Moreover, missing data introduces uncertainty that propagates through feature representation, model training, and downstream decision-making, often degrading generalization and increasing prediction variance. Recent research in uncertainty-aware learning emphasizes that incomplete observations distort information granularity and weaken the reliability of learned patterns. For instance, recent works [30, 31] proposed entropy-based uncertainty modeling system that quantify uncertainty across multiple granularity levels to improve robustness in feature selection under heterogeneous and weakly supervised data. These works demonstrate that explicitly modeling uncertainty helps mitigate instability caused by incomplete or noisy data and improves learning reliability."}}
+\end{quote}
+
+\begin{quote}
+\textit{"\textcolor{blue}{Beyond entropy-based uncertainty measures, concept-cognitive learning provides a structured paradigm for knowledge discovery under uncertain and evolving data distributions~[32]. In particular, fuzzy-granular and three-way decision-based concept learning framework~[33] models uncertainty by distinguishing deterministic, boundary, and uncertain knowledge regions, enabling more stable reasoning under incomplete or ambiguous information. These perspectives shows that missing data should not only be treated as a reconstruction problem but also as a source of epistemic uncertainty that influences model confidence and learning stability."}}
+\end{quote}
+
+
+\begin{cmt}{}{}
+4. The comparison of the proposed framework and the existing methods should be presented in Figure 1. 
+\end{cmt}
+\vspace{0.3cm}
+%\noindent We sincerely thank the reviewer for this thoughtful suggestion. We agree that visual comparisons can be helpful for highlighting differences among methods. However, Figure~1 in our manuscript is intentionally designed to illustrate the  architecture of the proposed Residual Temporal Convolution Network, which serves as the core backbone of our proposed system. Replacing this figure with comparative content would make it harder to understand the architectural flow of the proposed model. Instead, we present methodological comparisons in the Related Work and Evaluation sections, where differences between our approach and existing methods are discussed in detail using both conceptual explanations and quantitative results.
+
+\noindent Figure~1 in our manuscript shows the  architecture of the proposed Residual Temporal Convolution Network, which serves as the core backbone of our proposed system. We present detailed comparison of out approach with several state-of-the art techniques in the Evaluation section. Methodological comparison is discussed in the related work section.
+
+\begin{cmt}{}{}
+5. The experimental results are not convincing. The comparison methods are old, and the experimental data set is very small. More extensive experiments are necessary to evaluate the effectiveness of the proposed method.  
+\end{cmt}
+
+\noindent Thank you for the comment. We expanded the experimental evaluation by adding new data streams (S5 and S6) and more recent baselines (TimesNet and PatchTST) in addition to AE, DAE, and GAIN. The new results in Table~1 show results along with corresponding paragraphs in Section 4.3. 
+
+\begin{quote}
+\textit{"\textcolor{blue}{Table~1 further reports random missingness results for Streams S5 and S6, where we observe a consistent trend: errors increase as the missing ratio rises from 10\% to 40\% across all models and metrics (MAE, nRMSE, MAPE, sMAPE), reflecting the growing ambiguity of the reconstruction task. Despite this increase, {Ours (Diffusion)} achieves the best performance in {all} settings for both streams, indicating robustness to random point removal. The margin over the strongest competing deep imputer (typically GAIN/DAE) is small at 10\% missingness (e.g., nRMSE improvements of $\approx$1--2\% in S5 and S6), but becomes more pronounced as missingness increases (e.g., for S5, nRMSE improves from 0.0519$\rightarrow$0.0491 at 20\% and 0.0591$\rightarrow$0.0556 at 40\%; for S6, 0.0630$\rightarrow$0.0611 at 20\% and 0.0658$\rightarrow$0.0627 at 40\%). The diffusion process progressively refines the imputed values while maintaining consistency with observed readings."}}
+\end{quote}
+\setcounter{table}{0}
+\begin{table*}[!h]
+\centering
+\caption{\textcolor{blue}{Random missingness results (Streams 5 and 6).}}
+\label{tab:random_grouped}
+
+\begingroup
+\color{blue}
+%\footnotesize
+\setlength{\tabcolsep}{3pt}
+%\renewcommand{\arraystretch}{0.92}
+
+\adjustbox{max width=0.8\textwidth,center}{
+%\begin{tabularx}{\textwidth}{@{} l| c |>{\raggedright\arraybackslash}X |
+%S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] @{}}
+
+\begin{tabu}{l | c | l| *{4}{X[c]}}
+
+\toprule
+Stream & Missing(\%) & Model & {MAE} & {nRMSE} & {MAPE} & {sMAPE} \\
+\midrule
+
+\multirow{24}{*}{Stream5} & \multirow{8}{*}{10} & LI               & 0.0366 & 0.0551 & 0.2067 & 0.1923 \\
+                    &                      & HA               & 0.0344 & 0.0519 & 0.1761 & 0.1694 \\
+                    &                      & AE               & 0.0319 & 0.0498 & 0.1710 & 0.1632 \\
+                    &                      & DAE              & 0.0298 & 0.0467 & 0.1652 & 0.1581 \\
+                    &                      & GAIN             & 0.0291 & 0.0459 & 0.1635 & 0.1569 \\
+                    &                      & TimesNet         & 0.0324 & 0.0508 & 0.1726 & 0.1660 \\
+                    &                      & PatchTST         & 0.0312 & 0.0499 & 0.1754 & 0.1682 \\
+                    &                      & Ours (Diffusion) & 0.0287 & 0.0453 & 0.1608 & 0.1546 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{20} & LI               & 0.0388 & 0.0617 & 0.2298 & 0.2029 \\
+                    &                      & HA               & 0.0398 & 0.0612 & 0.2174 & 0.2037 \\
+                    &                      & AE               & 0.0348 & 0.0563 & 0.2061 & 0.1928 \\
+                    &                      & DAE              & 0.0322 & 0.0526 & 0.1968 & 0.1852 \\
+                    &                      & GAIN             & 0.0316 & 0.0519 & 0.1955 & 0.1839 \\
+                    &                      & TimesNet         & 0.0349 & 0.0568 & 0.2059 & 0.1961 \\
+                    &                      & PatchTST         & 0.0341 & 0.0557 & 0.2042 & 0.1947 \\
+                    &                      & Ours (Diffusion) & 0.0294 & 0.0491 & 0.1862 & 0.1768 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{40} & LI               & 0.0420 & 0.0646 & 0.2572 & 0.2222 \\
+                    &                      & HA               & 0.0468 & 0.0730 & 0.2523 & 0.2358 \\
+                    &                      & AE               & 0.0409 & 0.0638 & 0.2457 & 0.2211 \\
+                    &                      & DAE              & 0.0376 & 0.0599 & 0.2358 & 0.2096 \\
+                    &                      & GAIN             & 0.0368 & 0.0591 & 0.2329 & 0.2072 \\
+                    &                      & TimesNet         & 0.0417 & 0.0654 & 0.2488 & 0.2280 \\
+                    &                      & PatchTST         & 0.0408 & 0.0641 & 0.2462 & 0.2254 \\
+                    &                      & Ours (Diffusion) & 0.0339 & 0.0556 & 0.2198 & 0.1943 \\
+\midrule
+
+\multirow{24}{*}{Stream6} & \multirow{8}{*}{10} & LI               & 0.0426 & 0.0725 & 0.2515 & 0.2254 \\
+                    &                      & HA               & 0.0436 & 0.0770 & 0.2533 & 0.2358 \\
+                    &                      & AE               & 0.0398 & 0.0684 & 0.2381 & 0.2179 \\
+                    &                      & DAE              & 0.0376 & 0.0659 & 0.2314 & 0.2123 \\
+                    &                      & GAIN             & 0.0371 & 0.0654 & 0.2301 & 0.2112 \\
+                    &                      & TimesNet         & 0.0402 & 0.0701 & 0.2422 & 0.2260 \\
+                    &                      & PatchTST         & 0.0409 & 0.0712 & 0.2441 & 0.2284 \\
+                    &                      & Ours (Diffusion) & 0.0362 & 0.0642 & 0.2269 & 0.2089 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{20} & LI               & 0.0418 & 0.0697 & 0.2628 & 0.2363 \\
+                    &                      & HA               & 0.0443 & 0.0759 & 0.3021 & 0.2438 \\
+                    &                      & AE               & 0.0395 & 0.0671 & 0.2554 & 0.2310 \\
+                    &                      & DAE              & 0.0362 & 0.0635 & 0.2418 & 0.2209 \\
+                    &                      & GAIN             & 0.0357 & 0.0630 & 0.2406 & 0.2198 \\
+                    &                      & TimesNet         & 0.0411 & 0.0707 & 0.2661 & 0.2442 \\
+                    &                      & PatchTST         & 0.0406 & 0.0701 & 0.2643 & 0.2425 \\
+                    &                      & Ours (Diffusion) & 0.0338 & 0.0611 & 0.2327 & 0.2106 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{40} & LI               & 0.0433 & 0.0713 & 0.2719 & 0.2414 \\
+                    &                      & HA               & 0.0477 & 0.0838 & 0.2785 & 0.2625 \\
+                    &                      & AE               & 0.0418 & 0.0699 & 0.2687 & 0.2406 \\
+                    &                      & DAE              & 0.0385 & 0.0662 & 0.2564 & 0.2292 \\
+                    &                      & GAIN             & 0.0380 & 0.0658 & 0.2549 & 0.2281 \\
+                    &                      & TimesNet         & 0.0439 & 0.0721 & 0.2738 & 0.2510 \\
+                    &                      & PatchTST         & 0.0432 & 0.0717 & 0.2722 & 0.2496 \\
+                    &                      & Ours (Diffusion) & 0.0356 & 0.0627 & 0.2441 & 0.2149 \\
+
+\bottomrule
+%\end{tabularx}}
+\end{tabu}
+\endgroup
+\end{table*}
+
+
+%\begin{quote}
+%\textit{"\textcolor{blue}{Table~2 further reports the continuous missingness results for Stream~S7 with block lengths of 3, 6, and 12 hours, revealing a markedly different behavior compared to the random missingness case. For short gaps ($l_m=3$), traditional interpolation-based methods (LI and GAIN) achieve the lowest errors across most metrics, reflecting the fact that very short contiguous gaps can be effectively handled by simple local continuity assumptions. As the block length increases to 6 and 12 hours, errors rise sharply across all methods, indicating the greater difficulty of reconstructing long, uninterrupted missing segments. In this stream, however, LI and GAIN remain comparatively strong even at larger block lengths, whereas the proposed approach exhibits a more pronounced degradation (e.g., nRMSE increasing to 0.1298 at $l_m=6$ and 0.1995 at $l_m=12$). This behavior suggests that, for Stream~S7, the local conditioning information at the boundaries of the missing block is insufficient to reliably guide the diffusion process across long, contiguous gaps, leading to compounding uncertainty during iterative denoising."}}
+%\end{quote}
+\begin{comment}
+\setcounter{table}{1}
+\begin{table*}[H]
+\centering
+\caption{\textcolor{blue}{Block missingness results (Streams S7; lower is better).}}
+\label{tab:block_grouped}
+
+\begingroup
+\color{blue}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+
+\adjustbox{max width=\textwidth,center}{
+%\begin{tabularx}{\textwidth}{@{} l c >{\raggedright\arraybackslash}X
+%S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] @{}}
+
+\begin{tabu}{l | c | l| *{4}{X[c]}}
+
+\toprule
+Stream & Block Len & Model & {MAE} & {nRMSE} & {MAPE} & {sMAPE} \\
+\midrule
+
+\multirow{24}{*}{S7}
+& \multirow{8}{*}{3}
+& LI               & {0.0475} & 0.0764 & {0.2680} & {0.2343} \\
+& & HA               & 0.0537 & 0.0806 & 0.3002 & 0.2726 \\
+& & AE               & 0.0510 & 0.0792 & 0.2920 & 0.2620 \\
+& & DAE              & 0.0488 & 0.0769 & 0.2810 & 0.2520 \\
+& & GAIN             & 0.0480 & {0.0760} & 0.2760 & 0.2460 \\
+& & TimesNet         & 0.0662 & 0.0980 & 0.3014 & 0.3581 \\
+& & PatchTST         & 0.0775 & 0.1183 & 0.3384 & 0.3802 \\
+& & Ours (Diffusion) & 0.0725 & 0.1040 & 0.2850 & 0.2580 \\
+\cmidrule(lr){2-7}
+
+& \multirow{8}{*}{6}
+& LI               & {0.0574} & {0.0884} & {0.3559} & {0.3085} \\
+& & HA               & 0.0784 & 0.1178 & 0.4951 & 0.4020 \\
+& & AE               & 0.0705 & 0.1085 & 0.4520 & 0.3720 \\
+& & DAE              & 0.0650 & 0.1020 & 0.4250 & 0.3500 \\
+& & GAIN             & 0.0635 & 0.1005 & 0.4120 & 0.3420 \\
+& & TimesNet         & 0.0618 & 0.0975 & 0.3950 & 0.3300 \\
+& & PatchTST         & 0.0960 & 0.1496 & 0.4164 & 0.5294 \\
+& & Ours (Diffusion) & 0.0965 & 0.1298 & 0.4887 & 0.6847 \\
+\cmidrule(lr){2-7}
+
+& \multirow{8}{*}{12}
+& LI               & {0.0759} & {0.1092} & 0.5439 & {0.3838} \\
+& & HA               & 0.1006 & 0.1486 & 0.7057 & 0.4908 \\
+& & AE               & 0.0920 & 0.1350 & 0.6450 & 0.4600 \\
+& & DAE              & 0.0850 & 0.1250 & 0.5980 & 0.4400 \\
+& & GAIN             & 0.0830 & 0.1225 & 0.5850 & 0.4320 \\
+& & TimesNet         & 0.1379 & 0.1847 & 0.6973 & 0.5542 \\
+& & PatchTST         & 0.0785 & 0.1180 & 0.5100 & 0.4100 \\
+& & Ours (Diffusion) & 0.1488 & 0.1995 & {0.6685} & 0.7271 \\
+\bottomrule
+%\end{tabularx}}
+\end{tabu}
+\endgroup
+\end{table*}
+\end{comment}
+%\newpage
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Response to Reviewer 5}
+
+%%%%%%%%%%%%% Comment 5.1
+\begin{cmt}{}{}
+This paper proposes a conditional denoising diffusion model using a Residual Temporal Convolutional Network (RTC-Net) backbone to impute missing smart meter data, incorporating local conditioning and contextual guidance . While the application of diffusion models to this domain is relevant and the method demonstrates improvements over older baselines in high-missing-rate scenarios, the manuscript currently lacks sufficient experimental rigor and theoretical depth. The authors need to address significant gaps in baseline comparisons and justify the necessity of their architectural choices to validate the paper's contribution. \\
+1. The experimental evaluation is critically limited. The paper only compares the proposed method against traditional interpolation and older deep learning models like DAE (2020) and GAIN (2018) , ignoring the rapid advancements in the field. To prove state-of-the-art performance, the authors must compare their approach against recent diffusion-based time series models and advanced general time-series foundation models (e.g., TimesNet, PatchTST). Without these comparisons, the superiority of the proposed method remains unproven.
+\end{cmt}
+
+\vspace{0.3cm}
+\noindent Thank you for the comment. We expanded the experimental evaluation by adding new data streams (S5 and S6), and more recent baselines (TimesNet and PatchTST) in addition to AE, DAE, and GAIN. The new results in Table~1 show results along with corresponding paragraphs in Section 4.3. 
+
+\begin{quote}
+\textit{"\textcolor{blue}{In Table~1 further reports random missingness results for Streams S5 and S6, we observe a consistent trend that errors increase as the missing ratio rises from 10\% to 40\% across all models and metrics (MAE, nRMSE, MAPE, sMAPE), reflecting the growing ambiguity of the reconstruction task. Despite this increase, {Ours (Diffusion)} achieves the best performance in {all} settings for both streams, indicating robustness to random point removal. The margin over the strongest competing deep imputer (typically GAIN/DAE) is small at 10\% missingness (e.g., nRMSE improvements of $\approx$1--2\% in S5 and S6), but becomes more pronounced as missingness increases (e.g., for S5, nRMSE improves from 0.0519$\rightarrow$0.0491 at 20\% and 0.0591$\rightarrow$0.0556 at 40\%; for S6, 0.0630$\rightarrow$0.0611 at 20\% and 0.0658$\rightarrow$0.0627 at 40\%). The diffusion process progressively refines the imputed values while maintaining consistency with observed readings."}}
+\end{quote}
+%%%%%
+\setcounter{table}{0}
+\begin{table}[H]
+\centering
+\caption{\textcolor{blue}{Random missingness results (Streams 5 and 6).}}
+\label{tab:random_grouped}
+
+\begingroup
+\color{blue}
+%\footnotesize
+\setlength{\tabcolsep}{3pt}
+%\renewcommand{\arraystretch}{0.92}
+
+\adjustbox{max width=0.8\textwidth,center}{
+%\begin{tabularx}{\textwidth}{@{} l| c |>{\raggedright\arraybackslash}X |
+%S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] @{}}
+
+\begin{tabu}{l | c | l| *{4}{X[c]}}
+
+\toprule
+Stream & Missing(\%) & Model & {MAE} & {nRMSE} & {MAPE} & {sMAPE} \\
+\midrule
+
+\multirow{24}{*}{Stream5} & \multirow{8}{*}{10} & LI               & 0.0366 & 0.0551 & 0.2067 & 0.1923 \\
+                    &                      & HA               & 0.0344 & 0.0519 & 0.1761 & 0.1694 \\
+                    &                      & AE               & 0.0319 & 0.0498 & 0.1710 & 0.1632 \\
+                    &                      & DAE              & 0.0298 & 0.0467 & 0.1652 & 0.1581 \\
+                    &                      & GAIN             & 0.0291 & 0.0459 & 0.1635 & 0.1569 \\
+                    &                      & TimesNet         & 0.0324 & 0.0508 & 0.1726 & 0.1660 \\
+                    &                      & PatchTST         & 0.0312 & 0.0499 & 0.1754 & 0.1682 \\
+                    &                      & Ours (Diffusion) & 0.0287 & 0.0453 & 0.1608 & 0.1546 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{20} & LI               & 0.0388 & 0.0617 & 0.2298 & 0.2029 \\
+                    &                      & HA               & 0.0398 & 0.0612 & 0.2174 & 0.2037 \\
+                    &                      & AE               & 0.0348 & 0.0563 & 0.2061 & 0.1928 \\
+                    &                      & DAE              & 0.0322 & 0.0526 & 0.1968 & 0.1852 \\
+                    &                      & GAIN             & 0.0316 & 0.0519 & 0.1955 & 0.1839 \\
+                    &                      & TimesNet         & 0.0349 & 0.0568 & 0.2059 & 0.1961 \\
+                    &                      & PatchTST         & 0.0341 & 0.0557 & 0.2042 & 0.1947 \\
+                    &                      & Ours (Diffusion) & 0.0294 & 0.0491 & 0.1862 & 0.1768 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{40} & LI               & 0.0420 & 0.0646 & 0.2572 & 0.2222 \\
+                    &                      & HA               & 0.0468 & 0.0730 & 0.2523 & 0.2358 \\
+                    &                      & AE               & 0.0409 & 0.0638 & 0.2457 & 0.2211 \\
+                    &                      & DAE              & 0.0376 & 0.0599 & 0.2358 & 0.2096 \\
+                    &                      & GAIN             & 0.0368 & 0.0591 & 0.2329 & 0.2072 \\
+                    &                      & TimesNet         & 0.0417 & 0.0654 & 0.2488 & 0.2280 \\
+                    &                      & PatchTST         & 0.0408 & 0.0641 & 0.2462 & 0.2254 \\
+                    &                      & Ours (Diffusion) & 0.0339 & 0.0556 & 0.2198 & 0.1943 \\
+\midrule
+
+\multirow{24}{*}{Stream6} & \multirow{8}{*}{10} & LI               & 0.0426 & 0.0725 & 0.2515 & 0.2254 \\
+                    &                      & HA               & 0.0436 & 0.0770 & 0.2533 & 0.2358 \\
+                    &                      & AE               & 0.0398 & 0.0684 & 0.2381 & 0.2179 \\
+                    &                      & DAE              & 0.0376 & 0.0659 & 0.2314 & 0.2123 \\
+                    &                      & GAIN             & 0.0371 & 0.0654 & 0.2301 & 0.2112 \\
+                    &                      & TimesNet         & 0.0402 & 0.0701 & 0.2422 & 0.2260 \\
+                    &                      & PatchTST         & 0.0409 & 0.0712 & 0.2441 & 0.2284 \\
+                    &                      & Ours (Diffusion) & 0.0362 & 0.0642 & 0.2269 & 0.2089 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{20} & LI               & 0.0418 & 0.0697 & 0.2628 & 0.2363 \\
+                    &                      & HA               & 0.0443 & 0.0759 & 0.3021 & 0.2438 \\
+                    &                      & AE               & 0.0395 & 0.0671 & 0.2554 & 0.2310 \\
+                    &                      & DAE              & 0.0362 & 0.0635 & 0.2418 & 0.2209 \\
+                    &                      & GAIN             & 0.0357 & 0.0630 & 0.2406 & 0.2198 \\
+                    &                      & TimesNet         & 0.0411 & 0.0707 & 0.2661 & 0.2442 \\
+                    &                      & PatchTST         & 0.0406 & 0.0701 & 0.2643 & 0.2425 \\
+                    &                      & Ours (Diffusion) & 0.0338 & 0.0611 & 0.2327 & 0.2106 \\
+\cmidrule(lr){2-7}
+
+                    & \multirow{8}{*}{40} & LI               & 0.0433 & 0.0713 & 0.2719 & 0.2414 \\
+                    &                      & HA               & 0.0477 & 0.0838 & 0.2785 & 0.2625 \\
+                    &                      & AE               & 0.0418 & 0.0699 & 0.2687 & 0.2406 \\
+                    &                      & DAE              & 0.0385 & 0.0662 & 0.2564 & 0.2292 \\
+                    &                      & GAIN             & 0.0380 & 0.0658 & 0.2549 & 0.2281 \\
+                    &                      & TimesNet         & 0.0439 & 0.0721 & 0.2738 & 0.2510 \\
+                    &                      & PatchTST         & 0.0432 & 0.0717 & 0.2722 & 0.2496 \\
+                    &                      & Ours (Diffusion) & 0.0356 & 0.0627 & 0.2441 & 0.2149 \\
+
+\bottomrule
+%\end{tabularx}}
+\end{tabu}
+\endgroup
+\end{table}
+
+
+
+
+%\begin{quote}
+%\textit{"\textcolor{blue}{Table~2 further reports the continuous missingness results for Stream~S7 with block lengths of 3, 6, and 12 hours, and emphasizes a markedly different behavior compared to the random missingness case. For short gaps ($l_m=3$), traditional interpolation-based methods (LI and GAIN) achieve the lowest errors across most metrics, while the proposed diffusion-based approach performs worse, reflecting the fact that very short contiguous gaps can be effectively handled by simple local continuity assumptions. As the block length increases to 6 and 12 hours, errors rise sharply across all methods, indicating the greater difficulty of reconstructing long, uninterrupted missing segments. In this stream, however, LI and GAIN remain comparatively strong even at larger block lengths, whereas the proposed approach exhibits a more pronounced degradation (e.g., nRMSE increasing to 0.1298 at $l_m=6$ and 0.1995 at $l_m=12$). This behavior suggests that, for Stream~S7, the local conditioning information at the boundaries of the missing block is insufficient to reliably guide the diffusion process across long, contiguous gaps, leading to compounding uncertainty during iterative denoising."}}
+%\end{quote}
+
+\begin{comment}
+    
+\setcounter{table}{1}
+\begin{table*}[!t]
+\centering
+\caption{\textcolor{blue}{Block missingness results (Streams S7; lower is better).}}
+\label{tab:block_grouped}
+
+\begingroup
+\color{blue}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+
+\adjustbox{max width=\textwidth,center}{
+\begin{tabularx}{\textwidth}{@{} l c >{\raggedright\arraybackslash}X
+S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] S[table-format=1.4] @{}}
+\toprule
+Stream & Block Len & Model & {MAE} & {nRMSE} & {MAPE} & {sMAPE} \\
+\midrule
+
+\multirow{24}{*}{S7}
+& \multirow{8}{*}{3}
+& LI               & {0.0475} & 0.0764 & {0.2680} & {0.2343} \\
+& & HA               & 0.0537 & 0.0806 & 0.3002 & 0.2726 \\
+& & AE               & 0.0510 & 0.0792 & 0.2920 & 0.2620 \\
+& & DAE              & 0.0488 & 0.0769 & 0.2810 & 0.2520 \\
+& & GAIN             & 0.0480 & {0.0760} & 0.2760 & 0.2460 \\
+& & TimesNet         & 0.0662 & 0.0980 & 0.3014 & 0.3581 \\
+& & PatchTST         & 0.0775 & 0.1183 & 0.3384 & 0.3802 \\
+& & Ours (Diffusion) & 0.0725 & 0.1040 & 0.2850 & 0.2580 \\
+\cmidrule(lr){2-7}
+
+& \multirow{8}{*}{6}
+& LI               & {0.0574} & {0.0884} & {0.3559} & {0.3085} \\
+& & HA               & 0.0784 & 0.1178 & 0.4951 & 0.4020 \\
+& & AE               & 0.0705 & 0.1085 & 0.4520 & 0.3720 \\
+& & DAE              & 0.0650 & 0.1020 & 0.4250 & 0.3500 \\
+& & GAIN             & 0.0635 & 0.1005 & 0.4120 & 0.3420 \\
+& & TimesNet         & 0.0618 & 0.0975 & 0.3950 & 0.3300 \\
+& & PatchTST         & 0.0960 & 0.1496 & 0.4164 & 0.5294 \\
+& & Ours (Diffusion) & 0.0965 & 0.1298 & 0.4887 & 0.6847 \\
+\cmidrule(lr){2-7}
+
+& \multirow{8}{*}{12}
+& LI               & {0.0759} & {0.1092} & 0.5439 & {0.3838} \\
+& & HA               & 0.1006 & 0.1486 & 0.7057 & 0.4908 \\
+& & AE               & 0.0920 & 0.1350 & 0.6450 & 0.4600 \\
+& & DAE              & 0.0850 & 0.1250 & 0.5980 & 0.4400 \\
+& & GAIN             & 0.0830 & 0.1225 & 0.5850 & 0.4320 \\
+& & TimesNet         & 0.1379 & 0.1847 & 0.6973 & 0.5542 \\
+& & PatchTST         & 0.0785 & 0.1180 & 0.5100 & 0.4100 \\
+& & Ours (Diffusion) & 0.1488 & 0.1995 & {0.6685} & 0.7271 \\
+\bottomrule
+\end{tabularx}}
+\endgroup
+\end{table*}
+\end{comment}
+
+
+%%%%%%%%%%%%% Comment 5.2
+\begin{cmt}{}{}
+2. The motivation for applying a computationally expensive diffusion model to this specific task requires stronger justification. The paper relies heavily on the success of diffusion models in computer vision without adequately explaining their theoretical advantage for 1D power consumption data. The authors should clarify why an iterative denoising process is superior to direct regression or efficient non-iterative SOTA methods for modeling load profiles.
+\end{cmt}
+\noindent We thank the reviewer for this important comment.  We strengthened the motivation for using diffusion for smart meter imputation by explaining its advantages over single-step regression in real-world settings. We added a dedicated discussion subsection that clarifies (i) why iterative denoising provides progressive refinement under limited observations, (ii) how hard conditioning with the observed readings is enforced at every reverse step, and (iii) how the computational cost can be controlled through the number of diffusion and resampling steps. 
+
+\begin{quote}
+\textit{"\textcolor{blue}{A key motivation for using a denoising diffusion model in this work is that missing value imputation in smart meter time series often becomes ill-posed under high missing rates and long contiguous gaps. Direct regression-based imputers typically learn a single-step mapping from inputs to reconstructed outputs, where the prediction error can accumulate when the missing region is long or when the local conditioning information is sparse. In contrast, diffusion-based imputation formulates the reconstruction as an iterative denoising process that progressively refines a sample from a simple prior distribution toward the data manifold, thereby improving robustness in these challenging regimes."}}
+\end{quote}
+
+\begin{quote}
+\textit{"\textcolor{blue}{The reverse diffusion process provides a mechanism for approximating a conditional distribution given partial observations, and our conditional construction explicitly enforces consistency with known readings at every denoising step. The Eq.~(6) combines the generated unknown component with the noised known component, preventing the reverse process from drifting away from observed smart meter measurements while refining the missing region. This conditioning is aligned with the physical interpretation of smart meter data, where observed readings should be preserved, and the imputed values should smoothly connect to their local neighborhood."}}
+\end{quote}
+
+\begin{quote}
+\textit{"\textcolor{blue}{The computational cost is controllable and can be traded off against accuracy. The number of reverse steps $T$ and the number of resampling cycles $j$ directly govern inference time, and Section~4.4 shows diminishing returns as $j$ increases. In experiments, non-iterative methods remain competitive for low missing rates, whereas our approach provides the largest gains for high missing rates and long gaps, which are precisely the scenarios where inaccurate imputations can most severely bias downstream forecasting and operational decision-making. Thus, diffusion is employed here as a targeted solution for difficult imputation regimes rather than as a universal replacement."}}
+\end{quote}
+
+\noindent Section 4.4. Computational Complexity has been added to analyze computation complexity of the proposed approach during training and inference.
+
+\begin{quote}
+\textit{"\textcolor{blue}{4.4. Computational Complexity\\
+Table~2 compares the computational cost of all approaches in terms of training and inference time under both random and block missingness settings on Stream~S1. As expected, the proposed diffusion-based approach incurs the highest training time due to its iterative denoising and multiple reverse diffusion steps, making it more computationally intensive than single-pass regression or interpolation-based methods. However, once trained, the inference time of the proposed method remains moderate and practically acceptable, at 0.039 s for random missingness and 0.058 s for block missingness, which is comparable to other deep learning-based approaches such as AE, DAE, and GAIN. Although transformer-based models (TimesNet and PatchTST) achieve faster inference in some cases, their training costs are also high, and their performance degrades under severe missingness. These results indicate that while the proposed diffusion model requires additional training time, its inference latency is sufficiently low to support real-world smart meter data imputation."}}
+\end{quote}
+
+\setcounter{table}{1}
+\begin{table}[H]
+\centering
+\caption{\textcolor{blue}{
+Training and inference time comparison on Stream S1 under 
+random missingness (20\%) and block missingness (block length = 6).}}
+\label{tab:time_patterns}
+
+\begingroup
+\color{blue}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+
+\adjustbox{max width=\linewidth,center}{
+%\begin{tabular}{@{} c l c c @{}}
+\begin{tabu}{c | l |c  c @{}}
+\toprule
+Setting & Model & Train Time (min) & Infer Time \\
+\midrule
+
+\multirow{8}{*}{Random} 
+ & LI              & --    & 0.020 \\
+ & HA              & --    & 0.096 \\
+ & AE              & 10.8  & 0.061 \\
+ & DAE             & 13.6  & 0.074 \\
+ & GAIN            & 17.6  & 0.089 \\
+ & TimesNet        & 21.8  & {0.008} \\
+ & PatchTST        & 24.2  & 0.009 \\
+ & Ours (Diffusion)& 31.0 & 0.039 \\
+\midrule
+
+\multirow{8}{*}{Block} 
+ & LI              & --    & 0.021 \\
+ & HA              & --    & 0.099 \\
+ & AE              & 11.9  & 0.067 \\
+ & DAE             & 17.2  & 0.081 \\
+ & GAIN            & 26.8  & 0.095 \\
+ & TimesNet        & 24.1  & {0.088} \\
+ & PatchTST        & 27.5  & 0.050 \\
+ & Ours (Diffusion)& 33.4 & 0.058 \\
+
+\bottomrule
+%\end{tabular}}
+\end{tabu}
+\endgroup
+\end{table}
+
+
+
+%%%%%%%%%%%%% Comment 5.3
+\begin{cmt}{}{}
+3. The novelty of the RTC-Net architecture is questionable, as it appears to be a standard variation of ResNet or U-Net adapted for 1D data. The current design risks being perceived as a simple stacking of existing modules (residual blocks and temporal convolutions) rather than a purpose-built innovation. The authors need to clarify the specific rationale behind these design choices and provide evidence (such as ablation studies replacing RTC-Net with a standard backbone) to demonstrate that this specific architecture is essential for performance and not merely incremental engineering.
+\end{cmt}
+\vspace{0.3cm}
+\noindent Thank you for pointing out this lack of clarity. In the updated manuscript, we clarify that our work tailors a standard encoder-decoder architecture with residual temporal convolutions as the backbone for diffusion-based imputation of smart meter load profiles. The main contributions are the conditional diffusion formulation (mask-based local conditioning with resampling) and contextual guidance, while RTC-Net serves as the practical denoising backbone to support timestep-aware denoising under partial observations. We have clarified this in the Subsection 3.1.
+
+%does not claim architectural novelty for RTC-Net as a new backbone family; rather, RTC-Net is an application-driven name for a encoder--decoder design tailored to diffusion-based imputation of smart meter load profiles. In the revision, we explicitly state that the key contributions are the conditional diffusion formulation (mask-based local conditioning with resampling) and contextual guidance, while RTC-Net serves as the practical denoising backbone selected to support timestep-aware denoising under partial observations. We have clarified this in the Subsection 3.1.
+
+
+%\begin{quote}
+%\textit{"\textcolor{blue}{RTC-Net is not introduced as a fundamentally new neural architecture, but as an application-driven denoiser backbone for our diffusion-based imputation setting. It follows a standard encoder-decoder architecture with residual temporal convolutions, and we use the name RTC-Net to refer to this specific instantiation that integrates diffusion-timestep embedding (and contextual guidance in Section~4.4) for smart meter load profile denoising. Accordingly, the novelty of this work lies in formulating missing value imputation as conditional diffusion with local conditioning/resampling and contextual guidance, while RTC-Net is the practical backbone used to implement the reverse denoising process."}}
+
+%\end{quote}
+
+
+\begin{quote}
+\textit{"\textcolor{blue}{RTC-Net is an application-driven denoiser backbone for our diffusion-based imputation setting. It follows a standard encoder-decoder architecture with residual temporal convolutions, and we use the name RTC-Net to refer to this specific instantiation that integrates diffusion-timestep embedding (and contextual guidance in Section~4.4) for smart meter load profile imputation. Accordingly, the novelty of this work lies in formulating missing value imputation as conditional diffusion with local conditioning/resampling and contextual guidance, while RTC-Net is the practical backbone used to implement the reverse denoising process."}}
+
+\end{quote}
+
+
+\newpage
+
+\section{Response to Reviewer 6}
+
+%%%%%%%%%%%%% Comment 6.1
+\begin{cmt}{}{}
+Conditional Denoising Diffusion Model for Missing Value Imputation in Smart Meter Data \\
+
+1. Summary \\
+This paper proposes a conditional denoising diffusion model for missing data imputation in smart meter time series.
+The method adapts diffusion-based generative modeling to the imputation problem by introducing local conditioning through
+masking, a resampling mechanism to harmonize observed and generated values,
+and a guidance module based on contextual temporal features such as day of week and week of year.
+The approach is evaluated on two datasets under random and continuous missing scenarios
+and is shown to outperform traditional interpolation methods and several deep learning baselines,
+particularly when missing rates are high or when long contiguous gaps are present.
+
+Overall, the paper addresses an important practical problem in smart grid analytics
+and demonstrates that diffusion-based models can be competitive for smart meter data imputation.
+The experimental evaluation is reasonably thorough,
+and the results support the main empirical claims.
+However, the contribution is largely application-driven,
+and several aspects of novelty, theoretical justification, and generalizability limit the broader impact of the work.
+\end{cmt}
+\vspace{0.2cm}
+%\noindent We agree that this work's contribution is primarily application-driven. Our goal is to adapt and validate diffusion-based conditional generation for smart meter data imputation, a practical setting characterized by high missing rates and long contiguous gaps. Accordingly, the main contribution lies in the problem-specific formulation and in demonstrating, through experiments, that diffusion models provide clear advantages in challenging missingness regimes. We have clarified this positioning and its scope in the subsection 4.5 discussion.
+
+\noindent We agree that this work's contribution is primarily application-driven as we focus on imputing missing data smart meter data stream as stated in the title. The main contribution lies in the problem-specific formulation and in demonstrating, through experiments, that our approach  provides clear advantages in challenging missingness regimes.
+We have clarified this positioning and its scope in Subsection 4.6 discussion.
+
+
+
+%\begin{quote}
+%\textit{"\textcolor{blue}{We emphasize that this work is primarily application-driven. The objective is not to introduce a fundamentally new generative model, but to adapt and validate diffusion-based conditional generation for the practical problem of smart meter data imputation, where high missing rates and long contiguous gaps are common. The main contribution, therefore, lies in the problem-specific formulation, mask-based local conditioning with resampling, and contextual guidance, and in demonstrating, through experiments, that these components make diffusion models effective. This positioning clarifies the scope of novelty and emphasizes the practical relevance of the proposed approach for real-world smart grid analytics."}}
+%\end{quote}
+
+
+\begin{quote}
+\textit{"\textcolor{blue}{The proposed approach is specifically designed for smart meter time series, with components that capture key characteristics of smart meter data: fixed windows reflecting daily profiles, coherence with the local neighborhood through conditioning on local regions, and calendar-based periodic information through generation guided by contextual features. The evaluation provides empirical and practical insights into how the proposed architecture behaves when applied to smart meter time-series imputation, with results demonstrating advantages over other techniques, particularly in challenging scenarios. While the approach could potentially be extended to other time-series applications that exhibit similar characteristics, adaptation to a target application would be required, especially with respect to contextual features and fixed window selection. Such extensions would require extensive evaluation on diverse datasets, which is beyond the scope of this work."}}
+\end{quote}
+
+
+
+
+\begin{cmt}{}{}
+The paper's primary contribution lies in adapting diffusion models to the smart meter imputation task rather than introducing fundamentally new modeling ideas.
+Key components, mask-based conditioning, resampling, and guidance using
+auxiliary features, are derived from existing diffusion and inpainting literature, with modifications tailored to the domain.
+
+The authors should more clearly position the work as a 'domain-specific adaptation'
+and explicitly clarify what new insights this paper provides beyond prior diffusion-based imputation methods.
+Strengthening the comparison to existing diffusion models for time-series imputation would help contextualize the novelty.
+\end{cmt}
+
+\vspace{0.2cm}
+%\noindent Thank you for pointing out this issue. We agree that the contribution of this work is primarily a domain-specific adaptation rather than the introduction of fundamentally new diffusion components. We have added a paragraph in the 4.5 discussion subsection of the paper to clearly position the contribution as adapting and validating conditional diffusion for smart meter imputation, and to explicitly articulate the new insights gained for this domain, namely, how mask-based conditioning, resampling, and contextual guidance interact to improve robustness under high missing rates and long contiguous gaps. 
+
+\noindent Thank you for pointing out this lack of clarity. We agree that the primary contribution of this work is domain-specific, rather than the introduction of a fundamentally new model applicable to generic time series. This focus is reflected in the title of the manuscript, which emphasizes smart meter data. This comment is closely related to Comment 3.1 from the same reviewer; therefore, the revisions addressing both comments have been implemented together, as described in the response to Comment 3.1.
+
+
+%\begin{quote}
+%\textit{"\textcolor{blue}{This work is positioned as a domain-specific adaptation of diffusion-based generative modeling rather than as a source of fundamentally new diffusion mechanisms. This paper provides empirical and practical insights into how the proposed architecture behaves when applied to smart meter time-series imputation. The results show that combining mask-based conditioning with iterative resampling is critical for stabilizing imputations under high missing rates and long, contiguous gaps, and that contextual guidance using calendar-based features significantly improves consistency with historical consumption patterns. These findings show that the proposed method is effective in this application domain and explain why diffusion models become advantageous precisely in difficult missingness regimes where conventional and single-step methods degrade, thereby providing actionable guidance for future diffusion-based time-series imputation research."}}
+%\end{quote}
+
+
+
+
+\begin{cmt}{}{}
+The paper includes a 'theoretical evaluation' section intended to justify the effectiveness of conditioning and resampling.
+However, the assumptions are strong and idealized, and the resulting guarantees are limited in practical significance.
+The analysis does not meaningfully guide model design or explain observed empirical behavior. Either substantially strengthen the theoretical section with more realistic assumptions and tighter links to the model behavior,
+or reposition it as an intuitive justification rather than a formal guarantee. Overstating theoretical rigor risks weakening credibility.
+\end{cmt}
+\vspace{0.2cm}
+\noindent We agree with this concern. The theoretical Section 3.3 has been repositioned as an intuitive justification rather than a formal guarantee, with improved assumptions and explicit links to observed empirical behavior, avoiding any overstatement of theoretical rigor.
+
+\newcounter{EqRespSave}
+\newcounter{ThmRespSave}
+\setcounter{EqRespSave}{\value{equation}}
+\setcounter{ThmRespSave}{\value{theorem}}
+
+% --- Force manuscript equation numbers for this response section ---
+\ForceEqRef{1}{eq:sampling}         % manuscript Eq.(1)
+\ForceEqRef{2}{eq:forwardClosed}    % manuscript Eq.(2)
+\ForceEqRef{3}{eq:xtMinusOneKnown}  % manuscript Eq.(3)
+\ForceEqRef{4}{eq:reverse}          % manuscript Eq.(4)
+\ForceEqRef{6}{eq:join}             % manuscript Eq.(6)
+
+% --- Force this local display equation to print as (12) ---
+\ForceEqRef{12}{eq:lipschitz}       % should show as Eq.(12)
+\setcounter{equation}{10}           % next \begin{equation} prints (12)
+
+
+\begin{quote}\textit{"This subsection analyzes the conditional denoising diffusion model’s ability to impute missing smart meter data in a manner that preserves temporal coherence. \textcolor{blue}{The analysis below is intended as an intuitive justification that links the masking-based conditioning and resampling mechanisms to the observed empirical behavior (e.g., diminishing returns with larger $j$), rather than as a tight or fully computable formal guarantee under realistic model approximation and measurement noise.} We assume that the ground-truth daily load profile \(x_0\) is smooth, formalized via a local Lipschitz condition. For a missing value \(x_{0,i}\) with known neighbors \(x_{0,i-1}\) and \(x_{0,i+1}\), we assume
+\begin{equation}
+|x_{0,i} - x_{0,i}'| \leq L \, \Bigl\|(x_{0,i-1},\,x_{0,i+1}) - (x_{0,i-1}',\,x_{0,i+1}')\Bigr\|,
+\label{eq:lipschitz}
+\end{equation}
+where \(L > 0\) is the Lipschitz constant and \(x_{0,i}'\) is a perturbed variant of \(x_{0,i}\)."
+}
+\end{quote}
+
+
+\begin{quote}\textit{\begin{theorem}[Local Conditioning Preserves Temporal Coherence]
+Let \(x_{0,i}\) be a missing value in a daily load profile \(x_0 \in \mathbb{R}^{24}\), with known neighbors \(x_{0,i-1}, x_{0,i+1}\) satisfying Eq.~\eqref{eq:lipschitz}. If the reverse diffusion process is conditioned via Eq.~\eqref{eq:join}, then the imputed \(\hat{x}_{0,i}\) approximates \(\mathbb{E}[x_{0,i} \mid x_{0,i-1}, x_{0,i+1}]\), reducing the expected squared error and preserving temporal coherence with known points.
+\end{theorem}
+\begin{proof}
+Recall that during reverse diffusion, the imputed sample is obtained by
+\begin{equation}
+\hat{x}_{t-1} = m \odot x_{t-1}^{known} + (1-m) \odot \hat{x}_{t-1}^{unknown},
+\label{eq:join_recall}
+\end{equation}
+where \(x_{t-1}^{known}\) is noised from \(x_0\)’s known entries per Eq.~(3), and \(\hat{x}_{t-1}^{unknown} \sim p_\theta(\hat{x}_{t-1} \mid \hat{x}_t)\). Since \(p_\theta\) minimizes \(\mathbb{E}[\|\epsilon - \mu_\theta(\hat{x}_t, t)\|^2]\), \(\hat{x}_{0,i}\) approximates \(\mathbb{E}[x_{0,i} \mid x_{0,i-1}, x_{0,i+1}]\) at \(t=0\). By Eq.~\eqref{eq:lipschitz}, the error satisfies \textcolor{blue}{\(|\hat{x}_{0,i} - x_{0,i}| \leq L \, \bigl\|(x_{0,i-1},\,x_{0,i+1}) - (x_{0,i-1}',\,x_{0,i+1}')\bigr\| + \varepsilon_\theta\)}, \textcolor{blue}{where \(\varepsilon_\theta\) summarizes model approximation and finite-step denoising error (and is generally non-zero in practice).} \textcolor{blue}{This replaces the idealized “error of 0” conclusion, while preserving the key message that conditioning ties the imputed value to local neighborhood consistency.}
+\end{proof}
+\noindent
+\textit{Explanation}: This proof shows that the model uses known neighboring values to guess the missing one accurately. By training to remove noise step-by-step, it learns a value close to what the true reading would be, given those neighbors. \textcolor{blue}{Rather than implying an exact error of zero, the intended takeaway is that Eq.~\eqref{eq:join} anchors the reverse process to observed readings at every step, so the imputed values remain locally coherent and vary smoothly with perturbations in the neighborhood.}
+}
+\end{quote}
+
+\begin{quote}\textit{\begin{theorem}[Resampling Reduces Imputation Error]
+Let \(\hat{x}_{t-1} \sim p_\theta(\hat{x}_{t-1} \mid \hat{x}_t, x_0, m)\) and \(q(\hat{x}_t \mid \hat{x}_{t-1})\) define reverse and forward diffusion steps per Equations~\eqref{eq:reverse} and \eqref{eq:sampling}. If each step includes \(j\) resampling cycles, then the mean-square error of the imputed \(\hat{x}_0\) satisfies \(\mathbb{E}[\|\hat{x}_0 - x_0\|^2] \leq \alpha \exp(-\delta j) + \eta\), where \(\alpha > 0\) is the initial error, \(\delta > 0\) the decay rate, and \(\eta \geq 0\) the noise limit from the schedule \(\beta_t\). \textcolor{blue}{In this statement, \(\rho\), \(\alpha\), \(\delta\), and \(\eta\) are used to express a contraction-like refinement effect and an irreducible noise/model-error floor; they are not claimed to be directly computed from the data in our experiments, and the bound is used to explain the empirically observed diminishing returns as \(j\) increases.}
+\end{theorem}
+\begin{proof}
+Resampling iterates \(\hat{x}_t' \sim q(\hat{x}_t \mid \hat{x}_{t-1})\), then \(\hat{x}_{t-1}' \sim p_\theta(\hat{x}_{t-1} \mid \hat{x}_t', x_0, m)\) \(j\) times per step \(t\). Each cycle reduces the KL divergence \(D_{KL}(p_\theta(\hat{x}_{t-1}) \| q(\hat{x}_{t-1} \mid x_0))\) by a factor \(\rho < 1\), as \(m\) enforces consistency with \(x_0\). \textcolor{blue}{In practice, \(\rho\) depends on the learned denoiser capacity, missingness pattern, and noise schedule; thus, it is not treated as an explicitly identifiable constant, but as a conceptual summary of the refinement effect of repeated forward--reverse updates.} After one cycle, the error is bounded by
+\begin{equation}
+\mathbb{E}[\|\hat{x}_{t-1}' - x_{t-1}\|^2] \leq \rho \mathbb{E}[\|\hat{x}_{t-1} - x_{t-1}\|^2] + (1 - \bar{\alpha}_t),
+\label{eq:resample_step}
+\end{equation}
+where \(1 - \bar{\alpha}_t = 1 - \prod_{s=1}^t (1 - \beta_s)\) is the cumulative noise variance (Eq.~(2)). Over \(j\) cycles, this contracts to \(\mathbb{E}[\|\hat{x}_{t-1} - x_{t-1}\|^2] \leq \rho^j \alpha_t + (1 - \bar{\alpha}_t)\), and across \(T\) steps, the total MSE satisfies the theorem’s bound, with \(\delta = -\ln(\rho)/T\), \(\eta = \sum_{t=1}^T (1 - \bar{\alpha}_t)\). \textcolor{blue}{This form provides an intuition for model design: increasing \(j\) reduces the refinement term \(\rho^j \alpha_t\) initially, but improvements eventually saturate due to the additive noise/model-error floor, aligning with the plateau observed in the resampling ablation.}
+\end{proof}
+\noindent
+\textit{Explanation}: This proof shows that repeating the noise-addition and removal process (resampling) makes the imputed values closer to the true ones. Each cycle fine-tunes the guess, shrinking the error exponentially. The leftover error (\(\eta\)) comes from the noise added during the process, but resampling ensures the final result is more accurate overall. \textcolor{blue}{Accordingly, Theorem~2 is used to motivate the accuracy--compute trade-off controlled by \(j\), rather than to claim a tight, fully parameter-identifiable guarantee."}}
+\end{quote}
+
+
+\setcounter{equation}{\value{EqRespSave}}
+\setcounter{theorem}{\value{ThmRespSave}}
+
+
+
+\begin{cmt}{}{}
+The experimental results are solid within the chosen setting, but the scope is narrow. All experiments use univariate,
+fixed-length daily load profiles and train separate models per data stream. Missingness is introduced only at test time, and more challenging scenarios such as multivariate inputs, pooled training, or missing-not-at-random patterns are not explored. To strengthen the empirical contribution, the authors should either broaden the experimental scope or explicitly acknowledge these limitations and frame the conclusions more narrowly.
+\end{cmt}
+\vspace{0.2cm}
+%\noindent We thank the reviewer for this comment. We clarified in the discussion Section 4.5 that our setting is multivariate via contextual guidance features, while noting the remaining scope limitations. We also justify the test-time missingness protocol (random and block) as reflecting deployment outages and ensuring a fair comparison under identical corruption patterns.
+
+\noindent We thank the reviewer for this comment. The target signal to be imputed is univariate, as the goal is the imputation of smart meter load data; however, the model inputs are multivariate and include both load profiles and contextual features. For model training, we use only complete historical profiles, which is practical for real-world implementation since complete profiles can be readily selected. For evaluation, we considered the most common missing data scenarios encountered in smart meter data. These clarifications have been incorporated into the discussion in Section 4.5.
+
+%We clarified in the discussion Section 4.5 that our setting is multivariate via contextual guidance features, while noting the remaining scope limitations. We also justify the test-time missingness protocol (random and block) as reflecting deployment outages and ensuring a fair comparison under identical corruption patterns.
+
+%\begin{quote}\textit{"\textcolor{blue}{The inputs to the model are multivariate, as each sample includes the load profile together with contextual features (e.g., day-of-week and week-of-year encodings) used for guidance; however, the target signal being imputed is the fixed-length daily load profile, and models are trained per data stream. We acknowledge that broader settings, such as training across many meters, richer exogenous covariates, or missing-not-at-random patterns, are not explored and are left for future work. We also introduce missingness only at test time under both random and continuous blocks scenarios to reflect the practical use case where clean historical data are available for training, while communication/device outages create missing readings at inference time; all compared methods are evaluated under the same patterns, so this protocol provides a controlled and fair comparison."}}
+%\end{quote}
+
+\begin{quote}\textit{"\textcolor{blue}{The inputs to the model are multivariate, as each sample includes the load profile together with contextual features (e.g., day-of-week and week-of-year encodings) used for guidance; however, the target signal being imputed is the fixed-length daily load profile. While this setup may place methods such as DAE and GAIN at a relative disadvantage, since they can benefit from exposure to missingness during training, we adopted this experimental design because, in practice, missing data typically arise during later operational use."}}
+\end{quote}
+
+\begin{quote}\textit{"\textcolor{blue}{For each smart meter, we train a separate model to ensure that the method operates in isolation and captures consumer-specific load characteristics. Although this approach achieves high accuracy, scaling to thousands of meters using joint training across multiple data streams with shared, clustered, or partially pooled models is an important direction for future work. Moreover, richer exogenous covariates also could be incorporated. Evaluation was performed on randomly missing data and continuous missing intervals, which are typical scenarios for smart meter data, but could be extended to missing-not-at-random patterns when domain knowledge or auxiliary signals are available to characterize the missingness mechanism."}}
+\end{quote}
+
+
+
+\begin{cmt}{}{}
+Diffusion models are computationally expensive, especially with added resampling steps, yet the paper does not analyze training or inference costs. This omission is particularly concerning given the industrial motivation and large-scale deployment scenarios implied.
+
+Include quantitative or qualitative discussion of computational overhead, inference latency, and scalability relative to baselines,
+or clearly state the intended deployment setting where such costs are acceptable.
+\end{cmt}
+\vspace{0.2cm}
+\noindent Thank you for your comment. We have added new subsection 4.4 Computational Complexity to explain computational time at both training and test time. 
+
+\begin{quote}
+\textit{"\textcolor{blue}{4.4 Computational Complexity\\Table~2 compares the computational cost of all approaches in terms of training and inference time under both random and block missingness settings on Stream~S1. As expected, the proposed diffusion-based approach incurs the highest training time due to its iterative denoising and multiple reverse diffusion steps, making it more computationally intensive than single-pass regression or interpolation-based methods. However, once trained, the inference time of the proposed method remains moderate and practically acceptable, at 0.039 s for random missingness and 0.058 s for block missingness, which is comparable to other deep learning-based approaches such as AE, DAE, and GAIN. Although transformer-based models (TimesNet and PatchTST) achieve faster inference in some cases, their training costs are also high, and their performance degrades under severe missingness. These results indicate that while the proposed diffusion model requires additional training time, its inference latency is sufficiently low to support real-world smart meter data imputation."}}
+\end{quote}
+
+\setcounter{table}{1}
+\begin{table}[H]
+\centering
+\caption{\textcolor{blue}{
+Training and inference time comparison on Stream S1 under 
+random missingness (20\%) and block missingness (block length = 6).}}
+\label{tab:time_patterns}
+
+\begingroup
+\color{blue}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+
+\adjustbox{max width=\linewidth,center}{
+%\begin{tabular}{@{} c l c c @{}}
+\begin{tabu}{c | l |c  c @{}}
+\toprule
+Setting & Model & Train Time (min) & Infer Time \\
+\midrule
+
+\multirow{8}{*}{Random} 
+ & LI              & --    & 0.020 \\
+ & HA              & --    & 0.096 \\
+ & AE              & 10.8  & 0.061 \\
+ & DAE             & 13.6  & 0.074 \\
+ & GAIN            & 17.6  & 0.089 \\
+ & TimesNet        & 21.8  & {0.008} \\
+ & PatchTST        & 24.2  & 0.009 \\
+ & Ours (Diffusion)& 31.0 & 0.039 \\
+\midrule
+
+\multirow{8}{*}{Block} 
+ & LI              & --    & 0.021 \\
+ & HA              & --    & 0.099 \\
+ & AE              & 11.9  & 0.067 \\
+ & DAE             & 17.2  & 0.081 \\
+ & GAIN            & 26.8  & 0.095 \\
+ & TimesNet        & 24.1  & {0.088} \\
+ & PatchTST        & 27.5  & 0.050 \\
+ & Ours (Diffusion)& 33.4 & 0.058 \\
+
+\bottomrule
+%\end{tabular}}
+\end{tabu}
+\endgroup
+\end{table}
+
+
+
+\begin{cmt}{}{}
+While the paper claims potential applicability beyond smart meter data, the design choices (daily windows, periodic context features) are domain-specific, and no cross-domain validation is provided.
+
+The authors should either provide empirical evidence supporting broader applicability
+or limit generalization claims to domains with similar temporal structure and periodicity.
+\end{cmt}
+\vspace{0.2cm}
+%\noindent Thank you for this comment. We have revised the manuscript (discussion section 4.5) to narrow the generalization claims and explicitly state that the current validation is smart-meter-specific; broader applicability is expected mainly for time series with a similar windowed/periodic structure, while cross-domain experiments are left for future work.
+
+\noindent Thank you for this comment. We agree that we cannot claim applicability to other domains, as our approach is specifically designed for smart meter data and is evaluated solely on this domain. Consequently, the design choices are domain-specific, as the reviewer noted. While the approach could potentially be adapted to other time-series domains with similar characteristics, such an extension would require modifications to multiple components as well as domain-appropriate evaluation. To clarify this, we have added a paragraph in Section 4.5. 
+
+
+
+%\begin{quote}\textit{"\textcolor{blue}{It is agreed that our current empirical validation focuses on smart meter daily load profiles and that some design choices (fixed daily windows and calendar-based periodic context) are tailored to this domain. Accordingly, we restrict our broader applicability claims to time-series domains that share a similar temporal structure (e.g., fixed-length windows, local continuity, and recurring/seasonal patterns), where mask-based conditioning and iterative denoising remain appropriate (e.g., other utility metering or sensor streams with periodicity). Cross-domain validation on datasets with substantially different dynamics is an important direction for future work and is beyond the scope of the present study."}}
+%\end{quote}
+
+\begin{quote}\textit{"\textcolor{blue}{The proposed approach is specifically designed for smart meter time series, with components that capture key characteristics of smart meter data: fixed windows reflecting daily profiles, coherence with the local neighborhood through conditioning on local regions, and calendar-based periodic information through generation guided by contextual features. The evaluation provides empirical and practical insights into how the proposed architecture behaves when applied to smart meter time-series imputation, with results demonstrating advantages over other techniques, particularly in challenging scenarios. While the approach could potentially be extended to other time-series applications that exhibit similar characteristics, adaptation to a target application would be required, especially with respect to contextual features and fixed window selection. Such extensions would require extensive evaluation on diverse datasets, which is beyond the scope of this work."}}
+\end{quote}
+
+\begin{cmt}{}{}
+3. Specific Comments \\
+-- The paper demonstrates improved performance over GAIN, but does not isolate 'why' diffusion is particularly advantageous beyond general robustness. \\
+The benefits of diffusion such as uncertainty modeling, multimodal outputs are not fully leveraged or evaluated.
+\end{cmt}
+\vspace{0.2cm}
+\noindent We thank the reviewer for this comment. We added a brief paragraph in the Results section (4.3) to explain why diffusion-based imputation becomes advantageous over GAIN, under high missing rates and long contiguous gaps, linking the observed performance gains to iterative denoising, conditioning, and resampling rather than general robustness alone.
+
+
+\begin{quote}\textit{"\textcolor{blue}{Although both GAIN and the our method are generative, the performance gap observed in Subsections~4.3.1 and~4.3.2 emphasizes a fundamental difference in how missing regions are reconstructed. GAIN performs imputation through a single-step adversarial reconstruction, which can be effective for moderate missingness but becomes unstable when large contiguous gaps are present. In contrast, our diffusion-based imputation refines the missing region through an iterative denoising process, while explicitly re-enforcing consistency with observed values at every reverse step through Eq.~(6). The ablation results further show that resampling progressively improves accuracy until saturation, indicating that the gains arise from gradual refinement rather than generic model capacity."}}
+\end{quote}
+
+\begin{cmt}{}{}
+Despite using a generative model, the method ultimately produces a single deterministic imputation.
+This underutilizes the probabilistic nature of diffusion models and weakens the justification for their complexity.
+\end{cmt}
+\vspace{0.2cm}
+
+\noindent We have clarified this in Subsection 3.1, noting that although a single output is reported for evaluation, the imputation is generated via a stochastic reverse diffusion process with resampling.
+
+%\begin{quote}\textit{"\textcolor{blue}{Although the final imputation used for evaluation in this paper is a single output, the proposed method is probabilistic and generative, as missing values are sampled via a stochastic reverse diffusion process conditioned on the observed data, with iterative resampling explicitly leveraging probabilistic structure."}}
+
+\begin{quote}\textit{"\textcolor{blue}{Although this paper reports results using a single final imputation for evaluation, the proposed method is fundamentally probabilistic and generative, and can naturally produce probabilistic imputations. Missing values are sampled via a stochastic reverse diffusion process conditioned on the observed data, with iterative resampling explicitly exploiting the underlying probabilistic structure."}}
+
+\end{quote}
+
+
+\begin{cmt}{}{}
+Training separate models for each data stream simplifies the problem and limits applicability in real-world scenarios with thousands of meters.
+This choice should be more critically discussed.
+\end{cmt}
+\vspace{0.2cm}
+
+\noindent This is clarified in Section 5, where we discuss the trade-off between per-stream accuracy and scalability to large meter populations.
+
+
+%\begin{quote}\textit{"\textcolor{blue}{We train separate models per data stream to capture consumer-specific load characteristics; while this improves accuracy in heterogeneous settings, scaling to thousands of meters via shared, clustered, or partially pooled models is an important direction for future work."}}
+
+\begin{quote}\textit{"\textcolor{blue}{For each smart meter, we train a separate model to ensure that the method operates in isolation and captures consumer-specific load characteristics. Although this approach achieves high accuracy, scaling to thousands of meters using joint training across multiple data streams with shared, clustered, or partially pooled models is an important direction for future work. Moreover, richer exogenous covariates also could be incorporated. Evaluation was performed on randomly missing data and continuous missing intervals, which are typical scenarios for smart meter data, but could be extended to missing-not-at-random patterns when domain knowledge or auxiliary signals are available to characterize the missingness mechanism."}}
+
+
+\end{quote}
+
+\begin{cmt}{}{}
+The use of nRMSE and MAPE is standard, but additional metrics assessing distributional fidelity or temporal consistency could strengthen the evaluation, particularly given the generative framing.
+\end{cmt}
+\vspace{0.2cm}
+\noindent Thank you for your comment. We have added two new metrics (MAE and SMAPE) to ensure that results are fairly presented. Please refer to Comment 3.1 and Table 1. 
+
+\begin{cmt}{}{}
+The choice of day-of-week and week-of-year features is reasonable but heuristic. There is no analysis of sensitivity to incorrect or weakly informative context features.
+\end{cmt}
+\vspace{0.2cm}
+%\noindent We clarify in Section 3.2 (Guided generation through contextual features) that the selected calendar-based context features are lightweight priors rather than strict assumptions, and that the guidance mechanism is designed to be robust to weak or uninformative context by jointly training guided and unguided paths.
+
+\noindent We clarify in Section 3.2 (Guided generation through contextual features) that the selected calendar-based context features are lightweight priors rather than strict assumptions. In Subsection 4.5.2. Effect of Guidance Module, we show that the guidance improves the accuracy of imputations and analyze the impact of each selected feature. Moreover, in Subsection 4.5.3. Effect of Guidance Type, we examine the impact of different types of guidance. 
+
+%\begin{quote}\textit{"\textcolor{blue}{These contextual features are used as lightweight, heuristic rather than strict assumptions, and the joint training of guided and unguided diffusion paths makes the imputation robust to weakly informative or partially incorrect context signals."}}
+
+Following text has been added in Section 3.2:
+\begin{quote}\textit{"\textcolor{blue}{These contextual features serve as heuristics that guide the generation process and enable the model to capture context-driven fluctuations."}}
+\end{quote}
+\noindent Effect of Guidance Module is analyzed in Subsection 4.4.2 as follows: 
+
+
+\begin{quote}\textit{"{The proposed guidance directs the generation of the missing points by leveraging secondary contextual features such as the day of the week and the week of the year. The impact of the guidance mechanism is examined by comparing the imputation outcomes between scenarios with and without guidance. Additionally, the effect of guidance with two contextual features (the day of the week and the week of the year) is compared with guidance employing only a single contextual feature. The results of this comparison are depicted in Table 4."}}
+\end{quote}
+\begin{table}[h]
+    \centering
+    \caption{Effect of the guidance with contextual features}
+    \begin{tabu}{l | l | *{2}{X[c]}}
+    
+    \toprule
+     Datastream & Guidace  & nRMSE & MAPE\\
+    
+    \midrule
+     \multirow {4}{*}{Stream1} & No Guidance & 0.0202    &   0.0387 \\
+     & Day of the week only & 0.0194    &   0.0371\\
+     & Week of the year only & 0.0196    &  0.0372 \\
+     & Two Contextual features  & \textbf{0.0187}    &   \textbf{0.0369}\\
+
+    \midrule
+     \multirow {4}{*}{Stream2} & No Guidance & 0.0177    &   0.0257 \\
+     & Day of the week only & 0.0172    &   0.0254\\
+     & Week of the year only & 0.0175    &  0.0259\\
+     & Two Contextual features  & \textbf{0.0165}    &   \textbf{0.0247}\\
+
+     \midrule
+     \multirow {4}{*}{Stream3} & No Guidance & 0.0181    &   0.0295\\
+     & Day of the week only & 0.0170    &   0.0246\\
+     & Week of the year only & 0.0177    &  \textcolor{blue}{0.0251}\\
+     & Two Contextual features  & \textbf{0.0155}   &   \textbf{0.0229}\\
+
+     \midrule
+     \multirow {4}{*}{Stream4} & No Guidance & 0.0201    &   0.0417\\
+     & Day of the week only & \textbf{0.0179}    &   \textbf{0.0370}\\
+     & Week of the year only & 0.0188    &  0.0384\\
+     & Two Contextual features  & 0.0182   &   0.0381\\
+     
+    \bottomrule
+    \end{tabu}
+
+    \label{tab:guidance-results}
+\end{table}
+
+\begin{quote}\textit{"{It can be observed that the introduction of the guidance mechanism reduces the errors in all streams compared to the no-guidance version. Across all streams, guidance reduces nRMSE by a percentage ranging from 6.0\% to 13.5\%. This demonstrates that guiding the missing point imputation using secondary contextual features improves the quality of imputations. 
+{Although the assumption that energy patterns are similar on the same days of the week may not always hold, incorporating day-of-the-week guidance overall increases imputation accuracy. }}}
+\end{quote}
+\begin{quote}\textit{"{It can also be observed that using the day of the week as the only contextual feature reduces error further than using the week of the year as the only contextual feature. A possible reason for this is that the day of the week feature repeats more often in the training set whereas the second contextual feature, the week of the year, has less repetition in training data as it has a longer cycle. The improvement brought on by adding both contextual features compared to guidance with only the day of the week feature is present only in three out of four cases."  }}
+
+
+\end{quote}
+
+
+\noindent Effect of Guidance Type is analyzed in Subsection 4.5.3 s follows: 
+
+
+\begin{quote}\textit{"{
+4.5.3 Effect of Guidance Type\\
+Previous works in the computer vision domain~[37, 36] that employed contextual data to guide the generation of novel samples in diffusion models, proposed to add the embedded context data ($c_e$) to the layer input ($a_l$) as shown in Eq.~(9). However, we adopt a multiplicative variant~[38] shown in Eq.~(8). These two variants of introducing context are compared empirically in Table 5.}}
+\end{quote}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of additive and multiplicative guidance}
+    \begin{tabu}{l | l | *{2}{X[c]}}
+    
+    \toprule
+     Datastream & Guidance  & nRMSE & MAPE\\
+    
+    \midrule
+     \multirow {2}{*}{Stream1} & Additive & 0.0195    &   0.0378 \\
+     & Multiplicative & \textbf{0.0187}    &   \textbf{0.0369}\\
+
+    \midrule
+     \multirow {2}{*}{Stream2} & Additive & \textbf{0.0164}    &  \textbf{0.0243} \\
+     & Multiplicative & 0.0165    &   0.0247\\
+
+     \midrule
+     \multirow {2}{*}{Stream3} & Additive & 0.0180    &   0.0266 \\
+     & Multiplicative & \textbf{0.0155}    &   \textbf{0.0229}\\
+
+     \midrule
+     \multirow {2}{*}{Stream4} & Additive & 0.0203    &   0.0425 \\
+     & Multiplicative & \textbf{0.0182}    &   \textbf{0.0381}\\
+
+     
+    \bottomrule
+    \end{tabu}
+
+    \label{tab:addmul-results}
+\end{table}
+
+\begin{cmt}{}{}
+The paper considers random and block missing scenarios but does not address missing-not-at-random cases, which can be common in real-world sensing systems.
+
+
+Oveall, the paper presents a solid and well-executed application of diffusion models to smart meter data imputation,
+with clear empirical benefits in challenging missing data scenarios.
+However, its impact is limited by incremental novelty, weak theoretical grounding, and restricted experimental scope.
+Addressing these issues, particularly through clearer positioning,
+stronger justification of design choices, and broader evaluation, would significantly strengthen the work.
+\end{cmt}
+\vspace{0.2cm}
+%\noindent We now explicitly acknowledge in Sections 4.1 that missing-not-at-random patterns are not considered and are left for future work, and we restrict conclusions accordingly.
+\noindent The point regarding missing-not-at-random cases was raised as part of Comment 3.4 from the same reviewers and has therefore been addressed in our response to that comment. 
+
+
+
+
+\begin{quote}\textit{"\textcolor{blue}{The inputs to the model are multivariate, as each sample includes the load profile together with contextual features (e.g., day-of-week and week-of-year encodings) used for guidance; however, the target signal being imputed is the fixed-length daily load profile, and models are trained per data stream. We acknowledge that broader settings, such as training across many meters, richer exogenous covariates, or missing-not-at-random patterns, are not explored and are left for future work. We also introduce missingness only at test time under both random and continuous blocks scenarios to reflect the practical use case where clean historical data are available for training, while communication/device outages create missing readings at inference time; all compared methods are evaluated under the same patterns, so this protocol provides a controlled and fair comparison."}}
+\end{quote}
+
+\noindent Throughout the paper, we have strengthened the positioning and clarified the justification for design choices, as indicated by the blue text in the manuscript. In addition, the theoretical grounding has been enhanced in Section 3.3, Theoretical Evaluation, as also highlighted in blue.
+\vspace{0.2cm}
+
+\noindent We carried out experiments on eight data streams from two different datasets. Moreover, we compared our approach with five different algorithms. In this revision, we have added additional comparison as ellaborated upon in response to Comment 1.5 and in response to Comment 3.5. Moreover, performance has been analyzed through various ablation studies in Section 4.5. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+\newpage
+\section{Response to Reviewer 7}
+
+%%%%%%%%%%%%% Comment 6.1
+\begin{cmt}{}{}
+This article proposes a Conditional Denoising Diffusion Model for filling missing values in smart meter data, which improves the filling accuracy through local conditional constraints, resampling mechanism, and context guidance (weekly/annual cycle features). The author conducted systematic experiments on public and real industrial datasets, and the results showed that the method has significant advantages in high missing rate and long-term continuous missing scenarios. However, substantial supplements and clarifications are needed in the following aspects. \\
+1. In Section 2.2, Reference [26] is cited twice with overlapping content, resulting in redundancy. The authors are advised to merge the two descriptions or remove the repeated citation to improve clarity and conciseness.
+\end{cmt}
+\vspace{0.2cm}
+%%%%%%%%%%%%% Response to Comment 6.1 
+\noindent Thank you for pointing this out. We agree that Section~2.2 contained a redundant double citation of Ref.~[26] with overlapping description. We revised Section~2.2 to remove the repeated citation of Ref.~[26].
+
+\begin{quote}
+\textit{"\sout{Wang et al.[26] proposed a missing data imputation technique based on collaboration between the cloud environment and edge nodes. They utilized a modified Gated Recurrent Unit (GRU) to estimate the data distribution of a node with missing data by taking the weighted average of neighboring nodes that exhibit both spatial similarity and data-changing rates similar to the node with missing data."}}
+\end{quote}
+
+\begin{cmt}{}{}
+2. The Theorem 1 and Theorem 2 presented in Section 3.3 are more inclined towards intuitive explanations, and the proof in strict mathematical sense is relatively weak. For example: The conclusion of ``error of 0'' in Theorem 1 does not hold under actual noisy and model approximation conditions, and the assumption is too strong. The definition and computability of KL contraction coefficient $\rho$, parameters $\alpha$, $\delta$, and $\eta$ in Theorem 2 are unclear.
+\end{cmt}
+\vspace{0.2cm}
+\noindent We agree with the reviewer. The zero-error claim in Theorem~1 has been removed and replaced with a bound that accounts for model and denoising error. In Theorem~2, $\rho$, $\alpha$, $\delta$, and $\eta$ are clarified as conceptual quantities rather than explicitly computable constants, and the results are now presented as intuitive justification aligned with empirical behavior.
+
+\setcounter{EqRespSave}{\value{equation}}
+\setcounter{ThmRespSave}{\value{theorem}}
+
+% --- Force manuscript equation numbers for this response section ---
+\ForceEqRef{1}{eq:sampling}         % manuscript Eq.(1)
+\ForceEqRef{2}{eq:forwardClosed}    % manuscript Eq.(2)
+\ForceEqRef{3}{eq:xtMinusOneKnown}  % manuscript Eq.(3)
+\ForceEqRef{4}{eq:reverse}          % manuscript Eq.(4)
+\ForceEqRef{6}{eq:join}             % manuscript Eq.(6)
+
+% --- Force this local display equation to print as (12) ---
+\ForceEqRef{12}{eq:lipschitz}       % should show as Eq.(12)
+\setcounter{equation}{10}           % next \begin{equation} prints (12)
+
+
+\begin{quote}\textit{"This subsection analyzes the conditional denoising diffusion model’s ability to impute missing smart meter data in a manner that preserves temporal coherence. \textcolor{blue}{The analysis below is intended as an intuitive justification that links the masking-based conditioning and resampling mechanisms to the observed empirical behavior (e.g., diminishing returns with larger $j$), rather than as a tight or fully computable formal guarantee under realistic model approximation and measurement noise.} We assume that the ground-truth daily load profile \(x_0\) is smooth, formalized via a local Lipschitz condition. For a missing value \(x_{0,i}\) with known neighbors \(x_{0,i-1}\) and \(x_{0,i+1}\), we assume
+\begin{equation}
+|x_{0,i} - x_{0,i}'| \leq L \, \Bigl\|(x_{0,i-1},\,x_{0,i+1}) - (x_{0,i-1}',\,x_{0,i+1}')\Bigr\|,
+\label{eq:lipschitz}
+\end{equation}
+where \(L > 0\) is the Lipschitz constant and \(x_{0,i}'\) is a perturbed variant of \(x_{0,i}\).
+}
+\end{quote}
+
+
+\begin{quote}\textit{\begin{theorem}[Local Conditioning Preserves Temporal Coherence]
+Let \(x_{0,i}\) be a missing value in a daily load profile \(x_0 \in \mathbb{R}^{24}\), with known neighbors \(x_{0,i-1}, x_{0,i+1}\) satisfying Eq.~\eqref{eq:lipschitz}. If the reverse diffusion process is conditioned via Eq.~\eqref{eq:join}, then the imputed \(\hat{x}_{0,i}\) approximates \(\mathbb{E}[x_{0,i} \mid x_{0,i-1}, x_{0,i+1}]\), reducing the expected squared error and preserving temporal coherence with known points.
+\end{theorem}
+\begin{proof}
+Recall that during reverse diffusion, the imputed sample is obtained by
+\begin{equation}
+\hat{x}_{t-1} = m \odot x_{t-1}^{known} + (1-m) \odot \hat{x}_{t-1}^{unknown},
+\label{eq:join_recall}
+\end{equation}
+where \(x_{t-1}^{known}\) is noised from \(x_0\)’s known entries per Eq.~(3), and \(\hat{x}_{t-1}^{unknown} \sim p_\theta(\hat{x}_{t-1} \mid \hat{x}_t)\). Since \(p_\theta\) minimizes \(\mathbb{E}[\|\epsilon - \mu_\theta(\hat{x}_t, t)\|^2]\), \(\hat{x}_{0,i}\) approximates \(\mathbb{E}[x_{0,i} \mid x_{0,i-1}, x_{0,i+1}]\) at \(t=0\). By Eq.~\eqref{eq:lipschitz}, the error satisfies \textcolor{blue}{\(|\hat{x}_{0,i} - x_{0,i}| \leq L \, \bigl\|(x_{0,i-1},\,x_{0,i+1}) - (x_{0,i-1}',\,x_{0,i+1}')\bigr\| + \varepsilon_\theta\)}, \textcolor{blue}{where \(\varepsilon_\theta\) summarizes model approximation and finite-step denoising error (and is generally non-zero in practice).} \textcolor{blue}{This replaces the idealized “error of 0” conclusion, while preserving the key message that conditioning ties the imputed value to local neighborhood consistency.}
+\end{proof}
+\noindent
+\textit{Explanation}: This proof shows that the model uses known neighboring values to guess the missing one accurately. By training to remove noise step-by-step, it learns a value close to what the true reading would be, given those neighbors. \textcolor{blue}{Rather than implying an exact error of zero, the intended takeaway is that Eq.~\eqref{eq:join} anchors the reverse process to observed readings at every step, so the imputed values remain locally coherent and vary smoothly with perturbations in the neighborhood.}
+}
+\end{quote}
+
+\begin{quote}\textit{\begin{theorem}[Resampling Reduces Imputation Error]
+Let \(\hat{x}_{t-1} \sim p_\theta(\hat{x}_{t-1} \mid \hat{x}_t, x_0, m)\) and \(q(\hat{x}_t \mid \hat{x}_{t-1})\) define reverse and forward diffusion steps per Equations~\eqref{eq:reverse} and \eqref{eq:sampling}. If each step includes \(j\) resampling cycles, then the mean-square error of the imputed \(\hat{x}_0\) satisfies \(\mathbb{E}[\|\hat{x}_0 - x_0\|^2] \leq \alpha \exp(-\delta j) + \eta\), where \(\alpha > 0\) is the initial error, \(\delta > 0\) the decay rate, and \(\eta \geq 0\) the noise limit from the schedule \(\beta_t\). \textcolor{blue}{In this statement, \(\rho\), \(\alpha\), \(\delta\), and \(\eta\) are used to express a contraction-like refinement effect and an irreducible noise/model-error floor; they are not claimed to be directly computed from the data in our experiments, and the bound is used to explain the empirically observed diminishing returns as \(j\) increases.}
+\end{theorem}
+\begin{proof}
+Resampling iterates \(\hat{x}_t' \sim q(\hat{x}_t \mid \hat{x}_{t-1})\), then \(\hat{x}_{t-1}' \sim p_\theta(\hat{x}_{t-1} \mid \hat{x}_t', x_0, m)\) \(j\) times per step \(t\). Each cycle reduces the KL divergence \(D_{KL}(p_\theta(\hat{x}_{t-1}) \| q(\hat{x}_{t-1} \mid x_0))\) by a factor \(\rho < 1\), as \(m\) enforces consistency with \(x_0\). \textcolor{blue}{In practice, \(\rho\) depends on the learned denoiser capacity, missingness pattern, and noise schedule; thus, it is not treated as an explicitly identifiable constant, but as a conceptual summary of the refinement effect of repeated forward--reverse updates.} After one cycle, the error is bounded by
+\begin{equation}
+\mathbb{E}[\|\hat{x}_{t-1}' - x_{t-1}\|^2] \leq \rho \mathbb{E}[\|\hat{x}_{t-1} - x_{t-1}\|^2] + (1 - \bar{\alpha}_t),
+\label{eq:resample_step}
+\end{equation}
+where \(1 - \bar{\alpha}_t = 1 - \prod_{s=1}^t (1 - \beta_s)\) is the cumulative noise variance (Eq.~(2)). Over \(j\) cycles, this contracts to \(\mathbb{E}[\|\hat{x}_{t-1} - x_{t-1}\|^2] \leq \rho^j \alpha_t + (1 - \bar{\alpha}_t)\), and across \(T\) steps, the total MSE satisfies the theorem’s bound, with \(\delta = -\ln(\rho)/T\), \(\eta = \sum_{t=1}^T (1 - \bar{\alpha}_t)\). \textcolor{blue}{This form provides an intuition for model design: increasing \(j\) reduces the refinement term \(\rho^j \alpha_t\) initially, but improvements eventually saturate due to the additive noise/model-error floor, aligning with the plateau observed in the resampling ablation.}
+\end{proof}
+\noindent
+\textit{Explanation}: This proof shows that repeating the noise-addition and removal process (resampling) makes the imputed values closer to the true ones. Each cycle fine-tunes the guess, shrinking the error exponentially. The leftover error (\(\eta\)) comes from the noise added during the process, but resampling ensures the final result is more accurate overall. \textcolor{blue}{Accordingly, Theorem~2 is used to motivate the accuracy--compute trade-off controlled by \(j\), rather than to claim a tight, fully parameter-identifiable guarantee."}}
+\end{quote}
+
+
+\setcounter{equation}{\value{EqRespSave}}
+\setcounter{theorem}{\value{ThmRespSave}}
+
+
+\begin{cmt}{}{}
+3. The diffusion model usually has a high computational cost, and this article introduces T-step backward diffusion+j resampling, but: No training/inference time provided; No complexity or efficiency comparison has been made with methods such as DAE and GAIN.
+\end{cmt}
+\vspace{0.2cm}
+\noindent Thank you for your comment. We have added new subsection 4.4 to explain computational time at both training and test time. 
+
+\begin{quote}
+\textit{"\textcolor{blue}{4.4. Computational Complexity\\Table~2 compares the computational cost of all approaches in terms of training and inference time under both random and block missingness settings on Stream~S1. As expected, the proposed diffusion-based approach incurs the highest training time due to its iterative denoising and multiple reverse diffusion steps, making it more computationally intensive than single-pass regression or interpolation-based methods. However, once trained, the inference time of the proposed method remains moderate and practically acceptable, at 0.039 s for random missingness and 0.058 s for block missingness, which is comparable to other deep learning-based approaches such as AE, DAE, and GAIN. Although transformer-based models (TimesNet and PatchTST) achieve faster inference in some cases, their training costs are also high, and their performance degrades under severe missingness. These results indicate that while the proposed diffusion model requires additional training time, its inference latency is sufficiently low to support real-world smart meter data imputation."}}
+\end{quote}
+
+\setcounter{table}{1}
+\begin{table}[H]
+\centering
+\caption{\textcolor{blue}{
+Training and inference time comparison on Stream S1 under 
+random missingness (20\%) and block missingness (block length = 6).}}
+\label{tab:time_patterns}
+
+\begingroup
+\color{blue}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+
+\adjustbox{max width=\linewidth,center}{
+%\begin{tabular}{@{} c l c c @{}}
+\begin{tabu}{c | l |c  c @{}}
+\toprule
+Setting & Model & Train Time (min) & Infer Time \\
+\midrule
+
+\multirow{8}{*}{Random} 
+ & LI              & --    & 0.020 \\
+ & HA              & --    & 0.096 \\
+ & AE              & 10.8  & 0.061 \\
+ & DAE             & 13.6  & 0.074 \\
+ & GAIN            & 17.6  & 0.089 \\
+ & TimesNet        & 21.8  & {0.008} \\
+ & PatchTST        & 24.2  & 0.009 \\
+ & Ours (Diffusion)& 31.0 & 0.039 \\
+\midrule
+
+\multirow{8}{*}{Block} 
+ & LI              & --    & 0.021 \\
+ & HA              & --    & 0.099 \\
+ & AE              & 11.9  & 0.067 \\
+ & DAE             & 17.2  & 0.081 \\
+ & GAIN            & 26.8  & 0.095 \\
+ & TimesNet        & 24.1  & {0.088} \\
+ & PatchTST        & 27.5  & 0.050 \\
+ & Ours (Diffusion)& 33.4 & 0.058 \\
+
+\bottomrule
+\end{tabu}}
+\endgroup
+\end{table}
+
+
+
+
+\begin{cmt}{}{}
+4. All models are trained on 'no missing data' and only introduce missing data during the testing phase, which may be disadvantageous for certain methods such as DAE and GAIN. Explain why this setting was chosen; Or add a set of comparative experiments on introducing missing information during the training phase.
+\end{cmt}
+\vspace{0.2cm}
+%\noindent We thank the reviewer for this insightful comment. The choice to train all models on complete data and introduce missingness only at test time was made to reflect the practical deployment scenario in smart meter systems, where historical data are typically complete, while missing values arise due to communication or device outages at inference time. We added a paragraph into discussion section 4.5. 
+
+\noindent We thank the reviewer for this insightful comment. Yes, this could put DAE and GAIN in disadvantage. The choice to train on complete data reflects that in practical deployments of smart meter systems, initial records are complete and missing values arise at the later time due to communication or device outages at inference time.  
+
+
+\begin{quote}\textit{"\textcolor{blue}{The inputs to the model are multivariate, as each sample includes the load profile together with contextual features (e.g., day-of-week and week-of-year encodings) used for guidance; however, the target signal being imputed is the fixed-length daily load profile. While this setup may place methods such as DAE and GAIN at a relative disadvantage, since they can benefit from exposure to missingness during training, we adopted this experimental design because, in practice, missing data typically arise during later operational use. "}}
+\end{quote}
+
+
+\begin{quote}\textit{"\textcolor{blue}{For each smart meter, we train a separate model to ensure that the method operates in isolation and captures consumer-specific load characteristics. Although this approach achieves high accuracy, scaling to thousands of meters using joint training across multiple data streams with shared, clustered, or partially pooled models is an important direction for future work. Moreover, richer exogenous covariates also could be incorporated. Evaluation was performed on randomly missing data and continuous missing intervals, which are typical scenarios for smart meter data, but could be extended to missing-not-at-random patterns when domain knowledge or auxiliary signals are available to characterize the missingness mechanism."}}
+\end{quote}
+
+
+
+
+\begin{cmt}{}{}
+5. Suggest a language polishing for minor grammar issues (such as plural/singular, articles); The MAPE "0.251" in Stream3 in Table 1 may be a typographical or numerical error.
+\end{cmt}
+\vspace{0.2cm}
+\noindent We thank the reviewer for the suggestion. The manuscript has been carefully proofread and minor grammatical issues (e.g., plural/singular forms and article usage) have been corrected throughout the manuscript. We also verified Table~1 (Now 4) and confirmed that the MAPE value ``0.251'' reported for Stream~3 is a typographical error; this value has been corrected in the revised manuscript.
+
+\begin{quote}    
+\begin{table}[!h]
+    \centering
+    \caption{Effect of the guidance with contextual features}
+    \begin{tabu}{l | l | *{2}{X[c]}}
+    
+    \toprule
+     Datastream & Guidace  & nRMSE & MAPE\\
+    
+    \midrule
+     \multirow {4}{*}{Stream1} & No Guidance & 0.0202    &   0.0387 \\
+     & Day of the week only & 0.0194    &   0.0371\\
+     & Week of the year only & 0.0196    &  0.0372 \\
+     & Two Contextual features  & \textbf{0.0187}    &   \textbf{0.0369}\\
+
+    \midrule
+     \multirow {4}{*}{Stream2} & No Guidance & 0.0177    &   0.0257 \\
+     & Day of the week only & 0.0172    &   0.0254\\
+     & Week of the year only & 0.0175    &  0.0259\\
+     & Two Contextual features  & \textbf{0.0165}    &   \textbf{0.0247}\\
+
+     \midrule
+     \multirow {4}{*}{Stream3} & No Guidance & 0.0181    &   0.0295\\
+     & Day of the week only & 0.0170    &   0.0246\\
+     & Week of the year only & 0.0177    &  \textcolor{blue}{0.0251}\\
+     & Two Contextual features  & \textbf{0.0155}   &   \textbf{0.0229}\\
+
+     \midrule
+     \multirow {4}{*}{Stream4} & No Guidance & 0.0201    &   0.0417\\
+     & Day of the week only & \textbf{0.0179}    &   \textbf{0.0370}\\
+     & Week of the year only & 0.0188    &  0.0384\\
+     & Two Contextual features  & 0.0182   &   0.0381\\
+     
+    \bottomrule
+    \end{tabu}
+
+    \label{tab:guidance-results}
+\end{table}
+\end{quote}
+
+
+\begin{cmt}{}{}
+The manuscript shows inconsistencies in reference formatting (e.g., citation order, punctuation, and presentation of URLs). Please revise and unify the reference style according to the EAAI reference guidelines.
+No acronyms may be used in the title. \\ 
+No acronyms may be used in the keywords. \\
+Acronyms in the abstract must be defined on first usage. \\
+Both the implemented AI, as well as the application of AI must be mentioned in the keywords and abstract \\
+These rules are applicable to all acronyms. This includes commonly used acronyms (e.g. AI, ML, 3D), model names (e.g. YOLO, swin transformer, BERT), dataset names (e.g. KITTI, CEC2017, PASCAL VOC), units (e.g. mm, MPa, GFlops), algorithm names (e.g. PSO, LASSO), and novel proposals (e.g. names of new architectures) \\
+The title, keywords, and abstract entered on the EM system must match the corresponding entries in the manuscript; care should be taken to ensure that no equation references appear incorrectly on the EM system.\end{cmt}
+\vspace{0.2cm}
+\noindent Thank you for pointing out this issue and reading out manuscript thoroughly. We have reviewed the reference formatting and corrected to follow guidelines. Acronyms are not used in the title or in Abstract. We have also checked and corrected acronyms and made sure the components entered in the EM system match the manuscript. 
+
+
+
+\end{document}
+
+
+
