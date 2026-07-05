@@ -19,22 +19,23 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 FONT_FAMILY = "Arial"
 FONT_SIZE = 28
+LEGEND_FONT_SIZE = 248
 
 plt.rcParams.update({
     'font.family': FONT_FAMILY,
     'font.size': FONT_SIZE,
 })
 
-# Method colors and markers (extended with new baselines)
+# 8 perceptually distinct colors; same marker shape for all
 METHOD_STYLES = {
-    'DEPICT':        {'color': '#E74C3C', 'marker': 'o', 'linewidth': 2.5},
-    'TFT':           {'color': '#3498DB', 'marker': 's', 'linewidth': 2.5},
-    'NBEATS':        {'color': '#9B59B6', 'marker': 'D', 'linewidth': 2.5},
-    'Autoformer':    {'color': '#16A085', 'marker': 'P', 'linewidth': 2.5},
-    'PatchTST':      {'color': '#8E44AD', 'marker': 'X', 'linewidth': 2.5},
-    'iTransformer':  {'color': '#1ABC9C', 'marker': 'h', 'linewidth': 2.5},
-    'LIME':          {'color': '#F39C12', 'marker': '^', 'linewidth': 2.5},
-    'SHAP':          {'color': '#27AE60', 'marker': 'd', 'linewidth': 2.5},
+    'DEPICT':        {'color': '#000000', 'marker': 'o', 'linewidth': 4.0},  # black
+    'TFT':           {'color': '#1565C0', 'marker': 'o', 'linewidth': 4.0},  # blue
+    'NBEATS':        {'color': '#6A1B9A', 'marker': 'o', 'linewidth': 4.0},  # purple
+    'Autoformer':    {'color': '#AD1457', 'marker': 'o', 'linewidth': 4.0},  # magenta/pink
+    'PatchTST':      {'color': '#E65100', 'marker': 'o', 'linewidth': 4.0},  # deep orange
+    'iTransformer':  {'color': '#00838F', 'marker': 'o', 'linewidth': 4.0},  # cyan/teal
+    'LIME':          {'color': '#F9A825', 'marker': 'o', 'linewidth': 4.0},  # amber/yellow
+    'SHAP':          {'color': '#2E7D32', 'marker': 'o', 'linewidth': 4.0},  # green
 }
 
 DATASET_NAMES = {
@@ -106,9 +107,10 @@ def create_line_plot(per_dataset_df, metric, ylabel, filename):
                 color=style['color'],
                 marker=style['marker'],
                 linewidth=style['linewidth'],
-                markersize=10,
-                markeredgecolor='black',
-                markeredgewidth=1.5,
+                markersize=13,
+                markerfacecolor='white',
+                markeredgecolor=style['color'],
+                markeredgewidth=2.2,
                 label=method)
 
     ax.set_xlabel('')
@@ -127,7 +129,7 @@ def create_line_plot(per_dataset_df, metric, ylabel, filename):
 
 
 def create_standalone_legend(method_names):
-    fig, ax = plt.subplots(figsize=(16, 1))
+    fig, ax = plt.subplots(figsize=(50, 4))
     ax.axis('off')
     handles = []
     for method in method_names:
@@ -135,17 +137,18 @@ def create_standalone_legend(method_names):
         line, = ax.plot([], [],
                         color=style['color'],
                         marker=style['marker'],
-                        linewidth=style['linewidth'],
-                        markersize=10,
-                        markeredgecolor='black',
-                        markeredgewidth=1.5,
+                        linewidth=50,
+                        markersize=70,
+                        markerfacecolor='white',
+                        markeredgecolor=style['color'],
+                        markeredgewidth=4,
                         label=method)
         handles.append(line)
     ax.legend(handles=handles, loc='center', ncol=len(method_names),
-              fontsize=FONT_SIZE, frameon=True, fancybox=True, shadow=True, framealpha=0.95)
-    plt.tight_layout()
+              fontsize=LEGEND_FONT_SIZE, frameon=True, fancybox=True, shadow=True, framealpha=0.95,
+              handletextpad=1.2, columnspacing=2)
     out_path = os.path.join(OUTPUT_DIR, 'legend.pdf')
-    plt.savefig(out_path, format='pdf', dpi=300, bbox_inches='tight')
+    plt.savefig(out_path, format='pdf', dpi=300, bbox_inches='tight', pad_inches=0.05)
     plt.close()
     print(f"Saved: {out_path}")
     return out_path
